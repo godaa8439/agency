@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency Management Dashboard — 9:16 Content Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192232;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .api-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 12px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      border-color: transparent;
+      color: #062016;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .role-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--accent);
+    }
+
+    .role-btn strong {
+      font-size: 0.92rem;
+    }
+
+    .role-btn span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .output-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      min-height: 160px;
+      font-size: 0.94rem;
+    }
+
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .task-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .task-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>لوحة إدارة الوكالة — إنتاج فيديوهات 9:16</h1>
+      <p>7 أدوار متخصصة + Gemini API + حفظ محلي فوري (localStorage)</p>
+    </div>
+    <div class="api-bar">
+      <input id="apiKeyInput" type="password" placeholder="أدخل مفتاح Gemini API..." style="width: 220px;" />
+      <button id="saveKeyBtn" class="btn-success" type="button">حفظ المفتاح</button>
+      <span id="keyStatus" class="badge">غير محفوظ</span>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <div class="card">
+        <h2>أدوار الوكالة (7 أدوار)</h2>
+        <div id="rolesContainer" class="role-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>سجل المهام المحفوظة</span>
+          <button id="clearTasksBtn" class="btn-danger" type="button" style="padding: 4px 8px; font-size: 0.76rem;">مسح</button>
+        </h2>
+        <div id="tasksList"></div>
+      </div>
+    </aside>
+
+    <section>
+      <div class="card">
+        <h2 id="activeRoleTitle">الدور النشط</h2>
+        <p id="activeRoleDesc" style="margin: 0 0 12px; color: var(--muted); font-size: 0.9rem;"></p>
+
+        <div class="form-grid">
+          <div>
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">النموذج</label>
+            <select id="modelSelect" style="width:100%;">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (سريع ومناسب)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (تحليل أعمق)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">المدة / الصيغة</label>
+            <input id="formatInput" type="text" value="فيديو رأسي 9:16 — 45 إلى 60 ثانية" style="width:100%;" />
+          </div>
+          <div class="full">
+            <label style="display:block; font-size:0.82rem; color:var(--muted); margin-bottom:4px;">موضوع الفيديو أو التعليمات</label>
+            <textarea id="promptInput" placeholder="اكتب فكرة الفيديو أو الموضوع هنا..."></textarea>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button id="runBtn" class="btn-primary" type="button">تشغيل الدور الآن</button>
+          <button id="saveTaskBtn" type="button">حفظ في المهام</button>
+          <button id="copyBtn" type="button">نسخ النتيجة</button>
+        </div>
+        <div id="statusText" class="status">جاهز للعمل.</div>
+      </div>
+
+      <div class="card">
+        <h2>المخرجات</h2>
+        <div id="outputBox" class="output-box">ستظهر هنا خطة العمل أو السكربت أو البرومبتات حسب الدور المختار.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ROLES = [
+      {
+        id: "strategist",
+        name: "1. مخطط المحتوى والترند (Content Strategist)",
+        desc: "توليد زوايا جذابة، خطافات أول 3 ثوانٍ، وهيكلة فيديوهات 9:16 قصيرة عالية الاحتفاظ.",
+        instruction: "أنت مخطط محتوى متخصص في الفيديوهات الرأسية 9:16. قدّم 3 زوايا قوية مع Hook قوي في أول 3 ثوانٍ ونقطة تحول واضحة."
+      },
+      {
+        id: "scriptwriter",
+        name: "2. كاتب السكربت والتعليق الصوتي (Script & VO Writer)",
+        desc: "كتابة نص منطوق طبيعي ومباشر متوافق مع المدة المطلوبة مع تقسيم المشاهد.",
+        instruction: "أنت كاتب سكربتات لفيديوهات 9:16. اكتب نصاً صوتياً سلساً ومباشراً مقسماً حسب الثواني أو المشاهد بدون حشو."
+      },
+      {
+        id: "visual_director",
+        name: "3. مخرج المشاهد والبرومبتات البصرية (Visual & AI Prompt Director)",
+        desc: "تحويل المشاهد إلى أوصاف بصرية وبرومبتات دقيقة لأدوات الصور والفيديو والوايت بورد أو 3D.",
+        instruction: "أنت مخرج بصري لفيديوهات 9:16. حوّل الفكرة إلى جدول مشاهد مع وصف بصري وبرومبت إنجليزي واضح لكل لقطة."
+      },
+      {
+        id: "editor",
+        name: "4. مونتير الإيقاع والانتقالات (Retention & Pacing Editor)",
+        desc: "تحديد أماكن القطع السريع، المؤثرات الصوتية، النصوص على الشاشة، وإيقاع المشاهدة.",
+        instruction: "أنت مونتير يركز على retention المشاهد في فيديوهات 9:16. حدد أين توضع نصوص الشاشة، الانتقالات، والمؤثرات الصوتية."
+      },
+      {
+        id: "seo_publisher",
+        name: "5. منسق النشر والعناوين والوصف (SEO & Metadata Specialist)",
+        desc: "صياغة عناوين مختصرة، وصف مناسب للمنصات، وكلمات مفتاحية لزيادة الوصول.",
+        instruction: "أنت متخصص نشر وتحسين ظهور لمقاطع 9:16. اكتب عناوين جذابة، وصفاً مختصراً، ووسوماً مناسبة للموضوع."
+      },
+      {
+        id: "qa_reviewer",
+        name: "6. مراجع الجودة والوضوح (Quality & Fact Checker)",
+        desc: "مراجعة السكربت أو الخطة لاكتشاف الضعف أو الغموض وتقديم نسخة محسّنة.",
+        instruction: "أنت مراجع جودة صارم لمحتوى 9:16. اذكر نقاط التحسين بسرعة ثم قدّم نسخة منقحة وأكثر وضوحاً."
+      },
+      {
+        id: "memory_manager",
+        name: "7. منسق الذاكرة والأرشيف (Memory & Series Archivist)",
+        desc: "تلخيص ما تم إنتاجه وبناء سلسلة حلقات مترابطة من نفس الهوية.",
+        instruction: "أنت مدير أرشيف وسلاسل محتوى. لخّص الفكرة الأساسية واقترح 3 حلقات متتابعة مبنية عليها."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      apiKey: "agency_gemini_api_key_v1",
+      tasks: "agency_tasks_v1",
+      lastRole: "agency_last_role_v1",
+      lastOutput: "agency_last_output_v1"
+    };
+
+    let currentRole = ROLES.find(r => r.id === localStorage.getItem(STORAGE_KEYS.lastRole)) || ROLES[0];
+
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const keyStatus = document.getElementById("keyStatus");
+    const rolesContainer = document.getElementById("rolesContainer");
+    const activeRoleTitle = document.getElementById("activeRoleTitle");
+    const activeRoleDesc = document.getElementById("activeRoleDesc");
+    const modelSelect = document.getElementById("modelSelect");
+    const formatInput = document.getElementById("formatInput");
+    const promptInput = document.getElementById("promptInput");
+    const runBtn = document.getElementById("runBtn");
+    const saveTaskBtn = document.getElementById("saveTaskBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearTasksBtn = document.getElementById("clearTasksBtn");
+    const statusText = document.getElementById("statusText");
+    const outputBox = document.getElementById("outputBox");
+    const tasksList = document.getElementById("tasksList");
+
+    function refreshKeyUI() {
+      const saved = localStorage.getItem(STORAGE_KEYS.apiKey) || "";
+      apiKeyInput.value = saved;
+      if (saved) {
+        keyStatus.textContent = "المفتاح محفوظ";
+        keyStatus.style.background = "rgba(16, 185, 129, 0.18)";
+        keyStatus.style.color = "#6ee7b7";
+      } else {
+        keyStatus.textContent = "غير محفوظ";
+        keyStatus.style.background = "rgba(245, 158, 11, 0.18)";
+        keyStatus.style.color = "#fcd34d";
+      }
+    }
+
+    function renderRoles() {
+      rolesContainer.innerHTML = "";
+      ROLES.forEach(role => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "role-btn" + (role.id === currentRole.id ? " active" : "");
+        btn.innerHTML = `<strong>${role.name}</strong><span>${role.desc}</span>`;
+        btn.addEventListener("click", () => {
+          currentRole = role;
+          localStorage.setItem(STORAGE_KEYS.lastRole, role.id);
+          renderRoles();
+          renderActiveRole();
+        });
+        rolesContainer.appendChild(btn);
+      });
+    }
+
+    function renderActiveRole() {
+      activeRoleTitle.textContent = currentRole.name;
+      activeRoleDesc.textContent = currentRole.desc;
+    }
+
+    function getTasks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.tasks) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function setTasks(tasks) {
+      localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const tasks = getTasks();
+      if (!tasks.length) {
+        tasksList.innerHTML = `<p style="color:var(--muted); font-size:0.85rem; margin:0;">لا توجد مهام محفوظة بعد.</p>`;
+        return;
+      }
+      tasksList.innerHTML = "";
+      tasks.forEach((t, idx) => {
+        const div = document.createElement("div");
+        div.className = "task-item";
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(t.roleName)}</strong>
+            <small>${escapeHtml(t.prompt.slice(0, 90))}</small>
+          </div>
+          <button type="button" data-idx="${idx}" style="padding:4px 8px; font-size:0.76rem;">فتح</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          promptInput.value = t.prompt;
+          outputBox.textContent = t.output || "";
+          statusText.textContent = "تم تحميل المهمة المحفوظة.";
+        });
+        tasksList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    saveKeyBtn.addEventListener("click", () => {
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        localStorage.removeItem(STORAGE_KEYS.apiKey);
+        refreshKeyUI();
+        statusText.textContent = "تم حذف المفتاح.";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.apiKey, val);
+      refreshKeyUI();
+      statusText.textContent = "تم حفظ مفتاح Gemini بنجاح في المتصفح.";
+    });
+
+    runBtn.addEventListener("click", async () => {
+      const apiKey = (localStorage.getItem(STORAGE_KEYS.apiKey) || apiKeyInput.value).trim();
+      const userPrompt = promptInput.value.trim();
+      const formatInfo = formatInput.value.trim();
+      const model = modelSelect.value;
+
+      if (!apiKey) {
+        statusText.textContent = "يرجى إدخال مفتاح Gemini API وحفظه أولاً.";
+        return;
+      }
+      if (!userPrompt) {
+        statusText.textContent = "يرجى كتابة موضوع الفيديو أو التعليمات أولاً.";
+        return;
+      }
+
+      runBtn.disabled = true;
+      statusText.textContent = "جاري الاتصال بـ Gemini وتوليد المخرجات...";
+
+      const fullPrompt = [
+        `الدور المطلوب: ${currentRole.name}`,
+        `التعليمات: ${currentRole.instruction}`,
+        `الصيغة المستهدفة: ${formatInfo || "9:16"}`,
+        `الموضوع / المدخلات:\n${userPrompt}`
+      ].join("\n\n");
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }]
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `خطأ HTTP ${res.status}`);
+        }
+
+        const text =
+          data?.candidates?.[0]?.content?.parts
+            ?.map(p => p.text)
+            .filter(Boolean)
+            .join("\n") || "لم يتم استلام نص من النموذج.";
+
+        outputBox.textContent = text;
+        localStorage.setItem(STORAGE_KEYS.lastOutput, text);
+        statusText.textContent = "تم التوليد بنجاح.";
+      } catch (err) {
+        statusText.textContent = `حدث خطأ: ${err.message}`;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    saveTaskBtn.addEventListener("click", () => {
+      const prompt = promptInput.value.trim();
+      const output = outputBox.textContent.trim();
+      if (!prompt && !output) return;
+      const tasks = getTasks();
+      tasks.unshift({
+        roleId: currentRole.id,
+        roleName: currentRole.name,
+        prompt,
+        output,
+        savedAt: new Date().toISOString()
+      });
+      setTasks(tasks.slice(0, 30));
+      statusText.textContent = "تم حفظ المهمة في السجل المحلي.";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputBox.textContent);
+        statusText.textContent = "تم نسخ النتيجة إلى الحافظة.";
+      } catch {
+        statusText.textContent = "تعذر النسخ التلقائي؛ يمكنك التحديد والنسخ يدوياً.";
+      }
+    });
+
+    clearTasksBtn.addEventListener("click", () => {
+      setTasks([]);
+      statusText.textContent = "تم مسح سجل المهام المحفوظة.";
+    });
+
+    const savedOut = localStorage.getItem(STORAGE_KEYS.lastOutput);
+    if (savedOut) outputBox.textContent = savedOut;
+
+    refreshKeyUI();
+    renderRoles();
+    renderActiveRole();
+    renderTasks();
+  </script>
+</body>
+</html>
