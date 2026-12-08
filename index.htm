@@ -25,7 +25,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .topbar {
@@ -36,35 +36,53 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: rgba(11, 16, 32, 0.92);
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(11, 16, 32, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-tag {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .token-meter {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 12px;
+      gap: 8px;
+      padding: 6px 11px;
       border-radius: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 12.5px;
+      white-space: nowrap;
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--accent-2);
       flex-shrink: 0;
@@ -73,15 +91,23 @@
     .dot.danger { background: var(--danger); }
 
     .container {
-      max-width: 1280px;
-      margin: 18px auto;
+      max-width: 1320px;
+      margin: 16px auto;
       padding: 0 16px 40px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 16px;
     }
 
-    @media (max-width: 960px) {
+    .container.expanded {
+      grid-template-columns: 1fr;
+    }
+
+    .container.expanded .side-col {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
       .container { grid-template-columns: 1fr; }
     }
 
@@ -89,12 +115,12 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 15px;
+      margin-bottom: 15px;
     }
 
     .card h2, .card h3 {
-      margin: 0 0 12px;
+      margin: 0 0 11px;
       font-size: 15px;
       color: #dbeafe;
     }
@@ -102,21 +128,21 @@
     .roles-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
     .role-btn {
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: 0.15s;
     }
 
@@ -127,15 +153,21 @@
       color: #fff;
       font-weight: 600;
     }
+    .role-btn.done::after {
+      content: "✓";
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    .role-btn.active.done::after { color: #fff; }
 
     .role-info {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
+      padding: 9px 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     label {
@@ -157,7 +189,7 @@
       margin-bottom: 10px;
     }
 
-    textarea { min-height: 110px; resize: vertical; }
+    textarea { min-height: 105px; resize: vertical; }
 
     .actions {
       display: flex;
@@ -169,8 +201,8 @@
     button.btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
+      padding: 8px 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
@@ -180,7 +212,6 @@
     button.btn.secondary { background: #334155; }
     button.btn.success { background: var(--accent-2); color: #052e16; }
     button.btn.warn { background: var(--warn); color: #1f1300; }
-    button.btn.danger { background: var(--danger); }
     button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .auto-toggle {
@@ -193,14 +224,47 @@
     }
     .auto-toggle input { width: auto; margin: 0; }
 
-    .output-box {
+    /* عرض المحادثة / المخرج */
+    .chat-stream {
       background: #090e1c;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      white-space: pre-wrap;
-      min-height: 180px;
+      min-height: 220px;
+      max-height: 460px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble {
+      border-radius: 12px;
+      padding: 11px 13px;
       font-size: 13.5px;
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
+      word-break: break-word;
+    }
+
+    .bubble.task-bubble {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      align-self: flex-start;
+      max-width: 92%;
+    }
+
+    .bubble.reply-bubble {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      align-self: stretch;
+    }
+
+    .bubble-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
     }
 
     .status-msg {
@@ -220,8 +284,93 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
 
-    .archive-item {
+    .mini-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-btn {
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1426;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--accent); }
+
+    /* نافذة الأرشيف المستقلة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 18, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-window {
+      width: 100%;
+      max-width: 920px;
+      max-height: 86vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 700px) {
+      .filter-row { grid-template-columns: 1fr; }
+    }
+    .filter-row input, .filter-row select { margin-bottom: 0; }
+
+    .project-group {
       background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .project-group-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #93c5fd;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .archive-item {
+      background: #0d1426;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
@@ -233,73 +382,90 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 6px;
-      color: #93c5fd;
+      color: #dbeafe;
       font-weight: 600;
     }
 
-    .mini-btns { display: flex; gap: 6px; }
-    .mini-btn {
-      padding: 4px 8px;
-      font-size: 11.5px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #0d1426;
+    .archive-text {
+      white-space: pre-wrap;
+      unicode-bidi: plaintext;
       color: var(--text);
-      cursor: pointer;
+      font-size: 12.5px;
     }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <div class="brand">🎬 وكالة الإنتاج الذكية — خط متسلسل</div>
-    <div class="token-meter" id="tokenMeter">
-      <span class="dot" id="tokenDot"></span>
-      <span id="tokenText">حالة التوكنز: بانتظار أول طلب</span>
+    <div class="brand">
+      <span>🎬 وكالة الإنتاج الذكية</span>
+      <span class="project-tag" id="currentProjectBadge">المشروع: مشروع #1</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="token-meter" id="tokenMeter">
+        <span class="dot" id="tokenDot"></span>
+        <span id="tokenText">جاهز</span>
+      </div>
+      <button class="mini-btn" onclick="openArchiveModal()">🗂️ الأرشيف (<span id="topArchiveCount">0</span>)</button>
+      <button class="mini-btn" onclick="startNewProject()">➕ مشروع جديد</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- العمود الرئيسي: الأدوار، المهمة، المخرج، والنقل التلقائي -->
+  <main class="container" id="mainContainer">
+    <!-- العمود الرئيسي -->
     <div>
       <section class="card">
         <h2>1. ترتيب الأدوار (من البداية للنهاية)</h2>
         <div class="roles-bar" id="rolesBar"></div>
         <div class="role-info" id="roleInfo"></div>
 
+        <label for="projectNameInput">اسم المشروع الحالي (لتجميع المراحل تلقائياً في الأرشيف)</label>
+        <input type="text" id="projectNameInput" onchange="renameCurrentProject(this.value)" placeholder="مثال: فيديو تريند سريع..." />
+
         <label for="taskInput">المهمة المطلوبة للدور المحدد حالياً</label>
         <textarea id="taskInput" placeholder="اكتب المهمة هنا، أو استخدم زر (نقل للتالي تلقائياً) بعد انتهاء الدور السابق..."></textarea>
 
         <div class="actions">
           <button class="btn" id="runSelectedBtn" onclick="runSelectedRole()">▶ تكليف المحدد فقط</button>
-          <button class="btn secondary" id="runCeoPlanBtn" onclick="runCeoDistribution()">📋 تقسيم الأدوار (المدير التنفيذي)</button>
-          <button class="btn success" id="transferNextBtn" onclick="transferToNextRole(false)">➡ نقل للتالي تلقائياً</button>
+          <button class="btn secondary" id="runCeoPlanBtn" onclick="runCeoDistribution()">📋 تقسيم الأدوار</button>
+          <button class="btn success" id="transferNextBtn" onclick="transferToNextRole()">➡ نقل للتالي تلقائياً</button>
           <label class="auto-toggle">
             <input type="checkbox" id="autoRunNextCheck" />
             تشغيل فوري بعد النقل
           </label>
         </div>
 
-        <div class="status-msg" id="statusMsg">جاهز للعمل المنفرد — يُنصح بتكليف موظف واحد في كل مرة للحفاظ على حد التوكنز في الدقيقة.</div>
+        <div class="status-msg" id="statusMsg">جاهز للعمل المنفرد — كل مرحلة ناجحة تُحفظ تلقائياً في الأرشيف.</div>
       </section>
 
       <section class="card">
-        <h2>2. مخرج الدور الحالي</h2>
+        <h2>2. شاشة المحادثة والمخرج للدور الحالي</h2>
         <div class="actions" style="margin-bottom: 10px;">
-          <button class="mini-btn" onclick="copyCurrentOutput()">نسخ المخرج</button>
-          <button class="mini-btn" onclick="saveCurrentToArchive()">حفظ في الأرشيف</button>
-          <button class="mini-btn" onclick="clearCurrentOutput()">مسح المخرج</button>
+          <button class="mini-btn" onclick="copyCurrentOutput()">📋 نسخ المخرج</button>
+          <button class="mini-btn" onclick="condenseCurrentOutput()">✂️ اختصار المخرج</button>
+          <button class="mini-btn" onclick="toggleExpandView()" id="expandBtn">⛶ توسيع الشاشة</button>
+          <button class="mini-btn" onclick="clearCurrentOutput()">🗑️ مسح المخرج</button>
         </div>
-        <div class="output-box" id="outputBox">لا يوجد مخرج بعد لهذا الدور.</div>
+        <div class="chat-stream" id="chatStream"></div>
       </section>
     </div>
 
-    <!-- العمود الجانبي: إعدادات الربط، تعليمات الدور، والأرشيف -->
-    <div>
+    <!-- العمود الجانبي -->
+    <div class="side-col">
       <section class="card">
-        <h3>3. إعدادات الاتصال (Groq / OpenAI Compatible)</h3>
+        <h3>3. إعدادات المزود والاتصال</h3>
+
+        <label for="providerPresetSelect">اختيار مزود محفوظ سريع</label>
+        <select id="providerPresetSelect" onchange="applyProviderPreset()">
+          <option value="groq">Groq (OpenAI Compatible)</option>
+          <option value="openrouter">OpenRouter (OpenAI Compatible)</option>
+          <option value="custom">مخصص / محلي</option>
+        </select>
+
         <label for="baseUrlInput">رابط API الأساسي</label>
         <input type="text" id="baseUrlInput" value="https://api.groq.com/openai/v1" />
 
@@ -315,10 +481,10 @@
         </div>
 
         <label for="apiKeyInput">مفتاح API Key</label>
-        <input type="password" id="apiKeyInput" placeholder="gsk_..." />
+        <input type="password" id="apiKeyInput" placeholder="gsk_... أو مفتاح المزود" />
 
         <div class="actions">
-          <button class="btn secondary" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+          <button class="btn secondary" onclick="saveSettings()">💾 حفظ إعدادات المزود</button>
         </div>
       </section>
 
@@ -330,20 +496,51 @@
           <button class="mini-btn" onclick="resetRolePrompt()">استعادة الافتراضي</button>
         </div>
       </section>
-
-      <section class="card">
-        <h3>5. الأرشيف (<span id="archiveCount">0</span>)</h3>
-        <div id="archiveList"></div>
-      </section>
     </div>
   </main>
+
+  <!-- نافذة الأرشيف المستقلة -->
+  <div class="modal-backdrop" id="archiveModal" onclick="handleBackdropClick(event)">
+    <div class="modal-window">
+      <div class="modal-header">
+        <strong>🗂️ نافذة الأرشيف المجمّع حسب المشاريع</strong>
+        <div class="mini-btns">
+          <button class="mini-btn" onclick="clearAllArchive()">مسح الأرشيف بالكامل</button>
+          <button class="mini-btn" onclick="closeArchiveModal()">✕ إغلاق</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="filter-row">
+          <input type="text" id="archiveSearchInput" oninput="renderArchiveModal()" placeholder="🔍 ابحث في المخرجات أو أسماء المشاريع..." />
+          <select id="archiveRoleFilter" onchange="renderArchiveModal()">
+            <option value="ALL">كل الأدوار</option>
+          </select>
+          <select id="archiveProjectFilter" onchange="renderArchiveModal()">
+            <option value="ALL">كل المشاريع</option>
+          </select>
+        </div>
+
+        <div id="archiveModalContent"></div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const STORAGE_KEYS = {
       settings: 'ai_agency_v2_settings',
+      providers: 'ai_agency_v2_providers',
       prompts: 'ai_agency_v2_prompts',
       archive: 'ai_agency_v2_archive',
-      outputs: 'ai_agency_v2_outputs'
+      outputs: 'ai_agency_v2_outputs',
+      tasks: 'ai_agency_v2_tasks',
+      project: 'ai_agency_v2_project'
+    };
+
+    const PROVIDER_DEFAULTS = {
+      groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-20b' },
+      openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'openrouter/free' },
+      custom: { baseUrl: 'https://api.groq.com/openai/v1', model: 'openai/gpt-oss-20b' }
     };
 
     const PIPELINE_ROLES = [
@@ -421,10 +618,16 @@
       }
     ];
 
-    let currentRoleIndex = 1; // نبدأ بالبحث (التريند) بعد المدير التنفيذي أو يمكن التبديل لأي دور بضغطة واحدة
+    let currentRoleIndex = 1;
     let customPrompts = loadJson(STORAGE_KEYS.prompts, {});
     let archiveItems = loadJson(STORAGE_KEYS.archive, []);
     let roleOutputs = loadJson(STORAGE_KEYS.outputs, {});
+    let roleTasks = loadJson(STORAGE_KEYS.tasks, {});
+    let savedProviders = loadJson(STORAGE_KEYS.providers, {});
+    let currentProject = localStorage.getItem(STORAGE_KEYS.project) || 'مشروع #1';
+
+    let tokenState = { remaining: null, limit: null, resetSec: null, rateLimited: false };
+    let countdownTimer = null;
 
     function loadJson(key, fallback) {
       try {
@@ -441,20 +644,83 @@
 
     function init() {
       const settings = loadJson(STORAGE_KEYS.settings, {
+        provider: 'groq',
         baseUrl: 'https://api.groq.com/openai/v1',
         model: 'openai/gpt-oss-20b',
         maxTokens: 650,
         apiKey: ''
       });
 
+      document.getElementById('providerPresetSelect').value = settings.provider || 'groq';
       document.getElementById('baseUrlInput').value = settings.baseUrl || 'https://api.groq.com/openai/v1';
       document.getElementById('modelInput').value = settings.model || 'openai/gpt-oss-20b';
       document.getElementById('maxTokensInput').value = settings.maxTokens || 650;
       document.getElementById('apiKeyInput').value = settings.apiKey || '';
 
+      updateProjectUI();
+      populateRoleFilter();
       renderRolesBar();
       selectRole(currentRoleIndex);
-      renderArchive();
+      updateArchiveCounter();
+
+      const taskInput = document.getElementById('taskInput');
+      taskInput.addEventListener('input', () => {
+        const role = PIPELINE_ROLES[currentRoleIndex];
+        roleTasks[role.id] = taskInput.value;
+        saveJson(STORAGE_KEYS.tasks, roleTasks);
+      });
+    }
+
+    function updateProjectUI() {
+      document.getElementById('currentProjectBadge').textContent = `المشروع: ${currentProject}`;
+      document.getElementById('projectNameInput').value = currentProject;
+      localStorage.setItem(STORAGE_KEYS.project, currentProject);
+    }
+
+    function renameCurrentProject(newName) {
+      const trimmed = (newName || '').trim();
+      currentProject = trimmed || 'مشروع بدون اسم';
+      updateProjectUI();
+    }
+
+    function startNewProject() {
+      const nextNum = (archiveItems.length ? Math.max(...archiveItems.map(i => i.projectNum || 1)) : 1) + 1;
+      currentProject = `مشروع #${nextNum}`;
+      roleOutputs = {};
+      saveJson(STORAGE_KEYS.outputs, roleOutputs);
+      updateProjectUI();
+      renderRolesBar();
+      renderChatStream();
+      setStatus(`بدأ مشروع جديد (${currentProject}). المراحل السابقة محفوظة داخل الأرشيف.`, 'ok');
+    }
+
+    function applyProviderPreset() {
+      const preset = document.getElementById('providerPresetSelect').value;
+      const saved = savedProviders[preset];
+      const def = PROVIDER_DEFAULTS[preset] || PROVIDER_DEFAULTS.custom;
+
+      document.getElementById('baseUrlInput').value = saved?.baseUrl || def.baseUrl;
+      document.getElementById('modelInput').value = saved?.model || def.model;
+      document.getElementById('apiKeyInput').value = saved?.apiKey || '';
+    }
+
+    function saveSettings() {
+      const provider = document.getElementById('providerPresetSelect').value;
+      const settings = {
+        provider,
+        baseUrl: document.getElementById('baseUrlInput').value.trim(),
+        model: document.getElementById('modelInput').value.trim(),
+        maxTokens: Number(document.getElementById('maxTokensInput').value) || 650,
+        apiKey: document.getElementById('apiKeyInput').value.trim()
+      };
+      savedProviders[provider] = {
+        baseUrl: settings.baseUrl,
+        model: settings.model,
+        apiKey: settings.apiKey
+      };
+      saveJson(STORAGE_KEYS.providers, savedProviders);
+      saveJson(STORAGE_KEYS.settings, settings);
+      setStatus(`تم حفظ إعدادات المزود (${provider}) بنجاح.`, 'ok');
     }
 
     function renderRolesBar() {
@@ -462,7 +728,8 @@
       bar.innerHTML = '';
       PIPELINE_ROLES.forEach((role, idx) => {
         const btn = document.createElement('button');
-        btn.className = 'role-btn' + (idx === currentRoleIndex ? ' active' : '');
+        const hasOut = Boolean(getCleanOutputForRoleId(role.id));
+        btn.className = 'role-btn' + (idx === currentRoleIndex ? ' active' : '') + (hasOut ? ' done' : '');
         btn.textContent = `${idx + 1}. ${role.icon} ${role.name}`;
         btn.onclick = () => selectRole(idx);
         bar.appendChild(btn);
@@ -473,22 +740,42 @@
       currentRoleIndex = idx;
       renderRolesBar();
       const role = PIPELINE_ROLES[currentRoleIndex];
-      document.getElementById('roleInfo').textContent = `الدور المحدد: ${role.name} — ${role.desc}`;
+      document.getElementById('roleInfo').textContent = `الدور: ${role.name} — ${role.desc}`;
       document.getElementById('systemPromptInput').value = customPrompts[role.id] || role.defaultPrompt;
-
-      const out = roleOutputs[role.id] || '';
-      document.getElementById('outputBox').textContent = out || 'لا يوجد مخرج بعد لهذا الدور.';
+      document.getElementById('taskInput').value = roleTasks[role.id] || '';
+      renderChatStream();
     }
 
-    function saveSettings() {
-      const settings = {
-        baseUrl: document.getElementById('baseUrlInput').value.trim(),
-        model: document.getElementById('modelInput').value.trim(),
-        maxTokens: Number(document.getElementById('maxTokensInput').value) || 650,
-        apiKey: document.getElementById('apiKeyInput').value.trim()
-      };
-      saveJson(STORAGE_KEYS.settings, settings);
-      setStatus('تم حفظ إعدادات الاتصال بنجاح.', 'ok');
+    function renderChatStream() {
+      const role = PIPELINE_ROLES[currentRoleIndex];
+      const stream = document.getElementById('chatStream');
+      const taskText = (roleTasks[role.id] || '').trim();
+      const outText = (roleOutputs[role.id] || '').trim();
+
+      if (!taskText && !outText) {
+        stream.innerHTML = '<div class="status-msg">لا توجد رسائل لهذا الدور في المشروع الحالي بعد. اكتب المهمة واضغط "تكليف المحدد فقط".</div>';
+        return;
+      }
+
+      let html = '';
+      if (taskText) {
+        html += `
+          <div class="bubble task-bubble">
+            <div class="bubble-meta">أنت • مهمة إلى (${role.name})</div>
+            <div>${escapeHtml(taskText)}</div>
+          </div>
+        `;
+      }
+      if (outText) {
+        html += `
+          <div class="bubble reply-bubble">
+            <div class="bubble-meta">${role.icon} ${role.name} • المخرج</div>
+            <div>${escapeHtml(outText)}</div>
+          </div>
+        `;
+      }
+      stream.innerHTML = html;
+      stream.scrollTop = stream.scrollHeight;
     }
 
     function saveRolePrompt() {
@@ -512,33 +799,82 @@
       el.className = 'status-msg' + (type ? ' ' + type : '');
     }
 
-    function updateTokenMeter(remaining, limit, reset, isRateLimited = false) {
+    /* مؤشر التوكنز مع عد تنازلي وعودة تلقائية */
+    function parseSeconds(resetVal) {
+      if (!resetVal) return null;
+      const s = String(resetVal).trim();
+      if (s.endsWith('ms')) return Math.max(0, parseFloat(s) / 1000);
+      if (s.endsWith('s')) return Math.max(0, parseFloat(s));
+      const num = parseFloat(s);
+      return Number.isNaN(num) ? null : Math.max(0, num);
+    }
+
+    function renderTokenMeter() {
       const dot = document.getElementById('tokenDot');
       const text = document.getElementById('tokenText');
 
       dot.className = 'dot';
-      if (isRateLimited) {
+      if (tokenState.rateLimited && tokenState.resetSec > 0) {
         dot.classList.add('danger');
-      } else if (remaining !== null && !Number.isNaN(Number(remaining)) && Number(remaining) < 250) {
+      } else if (tokenState.remaining !== null && Number(tokenState.remaining) < 300) {
         dot.classList.add('warn');
       }
 
-      const remStr = remaining !== null ? remaining : '—';
-      const limStr = limit !== null ? limit : '—';
-      const rstStr = reset !== null ? reset : '—';
-      text.textContent = `التوكنز المتبقية: ${remStr} / ${limStr} | إعادة التعيين: ${rstStr}`;
+      const remStr = tokenState.remaining !== null ? tokenState.remaining : '—';
+      const limStr = tokenState.limit !== null ? tokenState.limit : '—';
+      const rstStr = tokenState.resetSec !== null && tokenState.resetSec > 0
+        ? `${tokenState.resetSec.toFixed(1)}s`
+        : 'جاهز';
+
+      text.textContent = `توكنز: ${remStr}/${limStr} | تجديد: ${rstStr}`;
     }
 
-    function parseRateLimitFromError(errText) {
-      const limitMatch = errText.match(/Limit\s+(\d+)/i);
-      const usedMatch = errText.match(/Used\s+(\d+)/i);
-      const tryAgainMatch = errText.match(/try again in\s+([0-9.]+s)/i);
-      if (limitMatch || usedMatch || tryAgainMatch) {
-        const lim = limitMatch ? Number(limitMatch[1]) : null;
-        const used = usedMatch ? Number(usedMatch[1]) : null;
-        const rem = (lim !== null && used !== null) ? Math.max(0, lim - used) : 0;
-        const rst = tryAgainMatch ? tryAgainMatch[1] : 'قريباً';
-        updateTokenMeter(rem, lim, rst, true);
+    function startCountdown(seconds) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      tokenState.resetSec = seconds;
+      renderTokenMeter();
+
+      if (seconds <= 0) {
+        tokenState.rateLimited = false;
+        renderTokenMeter();
+        return;
+      }
+
+      countdownTimer = setInterval(() => {
+        tokenState.resetSec = Math.max(0, Number((tokenState.resetSec - 0.5).toFixed(1)));
+        if (tokenState.resetSec <= 0) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          tokenState.rateLimited = false;
+          renderTokenMeter();
+          setStatus('انتهت فترة إعادة التعيين — يمكنك الإرسال الآن.', 'ok');
+        } else {
+          renderTokenMeter();
+        }
+      }, 500);
+    }
+
+    function updateTokenFromHeadersOrError(remHeader, limHeader, rstHeader, errText = '', is429 = false) {
+      if (remHeader !== null && remHeader !== '') tokenState.remaining = Number(remHeader);
+      if (limHeader !== null && limHeader !== '') tokenState.limit = Number(limHeader);
+
+      let sec = parseSeconds(rstHeader);
+      if (errText) {
+        const limitMatch = errText.match(/Limit\s+(\d+)/i);
+        const usedMatch = errText.match(/Used\s+(\d+)/i);
+        const tryMatch = errText.match(/try again in\s+([0-9.]+s)/i);
+        if (limitMatch) tokenState.limit = Number(limitMatch[1]);
+        if (limitMatch && usedMatch) {
+          tokenState.remaining = Math.max(0, Number(limitMatch[1]) - Number(usedMatch[1]));
+        }
+        if (tryMatch) sec = parseSeconds(tryMatch[1]);
+      }
+
+      tokenState.rateLimited = is429;
+      if (sec !== null) {
+        startCountdown(sec);
+      } else {
+        renderTokenMeter();
       }
     }
 
@@ -548,12 +884,8 @@
       const maxTokens = Number(document.getElementById('maxTokensInput').value) || 650;
       const apiKey = document.getElementById('apiKeyInput').value.trim();
 
-      if (!apiKey) {
-        throw new Error('يرجى إدخال مفتاح API Key أولاً.');
-      }
-      if (!model) {
-        throw new Error('يرجى تحديد اسم النموذج (Model).');
-      }
+      if (!apiKey) throw new Error('يرجى إدخال مفتاح API Key أولاً.');
+      if (!model) throw new Error('يرجى تحديد اسم النموذج.');
 
       const res = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
@@ -575,21 +907,18 @@
       const remHeader = res.headers.get('x-ratelimit-remaining-tokens');
       const limHeader = res.headers.get('x-ratelimit-limit-tokens');
       const rstHeader = res.headers.get('x-ratelimit-reset-tokens');
-      if (remHeader !== null || limHeader !== null || rstHeader !== null) {
-        updateTokenMeter(remHeader, limHeader, rstHeader, !res.ok && res.status === 429);
-      }
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         const errMsg = data?.error?.message || `HTTP ${res.status}`;
-        if (res.status === 429) parseRateLimitFromError(errMsg);
+        updateTokenFromHeadersOrError(remHeader, limHeader, rstHeader, errMsg, res.status === 429);
         throw new Error(errMsg);
       }
 
+      updateTokenFromHeadersOrError(remHeader, limHeader, rstHeader, '', false);
+
       const content = data?.choices?.[0]?.message?.content?.trim();
-      if (!content) {
-        throw new Error('لم يرجع النموذج نصاً في الاستجابة.');
-      }
+      if (!content) throw new Error('لم يرجع النموذج نصاً في الاستجابة.');
       return content;
     }
 
@@ -597,6 +926,24 @@
       document.getElementById('runSelectedBtn').disabled = busy;
       document.getElementById('runCeoPlanBtn').disabled = busy;
       document.getElementById('transferNextBtn').disabled = busy;
+    }
+
+    function autoSaveToArchive(role, content) {
+      const match = currentProject.match(/(\d+)/);
+      const projectNum = match ? Number(match[1]) : 1;
+
+      archiveItems.unshift({
+        id: Date.now() + Math.floor(Math.random() * 100),
+        projectName: currentProject,
+        projectNum,
+        roleId: role.id,
+        roleName: role.name,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        content
+      });
+      saveJson(STORAGE_KEYS.archive, archiveItems);
+      updateArchiveCounter();
+      renderRolesBar();
     }
 
     async function runSelectedRole() {
@@ -607,6 +954,9 @@
       }
 
       const role = PIPELINE_ROLES[currentRoleIndex];
+      roleTasks[role.id] = task;
+      saveJson(STORAGE_KEYS.tasks, roleTasks);
+
       const sysPrompt = document.getElementById('systemPromptInput').value.trim() || role.defaultPrompt;
 
       setButtonsBusy(true);
@@ -616,8 +966,9 @@
         const result = await callModel(sysPrompt, task);
         roleOutputs[role.id] = result;
         saveJson(STORAGE_KEYS.outputs, roleOutputs);
-        document.getElementById('outputBox').textContent = result;
-        setStatus(`اكتمل مخرج (${role.name}). يمكنك الآن الضغط على "نقل للتالي تلقائياً".`, 'ok');
+        autoSaveToArchive(role, result);
+        renderChatStream();
+        setStatus(`اكتمل (${role.name}) وتم حفظه تلقائياً في الأرشيف تحت "${currentProject}".`, 'ok');
       } catch (err) {
         setStatus(`خطأ في (${role.name}): ${err.message}`, 'err');
       } finally {
@@ -633,17 +984,21 @@
       }
 
       const ceoRole = PIPELINE_ROLES[0];
+      roleTasks[ceoRole.id] = task;
+      saveJson(STORAGE_KEYS.tasks, roleTasks);
+
       const ceoPrompt = customPrompts[ceoRole.id] || ceoRole.defaultPrompt;
 
       setButtonsBusy(true);
-      setStatus('المدير التنفيذي يقوم بتقسيم الأدوار وتحديد المطلوب لكل مرحلة...');
+      setStatus('المدير التنفيذي يقوم بتقسيم الأدوار...');
 
       try {
         const plan = await callModel(ceoPrompt, task);
         roleOutputs[ceoRole.id] = plan;
         saveJson(STORAGE_KEYS.outputs, roleOutputs);
+        autoSaveToArchive(ceoRole, plan);
         selectRole(0);
-        setStatus('تم تقسيم الأدوار بواسطة المدير التنفيذي. اختر الدور الأول أو انقله للتالي.', 'ok');
+        setStatus('تم تقسيم الأدوار وحفظه تلقائياً في الأرشيف.', 'ok');
       } catch (err) {
         setStatus(`خطأ من المدير التنفيذي: ${err.message}`, 'err');
       } finally {
@@ -651,16 +1006,44 @@
       }
     }
 
-    function getCleanOutputForCurrentRole() {
+    async function condenseCurrentOutput() {
       const role = PIPELINE_ROLES[currentRoleIndex];
-      const raw = (roleOutputs[role.id] || '').trim();
-      if (!raw || raw === 'لا يوجد مخرج بعد لهذا الدور.') return '';
+      const currentOut = getCleanOutputForRoleId(role.id);
+      if (!currentOut) {
+        setStatus('لا يوجد مخرج حالي لاختصاره.', 'err');
+        return;
+      }
+
+      setButtonsBusy(true);
+      setStatus(`جاري اختصار مخرج (${role.name})...`);
+
+      try {
+        const shortOut = await callModel(
+          'أنت مساعد اختصار دقيق. اختصر النص التالي مع الحفاظ على النقاط الأساسية والمعلومات الجوهرية فقط دون إطالة.',
+          currentOut
+        );
+        roleOutputs[role.id] = shortOut;
+        saveJson(STORAGE_KEYS.outputs, roleOutputs);
+        autoSaveToArchive(role, shortOut);
+        renderChatStream();
+        setStatus('تم اختصار المخرج وحفظ النسخة المختصرة في الأرشيف.', 'ok');
+      } catch (err) {
+        setStatus(`تعذر الاختصار: ${err.message}`, 'err');
+      } finally {
+        setButtonsBusy(false);
+      }
+    }
+
+    function getCleanOutputForRoleId(roleId) {
+      const raw = (roleOutputs[roleId] || '').trim();
+      if (!raw) return '';
       if (/rate limit reached|does not exist or you do not have access/i.test(raw)) return '';
       return raw;
     }
 
-    function transferToNextRole(fromAuto = false) {
-      const cleanOutput = getCleanOutputForCurrentRole();
+    function transferToNextRole() {
+      const currentRole = PIPELINE_ROLES[currentRoleIndex];
+      const cleanOutput = getCleanOutputForRoleId(currentRole.id);
       if (!cleanOutput) {
         setStatus('لا يوجد مخرج نظيف وجاهز للنقل من الدور الحالي.', 'err');
         return;
@@ -668,22 +1051,28 @@
 
       const nextIdx = (currentRoleIndex + 1) % PIPELINE_ROLES.length;
       const nextRole = PIPELINE_ROLES[nextIdx];
+      const nextTaskText = `${nextRole.transferPrefix}${cleanOutput}`;
+
+      roleTasks[nextRole.id] = nextTaskText;
+      saveJson(STORAGE_KEYS.tasks, roleTasks);
 
       selectRole(nextIdx);
-      document.getElementById('taskInput').value = `${nextRole.transferPrefix}${cleanOutput}`;
+      document.getElementById('taskInput').value = nextTaskText;
+      renderChatStream();
 
       const autoRun = document.getElementById('autoRunNextCheck').checked;
-      if (autoRun && !fromAuto) {
-        setStatus(`تم النقل إلى (${nextRole.name}) مع تفعيل التشغيل الفوري...`, 'ok');
+      if (autoRun) {
+        setStatus(`تم النقل إلى (${nextRole.name}) مع التشغيل الفوري...`, 'ok');
         runSelectedRole();
       } else {
-        setStatus(`تم نقل المخرج إلى (${nextRole.name}) وتعبئة المهمة. راجعها ثم اضغط "تكليف المحدد فقط".`, 'ok');
+        setStatus(`تم النقل إلى (${nextRole.name}). راجع المهمة ثم اضغط "تكليف المحدد فقط".`, 'ok');
       }
     }
 
     function copyCurrentOutput() {
-      const text = document.getElementById('outputBox').textContent;
-      if (!text || text === 'لا يوجد مخرج بعد لهذا الدور.') return;
+      const role = PIPELINE_ROLES[currentRoleIndex];
+      const text = roleOutputs[role.id] || '';
+      if (!text) return;
       navigator.clipboard.writeText(text);
       setStatus('تم نسخ المخرج إلى الحافظة.', 'ok');
     }
@@ -692,66 +1081,157 @@
       const role = PIPELINE_ROLES[currentRoleIndex];
       delete roleOutputs[role.id];
       saveJson(STORAGE_KEYS.outputs, roleOutputs);
-      document.getElementById('outputBox').textContent = 'لا يوجد مخرج بعد لهذا الدور.';
+      renderRolesBar();
+      renderChatStream();
       setStatus('تم مسح مخرج الدور الحالي.', 'ok');
     }
 
-    function saveCurrentToArchive() {
-      const role = PIPELINE_ROLES[currentRoleIndex];
-      const content = getCleanOutputForCurrentRole();
-      if (!content) {
-        setStatus('لا يوجد مخرج صالح لحفظه في الأرشيف.', 'err');
-        return;
-      }
-      archiveItems.unshift({
-        id: Date.now(),
-        roleName: role.name,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        content
-      });
-      saveJson(STORAGE_KEYS.archive, archiveItems);
-      renderArchive();
-      setStatus(`تم حفظ مخرج (${role.name}) في الأرشيف.`, 'ok');
+    function toggleExpandView() {
+      const container = document.getElementById('mainContainer');
+      const btn = document.getElementById('expandBtn');
+      const expanded = container.classList.toggle('expanded');
+      btn.textContent = expanded ? '◱ تصغير الشاشة' : '⛶ توسيع الشاشة';
     }
 
-    function loadArchiveToTask(id) {
+    /* نافذة الأرشيف */
+    function updateArchiveCounter() {
+      document.getElementById('topArchiveCount').textContent = archiveItems.length;
+    }
+
+    function populateRoleFilter() {
+      const sel = document.getElementById('archiveRoleFilter');
+      sel.innerHTML = '<option value="ALL">كل الأدوار</option>' +
+        PIPELINE_ROLES.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+    }
+
+    function populateProjectFilter() {
+      const sel = document.getElementById('archiveProjectFilter');
+      const prev = sel.value || 'ALL';
+      const projects = [...new Set(archiveItems.map(i => i.projectName || 'مشروع #1'))];
+      sel.innerHTML = '<option value="ALL">كل المشاريع</option>' +
+        projects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      if (projects.includes(prev)) sel.value = prev;
+    }
+
+    function openArchiveModal() {
+      populateProjectFilter();
+      renderArchiveModal();
+      document.getElementById('archiveModal').classList.add('open');
+    }
+
+    function closeArchiveModal() {
+      document.getElementById('archiveModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'archiveModal') closeArchiveModal();
+    }
+
+    function renderArchiveModal() {
+      populateProjectFilter();
+      const q = (document.getElementById('archiveSearchInput').value || '').trim().toLowerCase();
+      const roleFilter = document.getElementById('archiveRoleFilter').value;
+      const projFilter = document.getElementById('archiveProjectFilter').value;
+      const container = document.getElementById('archiveModalContent');
+
+      const filtered = archiveItems.filter(item => {
+        const matchRole = roleFilter === 'ALL' || item.roleId === roleFilter;
+        const matchProj = projFilter === 'ALL' || (item.projectName || 'مشروع #1') === projFilter;
+        const matchQuery = !q ||
+          (item.content || '').toLowerCase().includes(q) ||
+          (item.roleName || '').toLowerCase().includes(q) ||
+          (item.projectName || '').toLowerCase().includes(q);
+        return matchRole && matchProj && matchQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="status-msg">لا توجد عناصر مطابقة في الأرشيف.</div>';
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach(item => {
+        const pName = item.projectName || 'مشروع #1';
+        if (!grouped[pName]) grouped[pName] = [];
+        grouped[pName].push(item);
+      });
+
+      container.innerHTML = Object.entries(grouped).map(([projName, items]) => `
+        <div class="project-group">
+          <div class="project-group-title">
+            <span>📁 ${escapeHtml(projName)} (${items.length} مرحلة محفوظة)</span>
+            <button class="mini-btn" onclick="copyProjectBundle('${escapeJs(projName)}')">📋 نسخ المشروع مجمّعاً</button>
+          </div>
+          ${items.map(item => `
+            <div class="archive-item">
+              <div class="archive-item-head">
+                <span>${escapeHtml(item.roleName)} • ${escapeHtml(item.time || '')}</span>
+                <div class="mini-btns">
+                  <button class="mini-btn" onclick="useArchiveItem(${item.id})">استخدام في المهمة</button>
+                  <button class="mini-btn" onclick="copyArchiveItem(${item.id})">نسخ</button>
+                  <button class="mini-btn" onclick="deleteArchiveItem(${item.id})">حذف</button>
+                </div>
+              </div>
+              <div class="archive-text">${escapeHtml(item.content)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function useArchiveItem(id) {
       const item = archiveItems.find(x => x.id === id);
       if (!item) return;
+      const idx = PIPELINE_ROLES.findIndex(r => r.id === item.roleId);
+      if (idx !== -1) selectRole(idx);
+      const role = PIPELINE_ROLES[currentRoleIndex];
+      roleTasks[role.id] = item.content;
+      saveJson(STORAGE_KEYS.tasks, roleTasks);
       document.getElementById('taskInput').value = item.content;
-      setStatus(`تم تحميل عنصر الأرشيف (${item.roleName}) إلى خانة المهمة.`, 'ok');
+      renderChatStream();
+      closeArchiveModal();
+      setStatus(`تم تحميل عنصر (${item.roleName}) إلى خانة المهمة.`, 'ok');
+    }
+
+    function copyArchiveItem(id) {
+      const item = archiveItems.find(x => x.id === id);
+      if (!item) return;
+      navigator.clipboard.writeText(item.content);
+      setStatus('تم نسخ العنصر من الأرشيف.', 'ok');
+    }
+
+    function copyProjectBundle(projName) {
+      const items = archiveItems.filter(i => (i.projectName || 'مشروع #1') === projName).slice().reverse();
+      if (!items.length) return;
+      const bundle = items.map(i => `=== ${i.roleName} (${i.time || ''}) ===\n${i.content}`).join('\n\n');
+      navigator.clipboard.writeText(bundle);
+      setStatus(`تم نسخ جميع مخرجات "${projName}" مجمّعة.`, 'ok');
     }
 
     function deleteArchiveItem(id) {
       archiveItems = archiveItems.filter(x => x.id !== id);
       saveJson(STORAGE_KEYS.archive, archiveItems);
-      renderArchive();
+      updateArchiveCounter();
+      renderRolesBar();
+      renderArchiveModal();
     }
 
-    function renderArchive() {
-      document.getElementById('archiveCount').textContent = archiveItems.length;
-      const list = document.getElementById('archiveList');
-      if (!archiveItems.length) {
-        list.innerHTML = '<div class="status-msg">الأرشيف فارغ حالياً.</div>';
-        return;
-      }
-      list.innerHTML = archiveItems.map(item => `
-        <div class="archive-item">
-          <div class="archive-item-head">
-            <span>${item.roleName} • ${item.time}</span>
-            <div class="mini-btns">
-              <button class="mini-btn" onclick="loadArchiveToTask(${item.id})">استخدام</button>
-              <button class="mini-btn" onclick="deleteArchiveItem(${item.id})">حذف</button>
-            </div>
-          </div>
-          <div>${escapeHtml(item.content.slice(0, 160))}${item.content.length > 160 ? '...' : ''}</div>
-        </div>
-      `).join('');
+    function clearAllArchive() {
+      archiveItems = [];
+      saveJson(STORAGE_KEYS.archive, archiveItems);
+      updateArchiveCounter();
+      renderRolesBar();
+      renderArchiveModal();
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     }
 
     init();
