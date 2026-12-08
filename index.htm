@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مقر وكالة المحتوى · مكتب حي</title>
+<title>مقر الشركة القابضة · فروع ومكاتب حيّة</title>
 <style>
 :root{--bg:#0d111b;--card:#151b2b;--card2:#1c2438;--text:#f1f5f9;--muted:#94a3b8;--line:#28324a;--brand:#6366f1;--brand2:#8b5cf6;--bad:#ef4444;--ok:#22c55e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.6}
-.wrap{max-width:1080px;margin:0 auto;padding:14px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.wrap{max-width:1100px;margin:0 auto;padding:14px;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
 .top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#182035,#111626);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h1{font-size:20px;margin:0 0 2px}
@@ -16,15 +16,16 @@ h1{font-size:20px;margin:0 0 2px}
 .pill{background:rgba(99,102,241,.18);border:1px solid rgba(129,140,248,.4);color:#c7d2fe;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stage{overflow-x:auto;border-radius:14px;border:1px solid #2f3b59;background:#0a0e17;-webkit-overflow-scrolling:touch}
-#map{display:block;width:max(100%,940px);aspect-ratio:1080/820;cursor:pointer}
+.stage{overflow-x:auto;border-radius:14px;border:1px solid #334164;background:#0a0e17;-webkit-overflow-scrolling:touch;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+#map{display:block;width:max(100%,940px);cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:13px}
 .chip.on{background:var(--brand);border-color:var(--brand2)}
 label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
 input,textarea,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;font-family:inherit}
-textarea{min-height:105px;resize:vertical}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+textarea{min-height:95px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 button{font-family:inherit;font-size:14px;border:0;border-radius:11px;padding:10px 14px;cursor:pointer;background:var(--brand);color:#fff;font-weight:600}
 button:active:not(:disabled){transform:translateY(1px)}
 button.sec{background:var(--card2);color:var(--text);border:1px solid var(--line)}
@@ -44,7 +45,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .res pre{margin:0;padding:12px;white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
 .bar{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok))}
-.lock-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.lock-box,.builder-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -52,8 +53,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="wrap">
   <div class="top-bar">
     <div>
-      <h1 id="t_title">🏢 مقر الوكالة · مكتب حي</h1>
-      <p class="sub" id="t_sub">تكلّم المدير التنفيذي فقط (عربي / English) · فيديو 1080×1920 (9:16)</p>
+      <h1 id="t_title">🏢 مقر الشركة · فروع ومكاتب حيّة</h1>
+      <p class="sub" id="t_sub">أنشئ فروعًا لمشاريعك وأضف أو عدّل غرفًا وموظفين من الصفحة مباشرة (عربي / English)</p>
     </div>
     <div class="top-actions">
       <button type="button" id="langBtn" class="sec small">🌐 English</button>
@@ -61,13 +62,139 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </div>
 
+  <!-- إدارة الفروع والأقسام -->
   <div class="card">
-    <h2 id="t_map_h">🗺️ خريطة المقر الحيّة <span class="badge" id="t_map_badge">(الموظفون يتحدثون ويتحركون للمدير والأقسام · المس موظفًا لاختياره)</span></h2>
+    <h2 id="t_branch_h">🏛️ الفروع والأقسام <span class="badge" id="t_branch_badge">(كل فرع له غرفه وموظفوه وذاكرته وأرشيفه المستقل)</span></h2>
+    <div class="row">
+      <select id="branchSelect" style="flex:1;min-width:220px"></select>
+      <button type="button" id="toggleNewBranch" class="grad small">➕ فرع / مشروع جديد</button>
+      <button type="button" id="toggleRenameBranch" class="sec small">✏️ تعديل اسم الفرع</button>
+      <button type="button" id="delBranchBtn" class="bad small">🗑️ حذف الفرع</button>
+      <button type="button" id="exportBtn" class="sec small">📤 تصدير</button>
+      <button type="button" id="importBtn" class="sec small">📥 استيراد</button>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+    </div>
+
+    <div id="renameBranchBox" class="builder-box hidden">
+      <label for="renBranchInput" id="t_ren_branch_lbl">الاسم الجديد للفرع الحالي</label>
+      <input id="renBranchInput" type="text">
+      <div class="row">
+        <button type="button" id="saveRenameBranchBtn" class="grad small">✓ حفظ الاسم</button>
+        <button type="button" id="cancelRenameBranchBtn" class="sec small">إلغاء</button>
+      </div>
+    </div>
+
+    <div id="newBranchBox" class="builder-box hidden">
+      <div class="grid2">
+        <div>
+          <label for="nbName" id="t_nb_name">اسم الفرع / المشروع</label>
+          <input id="nbName" type="text" placeholder="مثال: فرع الاستيراد والتصدير / فرع المتجر">
+        </div>
+        <div>
+          <label for="nbPreset" id="t_nb_preset">نموذج البداية</label>
+          <select id="nbPreset">
+            <option value="empty">فرع فارغ (المدير التنفيذي فقط + تضيف غرفك)</option>
+            <option value="ecommerce">قالب جاهز: التجارة الإلكترونية والمبيعات</option>
+            <option value="content">قالب جاهز: وكالة صناعة المحتوى</option>
+          </select>
+        </div>
+      </div>
+      <label for="nbRule" id="t_nb_rule">تعليمات عمل الفرع الأساسية (اختياري)</label>
+      <input id="nbRule" type="text" placeholder="مثال: قواعد العمل والعملة والجمهور المستهدف لهذا الفرع...">
+      <div class="row">
+        <button type="button" id="createBranchBtn">✓ إنشاء الفرع والانتقال إليه</button>
+        <button type="button" id="cancelBranchBtn" class="sec">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- خريطة الفرع + إضافة وتعديل الغرف والموظفين -->
+  <div class="card">
+    <h2 id="t_map_h">🗺️ خريطة الفرع الحيّة <span class="badge" id="t_map_badge">(الموظفون يعملون في مكاتبهم ويتوجهون للمكتبة أو المدير عند الحاجة)</span></h2>
     <div class="stage"><canvas id="map"></canvas></div>
     <div class="hint" id="selInfo"></div>
     <div class="chips" id="chips"></div>
+
+    <div class="row">
+      <button type="button" id="toggleAddRoom" class="sec small">🏗️ + إضافة غرفة وموظف جديد</button>
+      <button type="button" id="toggleEditRoom" class="sec small">✏️ تعديل المحدد</button>
+      <button type="button" id="delRoleBtn" class="bad small hidden">🗑️ حذف الموظف المحدد</button>
+    </div>
+
+    <!-- إضافة غرفة جديدة -->
+    <div id="addRoomBox" class="builder-box hidden">
+      <div class="grid2">
+        <div>
+          <label for="nrIcon" id="t_nr_icon">أيقونة الموظف</label>
+          <input id="nrIcon" type="text" value="🎙️" maxlength="4">
+        </div>
+        <div>
+          <label for="nrName" id="t_nr_name">اسم الغرفة / الموظف</label>
+          <input id="nrName" type="text" placeholder="مثال: استوديو الصوت / المبيعات / التخليص">
+        </div>
+        <div>
+          <label for="nrStyle" id="t_nr_style">شكل الشخصية</label>
+          <select id="nrStyle">
+            <option value="scout">باحث / كشاف (كاب)</option>
+            <option value="writer">كاتب / مخطط</option>
+            <option value="editor">مونتير / تقني (سماعة رأس)</option>
+            <option value="pub">نشر / تسويق (رباط رياضي)</option>
+            <option value="ceo">إداري / قيادي (بدلة وقبعة)</option>
+          </select>
+        </div>
+        <div>
+          <label for="nrColor" id="t_nr_color">لون زي الموظف</label>
+          <input id="nrColor" type="color" value="#10b981" style="height:44px;padding:4px">
+        </div>
+      </div>
+      <label for="nrDesc" id="t_nr_desc">وصف مختصر للدور</label>
+      <input id="nrDesc" type="text" placeholder="مثال: يجهّز التعليق الصوتي أو يتابع الشحنات">
+      <label for="nrSys" id="t_nr_sys">تعليمات الذكاء الاصطناعي لهذا الموظف (System Prompt)</label>
+      <textarea id="nrSys" style="min-height:75px" placeholder="اكتب تعليمات عمل هذا الموظف وما المطلوب منه في كل مهمة..."></textarea>
+      <div class="row">
+        <button type="button" id="createRoomBtn" class="grad">✓ بناء الغرفة وإضافة الموظف</button>
+        <button type="button" id="cancelRoomBtn" class="sec">إلغاء</button>
+      </div>
+    </div>
+
+    <!-- تعديل غرفة/موظف قائم من الصفحة -->
+    <div id="editRoomBox" class="builder-box hidden">
+      <div class="grid2">
+        <div>
+          <label for="erIcon" id="t_er_icon">أيقونة الموظف</label>
+          <input id="erIcon" type="text" maxlength="4">
+        </div>
+        <div>
+          <label for="erName" id="t_er_name">اسم الغرفة / الموظف</label>
+          <input id="erName" type="text">
+        </div>
+        <div>
+          <label for="erStyle" id="t_er_style">شكل الشخصية</label>
+          <select id="erStyle">
+            <option value="scout">باحث / كشاف (كاب)</option>
+            <option value="writer">كاتب / مخطط</option>
+            <option value="editor">مونتير / تقني (سماعة رأس)</option>
+            <option value="pub">نشر / تسويق (رباط رياضي)</option>
+            <option value="ceo">إداري / قيادي (بدلة وقبعة)</option>
+          </select>
+        </div>
+        <div>
+          <label for="erColor" id="t_er_color">لون زي الموظف</label>
+          <input id="erColor" type="color" style="height:44px;padding:4px">
+        </div>
+      </div>
+      <label for="erDesc" id="t_er_desc">وصف مختصر للدور</label>
+      <input id="erDesc" type="text">
+      <label for="erSys" id="t_er_sys">تعليمات الذكاء الاصطناعي لهذا الموظف</label>
+      <textarea id="erSys" style="min-height:75px"></textarea>
+      <div class="row">
+        <button type="button" id="saveEditRoomBtn" class="grad">✓ حفظ التعديلات</button>
+        <button type="button" id="cancelEditRoomBtn" class="sec">إلغاء</button>
+      </div>
+    </div>
+
     <label for="task" id="t_task_lbl">المهمة (تُرسل للمدير التنفيذي)</label>
-    <textarea id="task" placeholder="مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق"></textarea>
+    <textarea id="task" placeholder="اكتب مهمتك للفرع الحالي..."></textarea>
     <div class="row">
       <button type="button" id="runPipeline" class="grad">📞 أرسل المهمة للمدير</button>
       <button type="button" id="runRole" class="sec">▶ تكليف المحدد فقط</button>
@@ -97,7 +224,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <button type="button" id="dailyBtn" class="sec small">☀️ ملخص الصباح</button>
       <button type="button" id="meetBtn" class="sec small">👥 اجتماع الأحد</button>
     </div>
-    <div class="hint" id="t_rep_hint">التقارير تعتمد على سجل المهام المحفوظ (الأرشيف) أسفل الصفحة.</div>
+    <div class="hint" id="t_rep_hint">التقارير تعتمد على سجل المهام المحفوظ (الأرشيف) لهذا الفرع.</div>
   </div>
 
   <div class="card">
@@ -151,13 +278,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2 id="t_mem_h">🧠 ذاكرة الوكالة</h2>
-    <textarea id="memory" placeholder="مثال: الأسلوب سينمائي مظلم واقعي، يمكن الكتابة بالعربية أو الإنجليزية..." style="min-height:80px"></textarea>
+    <h2 id="t_mem_h">🧠 ذاكرة الفرع</h2>
+    <textarea id="memory" placeholder="تعليمات وثوابت خاصة بهذا الفرع..." style="min-height:80px"></textarea>
     <div class="row"><button type="button" id="saveMem" class="sec small">حفظ الذاكرة</button></div>
   </div>
 
   <div class="card">
-    <h2 id="t_arch_h">🗄️ الأرشيف: سجل المهام <span class="badge" id="t_arch_badge">(محفوظ محليًا)</span></h2>
+    <h2 id="t_arch_h">🗄️ الأرشيف: سجل مهام الفرع <span class="badge" id="t_arch_badge">(محفوظ محليًا)</span></h2>
     <div id="missions" class="missions-list"></div>
   </div>
 </div>
@@ -168,7 +295,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
 var $=function(id){return document.getElementById(id)};
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 
-var K={lang:"agency_lang",provider:"agency_provider",mem:"agency_memory",missions:"agency_missions",task:"agency_task",xp:"agency_xp",sk:"agency_skills",passHash:"agency_pass_hash",locked:"agency_locked"};
+var K={
+  lang:"agency_lang",
+  provider:"agency_provider",
+  branches:"agency_branches_v4",
+  activeBranch:"agency_active_branch_v4",
+  passHash:"agency_pass_hash",
+  locked:"agency_locked"
+};
 function keyName(p){return p==="gemini"?"gemini_agency_key":"agency_key_"+p}
 function modelName(p){return p==="gemini"?"gemini_agency_model":"agency_model_"+p}
 function urlName(p){return "agency_url_"+p}
@@ -179,18 +313,121 @@ function jget(k,d){try{return JSON.parse(lsGet(k)||"")||d}catch(e){return d}}
 
 var lang=lsGet(K.lang)==="en"?"en":"ar";
 
+function defaultContentRoles(){
+  return [
+    {id:"ceo",icon:"👔",color:"#f59e0b",style:"ceo",builtin:true,
+     ar:{name:"المدير التنفيذي",bub:"📞 يوزّع المهام",desc:"يستلم مهمتك ويوزعها على الفريق ثم يجمع التقرير النهائي.",
+         sys:"دورك: المدير التنفيذي (CEO). استلمت مهمة من صاحب الشركة. حلّل المهمة وحدد الهدف والجمهور والمنصة، ثم وزّعها بنقاط واضحة على جميع الأقسام المتاحة في الفرع."},
+     en:{name:"CEO",bub:"📞 Assigning tasks",desc:"Analyzes your mission, assigns it to all branch rooms, and compiles the report.",
+         sys:"Role: CEO. Analyze the mission (goal, audience, platform) and distribute clear action points across all rooms in this branch."}},
+    {id:"trends",icon:"🔎",color:"#38bdf8",style:"scout",builtin:true,gh:"social media trend analysis",
+     ar:{name:"التريند",bub:"⚡ يبحث عن التريند",desc:"أفكار وزوايا وهوك وتحليل الجمهور.",
+         sys:"دورك: قسم التريند والبحث. قدّم 3 أفكار/زوايا مع هوك قوي لأول ثانيتين، تحليل الجمهور، والنبرة المقترحة، ثم رشّح أفضل فكرة مع السبب."},
+     en:{name:"Trends",bub:"⚡ Finding trends",desc:"Angles, 2-second hooks, audience breakdown, and top pick.",
+         sys:"Role: Trends & Research. Provide 3 angles with strong 2-second hooks, audience profile, and tone, then recommend the best angle."}},
+    {id:"script",icon:"✍️",color:"#a78bfa",style:"writer",builtin:true,gh:"video script generator",
+     ar:{name:"السكريبت",bub:"⚡ يكتب السكريبت",desc:"نص الفيديو بمشاهد، وأوامر الصور.",
+         sys:"دورك: كاتب السكريبت. اكتب سكريبت مقسمًا إلى مشاهد مرقمة (المدة، الوصف البصري، التعليق/الحوار، المؤثرات)، ثم أمر صورة بالإنجليزية لكل مشهد بنسبة 9:16 عمودي 1080x1920."},
+     en:{name:"Script",bub:"⚡ Writing script",desc:"Numbered scenes, voiceover/dialogue, and 9:16 image prompts.",
+         sys:"Role: Scriptwriter. Write numbered scenes (duration, visual, VO/dialogue, SFX), plus an English image prompt per scene in 9:16 vertical (1080x1920)."}},
+    {id:"editor",icon:"🎬",color:"#fb7185",style:"editor",builtin:true,gh:"video editing automation ffmpeg",
+     ar:{name:"المونتاج",bub:"⚡ يمنتج الآن",desc:"خطة المونتاج من الهاتف ومراجعة الجودة.",
+         sys:"دورك: المونتاج. اكتب خطة تنفيذ: أوامر الفيديو لكل مشهد، المؤثرات والموسيقى، تعليمات الصوت، ترتيب المونتاج والانتقالات والترجمة، ثم راجع الجودة."},
+     en:{name:"Editor",bub:"⚡ Editing cut",desc:"Editing plan, motion prompts, audio, and QA review.",
+         sys:"Role: Editor. Provide an editing plan: per-scene motion prompts, SFX/music, audio notes, pacing, transitions, and QA review."}},
+    {id:"publish",icon:"🚀",color:"#2dd4bf",style:"pub",builtin:true,gh:"social media scheduler",
+     ar:{name:"النشر",bub:"⚡ يجهّز النشر",desc:"عنوان ووصف وهاشتاغات وتوقيت النشر.",
+         sys:"دورك: النشر. اكتب 3 عناوين، وصفًا جذابًا، هاشتاغات، تعليقًا مثبتًا، اقتراح توقيت النشر، وخطوات الرفع."},
+     en:{name:"Publish",bub:"⚡ Prepping launch",desc:"Titles, description, hashtags, pinned comment, and posting steps.",
+         sys:"Role: Publishing. Write 3 titles, engaging description, hashtags, pinned comment, posting time, and upload steps."}}
+  ];
+}
+
+function defaultEcommerceRoles(){
+  return [
+    {id:"ceo",icon:"👔",color:"#f59e0b",style:"ceo",builtin:true,
+     ar:{name:"مدير الفرع",bub:"📞 يدير العمليات",desc:"يحلل هدف المشروع التجاري ويوزع المهام على الأقسام.",
+         sys:"دورك: مدير الفرع التنفيذي. حلّل الطلب التجاري (المنتج، السوق، الهامش، الجمهور) ووزّع المهام بوضوح على أقسام الفرع."},
+     en:{name:"Branch CEO",bub:"📞 Managing ops",desc:"Analyzes commercial goals and assigns tasks across branch rooms.",
+         sys:"Role: Branch CEO. Analyze the commercial goal (product, market, margin, audience) and assign clear tasks across rooms."}},
+    {id:"product",icon:"📦",color:"#38bdf8",style:"scout",builtin:false,gh:"ecommerce product research",
+     ar:{name:"تحليل المنتجات",bub:"🔎 يفحص السوق",desc:"دراسة المنتج والمنافسين ونقاط القوة.",
+         sys:"دورك: قسم تحليل المنتجات والسوق. حدد مزايا المنتج، الفئة المستهدفة، نقاط الاعتراض المحتملة عند المشتري، وكيفية التميز عن المنافسين."},
+     en:{name:"Product Research",bub:"🔎 Market scan",desc:"Product positioning, competitor angles, and buyer objections.",
+         sys:"Role: Product & Market Research. Identify product USPs, target buyer persona, common objections, and differentiation."}},
+    {id:"sales",icon:"💰",color:"#22c55e",style:"writer",builtin:false,gh:"copywriting sales funnel",
+     ar:{name:"المبيعات والعروض",bub:"💬 يجهّز العرض",desc:"صياغة صفحة البيع والعروض والردود على العملاء.",
+         sys:"دورك: قسم المبيعات والعروض. اكتب عرضًا بيعيًا مقنعًا، باقات تسعير ذكية، وردودًا جاهزة لإقناع العميل وإغلاق البيع."},
+     en:{name:"Sales & Offers",bub:"💬 Crafting offer",desc:"Sales copy, bundle offers, and customer closing scripts.",
+         sys:"Role: Sales & Offers. Write persuasive sales copy, bundle pricing ideas, and ready-to-use customer closing replies."}},
+    {id:"ads",icon:"📣",color:"#fb7185",style:"pub",builtin:false,gh:"digital marketing ad copy",
+     ar:{name:"الإعلانات والترويج",bub:"⚡ يصمم الحملة",desc:"نصوص إعلانية ومنشورات جذب العملاء.",
+         sys:"دورك: قسم الإعلانات والترويج. اكتب 3 نصوص إعلانية قصيرة قوية لمنصات التواصل مع دعوة واضحة لاتخاذ إجراء (CTA)."},
+     en:{name:"Ads & Growth",bub:"⚡ Campaigning",desc:"High-converting ad copy and social promo hooks.",
+         sys:"Role: Ads & Growth. Write 3 short high-converting social ad variations with clear calls to action (CTA)."}}
+  ];
+}
+
+function createBranchObj(id,nameAr,nameEn,preset,rule){
+  var roles=preset==="ecommerce"?defaultEcommerceRoles():(preset==="empty"?[defaultContentRoles()[0]]:defaultContentRoles());
+  return {id:id,nameAr:nameAr,nameEn:nameEn,rule:rule||"",roles:roles,xp:{},skills:{},missions:[],task:""};
+}
+
+function loadBranches(){
+  var list=jget(K.branches,null);
+  if(Array.isArray(list)&&list.length)return list;
+  var initial=[
+    createBranchObj("branch_content","🎬 فرع صناعة المحتوى","🎬 Content Creation Branch","content","صيغة الفيديو عمودية 1080x1920 (9:16) وتناسب الهاتف.")
+  ];
+  lsSet(K.branches,JSON.stringify(initial));
+  return initial;
+}
+
+var branches=loadBranches();
+var activeBranchId=lsGet(K.activeBranch)||branches[0].id;
+function B(){
+  for(var i=0;i<branches.length;i++){if(branches[i].id===activeBranchId)return branches[i]}
+  activeBranchId=branches[0].id;return branches[0];
+}
+function saveBranches(){lsSet(K.branches,JSON.stringify(branches))}
+
 var I18N={
   ar:{
     dir:"rtl",htmlLang:"ar",
-    title:"🏢 مقر الوكالة · مكتب حي",
-    sub:"تكلّم المدير التنفيذي فقط (عربي / English) · فيديو 1080×1920 (9:16)",
+    title:"🏢 مقر الشركة · فروع ومكاتب حيّة",
+    sub:"أنشئ فروعًا لمشاريعك وأضف أو عدّل غرفًا وموظفين من الصفحة مباشرة (عربي / English)",
     langBtn:"🌐 English",
     ready:"🟢 المكتب جاهز",
     working:"⚡ الفريق يعمل الآن...",
-    mapH:"🗺️ خريطة المقر الحيّة",
-    mapBadge:"(الموظفون يتحدثون ويتحركون للمدير والأقسام · المس موظفًا لاختياره)",
+    branchH:"🏛️ الفروع والأقسام",
+    branchBadge:"(كل فرع له غرفه وموظفوه وذاكرته وأرشيفه المستقل)",
+    newBranchBtn:"➕ فرع / مشروع جديد",
+    renameBranchBtn:"✏️ تعديل اسم الفرع",
+    renBranchLbl:"الاسم الجديد للفرع الحالي",
+    saveName:"✓ حفظ الاسم",
+    delBranchBtn:"🗑️ حذف الفرع",
+    exportBtn:"📤 تصدير",
+    importBtn:"📥 استيراد",
+    nbName:"اسم الفرع / المشروع",
+    nbPreset:"نموذج البداية",
+    nbRule:"تعليمات عمل الفرع الأساسية (اختياري)",
+    createBranch:"✓ إنشاء الفرع والانتقال إليه",
+    cancel:"إلغاء",
+    mapH:"🗺️ خريطة الفرع الحيّة",
+    mapBadge:"(الموظفون يعملون في مكاتبهم ويتوجهون للمكتبة أو المدير عند الحاجة)",
+    addRoomBtn:"🏗️ + إضافة غرفة وموظف جديد",
+    editRoomBtn:"✏️ تعديل المحدد",
+    delRoleBtn:"🗑️ حذف الموظف المحدد",
+    nrIcon:"أيقونة الموظف",
+    nrName:"اسم الغرفة / الموظف",
+    nrStyle:"شكل الشخصية",
+    nrColor:"لون زي الموظف",
+    nrDesc:"وصف مختصر للدور",
+    nrSys:"تعليمات الذكاء الاصطناعي لهذا الموظف (System Prompt)",
+    createRoom:"✓ بناء الغرفة وإضافة الموظف",
+    saveEditRoom:"✓ حفظ التعديلات",
     taskLbl:"المهمة (تُرسل للمدير التنفيذي)",
-    taskPh:"مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق",
+    taskPh:"اكتب مهمتك للفرع الحالي...",
     runPipeline:"📞 أرسل المهمة للمدير",
     runRole:"▶ تكليف المحدد فقط",
     stopBtn:"⏹ إيقاف",
@@ -203,7 +440,7 @@ var I18N={
     repH:"🗓️ التقارير",
     dailyBtn:"☀️ ملخص الصباح",
     meetBtn:"👥 اجتماع الأحد",
-    repHint:"التقارير تعتمد على سجل المهام المحفوظ (الأرشيف) أسفل الصفحة.",
+    repHint:"التقارير تعتمد على سجل المهام المحفوظ (الأرشيف) لهذا الفرع.",
     apiH:"🔑 ربط الذكاء الاصطناعي",
     provLbl:"المزوّد",
     urlLbl:"رابط API الأساسي (Base URL)",
@@ -234,14 +471,14 @@ var I18N={
     copyAll:"نسخ الكل",
     saveMission:"💾 حفظ كمهمة",
     clearRes:"مسح",
-    memH:"🧠 ذاكرة الوكالة",
-    memPh:"مثال: الأسلوب سينمائي مظلم واقعي، يمكن الكتابة بالعربية أو الإنجليزية...",
+    memH:"🧠 ذاكرة الفرع",
+    memPh:"تعليمات وثوابت خاصة بهذا الفرع...",
     saveMem:"حفظ الذاكرة",
     saved:"✓ تم الحفظ",
-    archH:"🗄️ الأرشيف: سجل المهام",
+    archH:"🗄️ الأرشيف: سجل مهام الفرع",
     archBadge:"(محفوظ محليًا)",
     noRes:"لا توجد نتائج بعد.",
-    noMissions:"لا توجد مهام محفوظة.",
+    noMissions:"لا توجد مهام محفوظة في هذا الفرع.",
     noSkills:"لا يوجد بعد",
     skillsLbl:"المهارات: ",
     copy:"نسخ",
@@ -256,59 +493,89 @@ var I18N={
     enterKey:"أدخل مفتاح API أولًا واضغط حفظ.",
     keySaved:"✓ تم حفظ المفتاح محليًا في هذا المتصفح.",
     keyCleared:"تم مسح المفتاح.",
-    saveErr:"تعذر الحفظ المحلي (قد يكون التخزين ممتلئًا).",
+    saveErr:"تعذر الحفظ المحلي.",
     stopped:"⏹ تم الإيقاف.",
     stopping:"جارٍ الإيقاف بعد الخطوة الحالية...",
-    donePipeline:"✓ اكتمل خط الإنتاج. يمكنك حفظه كمهمة.",
+    donePipeline:"✓ اكتمل خط الإنتاج لهذا الفرع. يمكنك حفظه كمهمة.",
     nothingToSave:"لا يوجد ما يُحفظ.",
-    missionSaved:"✓ تم حفظ المهمة في الأرشيف.",
+    missionSaved:"✓ تم حفظ المهمة في أرشيف الفرع.",
     missionOpened:"تم فتح المهمة.",
-    needArchive:"احفظ مهمة واحدة على الأقل في الأرشيف أولًا.",
+    needArchive:"احفظ مهمة واحدة على الأقل في أرشيف هذا الفرع أولًا.",
     selectedPrefix:"المحدد: ",
     selectedToast:"تم اختيار: ",
     finalReportName:"التقرير النهائي (CEO)",
     dailyName:"ملخص الصباح",
     weeklyName:"اجتماع الأحد",
     missionsCount:" مهمة",
-    upgradingAll:"⚡ جارٍ التطوير الذاتي للفريق عبر GitHub والذكاء الاصطناعي...",
+    upgradingAll:"⚡ جارٍ التطوير الذاتي للموظفين في المكتبة عبر GitHub والذكاء الاصطناعي...",
     upgradedDone:"✓ اكتمل التطوير الذاتي وارتفعت خبرات الموظفين.",
+    needBranchName:"اكتب اسم الفرع أولًا.",
+    needRoomFields:"اكتب اسم الغرفة وتعليمات الذكاء الاصطناعي للموظف.",
+    cannotDelLastBranch:"لا يمكن حذف الفرع الوحيد المتبقي.",
+    roomAdded:"✓ تم بناء الغرفة وإضافة الموظف بنجاح!",
+    roomUpdated:"✓ تم حفظ تعديلات الغرفة والموظف!",
+    branchAdded:"✓ تم إنشاء الفرع الجديد بنجاح!",
+    branchRenamed:"✓ تم تحديث اسم الفرع!",
+    exported:"✓ تم تصدير نسخة الفروع.",
+    imported:"✓ تم استيراد الفروع بنجاح.",
+    importErr:"ملف غير صالح.",
     roomNames:{
-      ceo:"👔 غرفة القيادة · CEO",
-      trends:"🔎 قسم التريند",
-      script:"✍️ غرفة الكتّاب",
-      editor:"🎬 استوديو المونتاج",
-      publish:"🚀 مركز النشر",
       meet:"👥 غرفة الاجتماعات",
-      lib:"📚 الأكاديمية",
+      lib:"📚 المكتبة والأكاديمية",
       arch:"🗄️ الأرشيف",
       lounge:"☕ استراحة وحوار"
     },
     bubs:{
       deliver:"📄 يسلّم للمدير",
-      toCeo:"🚶 متجه للمدير",
-      learn:"📖 يتطوّر",
-      meet:"🗣️ اجتماع"
+      toCeo:"🚶 يسلّم التقرير",
+      learn:"📖 في المكتبة",
+      meet:"🗣️ في الاجتماع",
+      lounge:"☕ استراحة"
     },
     chatter:[
-      "💬 ننسّق الفكرة والهوك؟",
-      "💬 راجعت المشاهد 9:16",
-      "⚡ سأحدّث خطتي للمدير",
-      "💬 ما رأيك في الإيقاع؟",
-      "📌 جاهز لتسليم التقرير"
+      "💬 أراجع التفاصيل",
+      "💻 أضبط المخرجات",
+      "📌 جاهز عند التكليف",
+      "✨ تنسيق واضح"
     ],
-    common:"أنت جزء من وكالة محتوى افتراضية. افهم رسائل المستخدم وتحدث معه بالعربية أو الإنجليزية حسب لغة سؤاله أو ما يطلبه. قدّم المخرجات نصًا واضحًا قابلًا للنسخ واللصق مباشرة دون جداول معقدة أو ملفات مضغوطة. صيغة الفيديو دائمًا عمودية 1080x1920 (9:16). لا تختلق معلومات أو أرقامًا غير مذكورة؛ إن نقصتك معلومة اذكر ذلك بوضوح."
+    common:"أنت جزء من فريق عمل ذكي داخل شركة متعددة الفروع. افهم رسائل المستخدم وتحدث معه بالعربية أو الإنجليزية حسب لغة سؤاله أو ما يطلبه. قدّم المخرجات نصًا واضحًا قابلًا للنسخ واللصق مباشرة دون جداول معقدة أو ملفات مضغوطة. لا تختلق معلومات أو أرقامًا غير مذكورة؛ إن نقصتك معلومة اذكر ذلك بوضوح."
   },
   en:{
     dir:"ltr",htmlLang:"en",
-    title:"🏢 Content Agency HQ · Live Office",
-    sub:"Talk to the CEO only (Arabic / English) · Vertical Video 1080×1920 (9:16)",
+    title:"🏢 Holding Company HQ · Live Branches",
+    sub:"Create project branches & add or edit rooms/agents directly from the UI (Arabic / English)",
     langBtn:"🌐 عربي",
     ready:"🟢 Office Ready",
     working:"⚡ Team Working...",
-    mapH:"🗺️ Live HQ Floorplan",
-    mapBadge:"(Agents chat, walk to the CEO & rooms · Tap an agent to select)",
-    taskLbl:"Mission (Sent to the CEO)",
-    taskPh:"Example: 60-second horror video for YouTube Shorts about a hotel night guard",
+    branchH:"🏛️ Branches & Departments",
+    branchBadge:"(Each branch has its own rooms, staff, memory & archive)",
+    newBranchBtn:"➕ New Branch / Project",
+    renameBranchBtn:"✏️ Rename Branch",
+    renBranchLbl:"New Name for Current Branch",
+    saveName:"✓ Save Name",
+    delBranchBtn:"🗑️ Delete Branch",
+    exportBtn:"📤 Export",
+    importBtn:"📥 Import",
+    nbName:"Branch / Project Name",
+    nbPreset:"Starter Template",
+    nbRule:"Core Branch Instructions (Optional)",
+    createBranch:"✓ Create & Switch to Branch",
+    cancel:"Cancel",
+    mapH:"🗺️ Live Branch Floorplan",
+    mapBadge:"(Staff work at their desks and visit Library or CEO only when needed)",
+    addRoomBtn:"🏗️ + Add Room & Agent",
+    editRoomBtn:"✏️ Edit Selected",
+    delRoleBtn:"🗑️ Delete Selected Agent",
+    nrIcon:"Agent Icon",
+    nrName:"Room / Agent Name",
+    nrStyle:"Character Look",
+    nrColor:"Outfit Color",
+    nrDesc:"Short Role Description",
+    nrSys:"AI Instructions for this Agent (System Prompt)",
+    createRoom:"✓ Build Room & Add Agent",
+    saveEditRoom:"✓ Save Changes",
+    taskLbl:"Mission (Sent to Branch CEO)",
+    taskPh:"Write your mission for the current branch...",
     runPipeline:"📞 Send Mission to CEO",
     runRole:"▶ Run Selected Only",
     stopBtn:"⏹ Stop",
@@ -321,7 +588,7 @@ var I18N={
     repH:"🗓️ Reports",
     dailyBtn:"☀️ Morning Brief",
     meetBtn:"👥 Sunday Meeting",
-    repHint:"Reports use your saved mission history (Archive) below.",
+    repHint:"Reports use saved mission history (Archive) for this branch.",
     apiH:"🔑 AI Provider Connection",
     provLbl:"Provider",
     urlLbl:"API Base URL",
@@ -352,14 +619,14 @@ var I18N={
     copyAll:"Copy All",
     saveMission:"💾 Save Mission",
     clearRes:"Clear",
-    memH:"🧠 Agency Memory",
-    memPh:"Example: Dark realistic cinema style, respond in Arabic or English as needed...",
+    memH:"🧠 Branch Memory",
+    memPh:"Rules and context specific to this branch...",
     saveMem:"Save Memory",
     saved:"✓ Saved",
-    archH:"🗄️ Archive: Mission Log",
+    archH:"🗄️ Archive: Branch Mission Log",
     archBadge:"(Saved locally)",
     noRes:"No outputs yet.",
-    noMissions:"No saved missions.",
+    noMissions:"No saved missions in this branch.",
     noSkills:"None yet",
     skillsLbl:"Skills: ",
     copy:"Copy",
@@ -374,90 +641,71 @@ var I18N={
     enterKey:"Enter an API key first and click Save.",
     keySaved:"✓ Key saved locally in this browser.",
     keyCleared:"Key cleared.",
-    saveErr:"Could not save locally (storage may be full).",
+    saveErr:"Could not save locally.",
     stopped:"⏹ Stopped.",
     stopping:"Stopping after current step...",
-    donePipeline:"✓ Pipeline complete. You can save it as a mission.",
+    donePipeline:"✓ Branch pipeline complete. You can save it as a mission.",
     nothingToSave:"Nothing to save.",
-    missionSaved:"✓ Mission saved to archive.",
+    missionSaved:"✓ Mission saved to branch archive.",
     missionOpened:"Mission opened.",
-    needArchive:"Save at least one mission in the Archive first.",
+    needArchive:"Save at least one mission in this branch archive first.",
     selectedPrefix:"Selected: ",
     selectedToast:"Selected: ",
     finalReportName:"Final Report (CEO)",
     dailyName:"Morning Brief",
     weeklyName:"Sunday Meeting",
     missionsCount:" missions",
-    upgradingAll:"⚡ Self-upgrading the team with GitHub & AI...",
+    upgradingAll:"⚡ Self-upgrading staff in the Library via GitHub & AI...",
     upgradedDone:"✓ Self-upgrade complete and agent XP increased.",
+    needBranchName:"Enter a branch name first.",
+    needRoomFields:"Enter both the room name and AI instructions for the agent.",
+    cannotDelLastBranch:"Cannot delete the only remaining branch.",
+    roomAdded:"✓ Room built and agent added!",
+    roomUpdated:"✓ Room & agent changes saved!",
+    branchAdded:"✓ New branch created!",
+    branchRenamed:"✓ Branch renamed!",
+    exported:"✓ Branches exported.",
+    imported:"✓ Branches imported successfully.",
+    importErr:"Invalid JSON file.",
     roomNames:{
-      ceo:"👔 Executive Suite · CEO",
-      trends:"🔎 Trends & Research",
-      script:"✍️ Script Room",
-      editor:"🎬 Editing Studio",
-      publish:"🚀 Publishing Hub",
       meet:"👥 Meeting Room",
-      lib:"📚 Academy Library",
+      lib:"📚 Library & Academy",
       arch:"🗄️ Archive Vault",
       lounge:"☕ Lounge & Chat"
     },
     bubs:{
-      deliver:"📄 Reporting to CEO",
-      toCeo:"🚶 Walking to CEO",
-      learn:"📖 Upgrading",
-      meet:"🗣️ Meeting"
+      deliver:"📄 Delivering to CEO",
+      toCeo:"🚶 Reporting to CEO",
+      learn:"📖 In Library",
+      meet:"🗣️ In Meeting",
+      lounge:"☕ Lounge"
     },
     chatter:[
-      "💬 Syncing hook & angle?",
-      "💬 Checked 9:16 framing",
-      "⚡ Updating CEO brief",
-      "💬 How's the pacing?",
-      "📌 Ready to report"
+      "💬 Checking details",
+      "💻 Polishing output",
+      "📌 Ready when tasked",
+      "✨ Clean formatting"
     ],
-    common:"You are part of a virtual content agency. Understand the user and reply in Arabic or English matching their language or request. Output clean copy-pasteable text without complex tables or archives. Always use vertical 1080x1920 (9:16) video format. Never fabricate facts or metrics; state clearly if information is missing."
+    common:"You are part of an intelligent multi-branch company team. Understand the user and reply in Arabic or English matching their language or request. Output clean copy-pasteable text without complex tables or archives. Never fabricate facts or metrics; state clearly if information is missing."
   }
 };
 function T(){return I18N[lang]}
 
-var ROLES=[
-  {id:"ceo",icon:"👔",color:"#f59e0b",sx:540,sy:122,
-   ar:{name:"المدير التنفيذي",bub:"📞 يوزّع المهام",desc:"ترفع السماعة وتوزّع مهمتك على الفريق ثم تجمع التقرير.",
-       sys:"دورك: المدير التنفيذي (CEO). استلمت مهمة من صاحب الوكالة. حلّل المهمة وحدد الهدف والجمهور والمنصة والمدة، ثم وزّعها بنقاط قصيرة على: التريند، السكريبت، المونتاج، النشر."},
-   en:{name:"CEO",bub:"📞 Assigning tasks",desc:"Takes your mission, assigns it to the team, and compiles the report.",
-       sys:"Role: CEO. Analyze the mission (goal, audience, platform, length) and distribute concise action points to Trends, Script, Editor, and Publish."}},
-  {id:"trends",icon:"🔎",color:"#38bdf8",sx:135,sy:355,
-   ar:{name:"التريند",bub:"⚡ يبحث عن التريند",desc:"أفكار وزوايا وهوك وتحليل الجمهور.",
-       sys:"دورك: قسم التريند والبحث. قدّم 3 أفكار/زوايا مع هوك قوي لأول ثانيتين، تحليل الجمهور، والنبرة المقترحة، ثم رشّح أفضل فكرة مع السبب. لا تذكر أرقام ترند لا تستطيع التحقق منها."},
-   en:{name:"Trends",bub:"⚡ Finding trends",desc:"Angles, 2-second hooks, audience breakdown, and top pick.",
-       sys:"Role: Trends & Research. Provide 3 angles with strong 2-second hooks, audience profile, and tone, then pick the best idea with reasoning. Do not invent unverified metrics."}},
-  {id:"script",icon:"✍️",color:"#a78bfa",sx:405,sy:355,
-   ar:{name:"السكريبت",bub:"⚡ يكتب السكريبت",desc:"نص الفيديو بمشاهد، وأوامر الصور.",
-       sys:"دورك: كاتب السكريبت. اكتب سكريبت مقسمًا إلى مشاهد مرقمة (المدة، الوصف البصري، التعليق/الحوار، المؤثرات)، ثم أمر صورة بالإنجليزية لكل مشهد بنسبة 9:16 عمودي 1080x1920. التزم بالمدة الكلية."},
-   en:{name:"Script",bub:"⚡ Writing script",desc:"Numbered scenes, voiceover/dialogue, and 9:16 image prompts.",
-       sys:"Role: Scriptwriter. Write numbered scenes (duration, visual, VO/dialogue, SFX), plus an English image prompt per scene in vertical 9:16 (1080x1920). Respect total duration."}},
-  {id:"editor",icon:"🎬",color:"#fb7185",sx:675,sy:355,
-   ar:{name:"المونتاج",bub:"⚡ يمنتج الآن",desc:"خطة المونتاج من الهاتف ومراجعة الجودة.",
-       sys:"دورك: المونتاج. اكتب خطة تنفيذ من الهاتف فقط: أوامر الفيديو لكل مشهد، المؤثرات والموسيقى، تعليمات الصوت، ترتيب المونتاج والانتقالات والترجمة. ثم راجع المخرجات السابقة وأعطِ قائمة تعديلات وحكمًا (جاهز/يحتاج تعديل)."},
-   en:{name:"Editor",bub:"⚡ Editing cut",desc:"Mobile editing plan, motion prompts, audio, and QA review.",
-       sys:"Role: Editor. Provide a mobile editing plan: per-scene motion prompts, SFX/music, audio notes, pacing, transitions, and captions, followed by a QA checklist and verdict (Ready / Needs Revision)."}},
-  {id:"publish",icon:"🚀",color:"#2dd4bf",sx:945,sy:355,
-   ar:{name:"النشر",bub:"⚡ يجهّز النشر",desc:"عنوان ووصف وهاشتاغات وتوقيت النشر.",
-       sys:"دورك: النشر. اكتب 3 عناوين، وصفًا جذابًا، هاشتاغات، تعليقًا مثبتًا، اقتراح توقيت النشر، وخطوات الرفع من الهاتف."},
-   en:{name:"Publish",bub:"⚡ Prepping launch",desc:"Titles, description, hashtags, pinned comment, and posting steps.",
-       sys:"Role: Publishing. Write 3 titles, engaging description, hashtags, pinned comment, posting time suggestion, and mobile upload steps."}}
-];
-function rName(r){return r[lang].name}
-function rBub(r){return r[lang].bub}
-function rDesc(r){return r[lang].desc}
-function rSys(r){return r[lang].sys}
+function getRoles(){return B().roles}
+function roleById(id){
+  var rs=getRoles();
+  for(var i=0;i<rs.length;i++){if(rs[i].id===id)return rs[i]}
+  return rs[0];
+}
+function rName(r){return (r[lang]&&r[lang].name)||r.ar.name||r.en.name}
+function rBub(r){return (r[lang]&&r[lang].bub)||r.ar.bub||"⚡ Working"}
+function rDesc(r){return (r[lang]&&r[lang].desc)||r.ar.desc||""}
+function rSys(r){return (r[lang]&&r[lang].sys)||r.ar.sys||""}
 
 var LVN={
   ar:["متدرب","مبتدئ","ناشئ","محترف مبتدئ","محترف","متقدم","خبير","خبير أول","نخبة","أسطورة"],
   en:["Trainee","Novice","Rising","Junior Pro","Pro","Advanced","Senior","Lead","Elite","Legend"]
 };
-var GHQ={ceo:"ai agent orchestration",trends:"social media trend analysis",script:"video script generator",editor:"video editing automation ffmpeg",publish:"social media scheduler"};
-var SPOT={ceo:[595,148],lib:[405,610]};
-var MEETS={ceo:[135,580],trends:[65,635],script:[205,635],editor:[95,685],publish:[175,685]};
 
 var PROVIDERS={
   gemini:{defModel:"gemini-flash-latest",host:"generativelanguage.googleapis.com",ph:"AIza..."},
@@ -468,8 +716,7 @@ var PROVIDERS={
 };
 
 var current="ceo",activeWorkingId=null,results=[],stopFlag=false,isBusy=false;
-var XP=jget(K.xp,{}),SK=jget(K.sk,{});
-var goFn=function(){return false};
+var goFn=function(){return false},rebuildMapFn=function(){};
 
 function hasPass(){return !!lsGet(K.passHash)}
 function isLocked(){return hasPass() && lsGet(K.locked)==="1"}
@@ -510,25 +757,41 @@ function updateLockUI(){
 function setStatus(m,err){var s=$("status");s.textContent=m||"";s.className="status"+(err?" err":"")}
 function keyStatus(m,err){var s=$("keyStatus");s.textContent=m||"";s.className="status"+(err?" err":"")}
 function nowStr(){return new Date().toLocaleString(lang==="ar"?"ar-EG":"en-US")}
-function roleById(id){for(var i=0;i<ROLES.length;i++){if(ROLES[i].id===id)return ROLES[i]}return ROLES[0]}
 function prov(){return $("provider").value||"gemini"}
-function level(id){return Math.min(10,1+Math.floor((XP[id]||0)/60))}
+function level(id){return Math.min(10,1+Math.floor(((B().xp||{})[id]||0)/60))}
 
 function agentSys(r){
-  var list=SK[r.id]||[];
+  var skMap=B().skills||{};
+  var list=skMap[r.id]||[];
   var names=list.slice(-5).map(function(x){return x.n}).join(", ");
   var rules=list.slice(-3).map(function(x){return x.rule}).filter(Boolean).join(" | ");
   var lvlLabel=lang==="ar"?"مستواك الحالي: Lv":"Current level: Lv";
   var skLabel=names?(lang==="ar"?" مهاراتك المضافة: "+names+".":" Added skills: "+names+"."):"";
   var rlLabel=rules?(lang==="ar"?" قواعد مطوّرة ذاتيًا التزم بها: "+rules+".":" Self-upgraded rules to apply: "+rules+"."):"";
-  return rSys(r)+"\n\n"+lvlLabel+level(r.id)+" ("+LVN[lang][level(r.id)-1]+")."+skLabel+rlLabel;
+  var branchInfo=(lang==="ar"?"الفرع الحالي: ":"Current Branch: ")+(lang==="ar"?B().nameAr:B().nameEn);
+  return branchInfo+"\n"+rSys(r)+"\n\n"+lvlLabel+level(r.id)+" ("+LVN[lang][level(r.id)-1]+")."+skLabel+rlLabel;
 }
 
-function addXP(id,n){XP[id]=(XP[id]||0)+n;lsSet(K.xp,JSON.stringify(XP));renderLevels()}
+function addXP(id,n){
+  var b=B();b.xp=b.xp||{};b.xp[id]=(b.xp[id]||0)+n;saveBranches();renderLevels();
+}
+
+function renderBranchesUI(){
+  var sel=$("branchSelect");sel.innerHTML="";
+  branches.forEach(function(br){
+    var opt=el("option");opt.value=br.id;
+    opt.textContent=(lang==="ar"?br.nameAr:br.nameEn)+" ("+br.roles.length+")";
+    sel.appendChild(opt);
+  });
+  sel.value=B().id;
+  $("delBranchBtn").disabled=branches.length<=1;
+}
+
 function renderLevels(){
   var b=$("levels");b.innerHTML="";
-  ROLES.forEach(function(r){
-    var l=level(r.id),xp=XP[r.id]||0,pc=l>=10?100:Math.round((xp%60)/60*100),sk=SK[r.id]||[];
+  var skMap=B().skills||{},xpMap=B().xp||{};
+  getRoles().forEach(function(r){
+    var l=level(r.id),xp=xpMap[r.id]||0,pc=l>=10?100:Math.round((xp%60)/60*100),sk=skMap[r.id]||[];
     var d=el("div","mission"),t=el("b"),bar=el("div","bar"),f=el("i"),s=el("div","hint");
     t.textContent=r.icon+" "+rName(r)+" · Lv"+l+" "+LVN[lang][l-1];
     f.style.width=pc+"%";bar.appendChild(f);
@@ -536,611 +799,65 @@ function renderLevels(){
     d.appendChild(t);d.appendChild(bar);d.appendChild(s);b.appendChild(d);
   });
 }
+
 function updateSelectedUI(){
   var r=roleById(current);
+  current=r.id;
   $("selInfo").textContent=T().selectedPrefix+r.icon+" "+rName(r)+" · Lv"+level(r.id)+" — "+rDesc(r);
   var c=$("chips").children;
   for(var i=0;i<c.length;i++)c[i].className="chip"+(c[i].getAttribute("data-id")===current?" on":"");
+  $("delRoleBtn").className=(r.id!=="ceo"&&getRoles().length>1)?"bad small":"bad small hidden";
 }
+
 function selectRole(id){current=id;updateSelectedUI();setStatus(T().selectedToast+roleById(id).icon+" "+rName(roleById(id)))}
+
 function buildChips(){
   $("chips").innerHTML="";
-  ROLES.forEach(function(r){
+  getRoles().forEach(function(r){
     var b=el("button","chip");b.type="button";b.setAttribute("data-id",r.id);
     b.textContent=r.icon+" "+rName(r);b.onclick=function(){selectRole(r.id)};
     $("chips").appendChild(b);
   });
 }
 
-/* ============ خريطة المقر الحيّة ============ */
+/* ============ خريطة الفرع الحيّة ============ */
 function initMap(){
-  var cv=$("map"),c=cv.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W=1080,H=820;
-  cv.width=W*dpr;cv.height=H*dpr;
+  var cv=$("map"),c=cv.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2);
   var FONT="-apple-system,Tahoma,'Noto Naskh Arabic',sans-serif";
-  var ROOMS=[
-    {x:400,y:22,w:280,h:178,k:"ceo",f:"#a9743f",role:"ceo"},
-    {x:25,y:262,w:220,h:178,k:"trends",f:"#8d6a45",role:"trends"},
-    {x:295,y:262,w:220,h:178,k:"script",f:"#8d6a45",role:"script"},
-    {x:565,y:262,w:220,h:178,k:"editor",f:"#8d6a45",role:"editor"},
-    {x:835,y:262,w:220,h:178,k:"publish",f:"#8d6a45",role:"publish"},
-    {x:25,y:520,w:220,h:195,k:"meet",f:"#9a6a3b"},
-    {x:295,y:520,w:220,h:195,k:"lib",f:"#7d5a3a"},
-    {x:565,y:520,w:220,h:195,k:"arch",f:"#6f5a48"},
-    {x:835,y:520,w:220,h:195,k:"lounge",f:"#57496b"}
-  ];
+  var W=1080,H=820,ROOMS=[],PATROL={},E={},carrying={},SPOT_CEO=[585,152],SPOT_LIB=[405,610],SPOT_LOUNGE=[945,620],MEETS={};
 
-  var PATROL={
-    ceo:[[540,122],[475,122],[605,122],[540,152]],
-    trends:[[135,355],[75,355],[195,355],[135,385]],
-    script:[[405,355],[345,355],[465,355],[405,385]],
-    editor:[[675,355],[615,355],[735,355],[675,385]],
-    publish:[[945,355],[885,355],[1005,355],[945,385]]
-  };
+  function buildLayout(){
+    var roles=getRoles();
+    var staff=roles.filter(function(r){return r.id!=="ceo"});
+    var cols=4,roomW=220,roomH=178,gapX=50,startX=25;
+    var staffRows=Math.max(1,Math.ceil(staff.length/cols));
+    var bottomY=262+staffRows*(roomH+65);
+    H=bottomY+220;
+    cv.width=W*dpr;cv.height=H*dpr;
+    cv.style.aspectRatio=W+"/"+H;
 
-  function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
-  function txt(s,x,y,sz,col,bold){c.font=(bold?"bold ":"")+sz+"px "+FONT;c.textAlign="center";c.textBaseline="middle";c.fillStyle=col;c.fillText(s,x,y)}
-  function tree(x,y){c.fillStyle="#1f7a46";c.beginPath();c.arc(x,y,13,0,7);c.fill();c.fillStyle="#2da35f";c.beginPath();c.arc(x-3,y-3,8,0,7);c.fill()}
+    ROOMS=[];PATROL={};MEETS={};
+    ROOMS.push({x:400,y:22,w:280,h:178,k:"ceo",f:"#3b2d23",role:"ceo"});
+    var ceoR=roleById("ceo");
+    ceoR.sx=515;ceoR.sy=128;
+    PATROL.ceo=[[515,128],[485,128],[535,138]];
+    MEETS.ceo=[135,bottomY+60];
 
-  var E={};
-  ROLES.forEach(function(r,idx){
-    E[r.id]={x:r.sx,y:r.sy,w:null,pIdx:idx%4,pause:0.5+idx*0.35,chat:null,chatTimer:1.2+idx*1.4,visitTimer:3.5+idx*2.2};
-  });
-  var carrying={};
-
-  function route(id,dest){
-    var r=roleById(id),p,dx=dest==="lib"?405:135;
-    if(dest==="ceo")return [[r.sx,262],[r.sx,230],[540,230],[540,200],SPOT.ceo];
-    if(id==="ceo")p=[[540,200],[540,230],[270,230],[270,480]];
-    else p=[[r.sx+55,r.sy],[r.sx+55,440],[r.sx+55,480]];
-    p.push([dx,480],[dx,520],dest==="lib"?SPOT.lib:MEETS[id]);
-    return p;
-  }
-
-  goFn=function(id,dest,wait,carry,done){
-    var e=E[id];if(!e||(id==="ceo"&&dest==="ceo"))return false;
-    var out=route(id,dest);
-    e.w={out:out,p:out.slice(),i:0,ph:0,t:0,wait:wait,done:done,k:dest};
-    carrying[id]=!!carry;return true;
-  };
-
-  function step(r,e,dt,idx){
-    e.chatTimer-=dt;
-    if(e.chatTimer<=0){
-      var list=T().chatter;
-      e.chat=list[(idx+Math.floor(performance.now()/1500))%list.length];
-      e.chatTimer=4.5+idx*1.1;
-      setTimeout(function(){e.chat=null},2400);
-    }
-
-    if(!e.w&&!isBusy&&r.id!=="ceo"){
-      e.visitTimer-=dt;
-      if(e.visitTimer<=0){
-        e.visitTimer=9+idx*3;
-        goFn(r.id,"ceo",1.6,false);
-      }
-    }
-
-    if(e.w){
-      var w=e.w;
-      if(w.ph===1){
-        w.t+=dt;
-        if(w.t>=w.wait){w.ph=2;w.p=w.out.slice().reverse().slice(1).concat([[r.sx,r.sy]]);w.i=0;carrying[r.id]=false}
-        return;
-      }
-      var tp=w.p[w.i],dx=tp[0]-e.x,dy=tp[1]-e.y,d=Math.hypot(dx,dy);
-      if(d<2){
-        w.i++;
-        if(w.i>=w.p.length){
-          if(w.ph===0){w.ph=1;w.t=0}
-          else{e.x=r.sx;e.y=r.sy;var dn=w.done;e.w=null;e.pause=0.4;if(dn)dn()}
-        }
-        return;
-      }
-      var s=Math.min(d,175*dt);e.x+=dx/d*s;e.y+=dy/d*s;
-      return;
-    }
-
-    var pat=PATROL[r.id];
-    if(!pat||!pat.length)return;
-    if(e.pause>0){e.pause-=dt;return}
-    var target=pat[e.pIdx],pdx=target[0]-e.x,pdy=target[1]-e.y,pd=Math.hypot(pdx,pdy);
-    if(pd<2){e.pIdx=(e.pIdx+1)%pat.length;e.pause=r.id===activeWorkingId?0.2:0.75;return}
-    var spd=(r.id===activeWorkingId?82:48)*dt,stepD=Math.min(pd,spd);
-    e.x+=pdx/pd*stepD;e.y+=pdy/pd*stepD;
-  }
-
-  function bubble(s,x,y){
-    c.font="bold 13px "+FONT;var w=Math.min(240,c.measureText(s).width+20),h=25;
-    c.fillStyle="#fff";rr(x-w/2,y-h/2,w,h,9);c.fill();
-    c.beginPath();c.moveTo(x-5,y+h/2-1);c.lineTo(x+5,y+h/2-1);c.lineTo(x,y+h/2+6);c.closePath();c.fill();
-    txt(s,x,y+1,13,"#111827",true);
-  }
-
-  function drawRoom(R){
-    c.fillStyle=R.f;rr(R.x,R.y,R.w,R.h,10);c.fill();
-    c.lineWidth=4;c.strokeStyle="#0b1220";c.stroke();
-    c.fillStyle="rgba(8,12,24,.72)";rr(R.x,R.y,R.w,28,10);c.fill();
-    txt(T().roomNames[R.k]||R.k,R.x+R.w/2,R.y+15,13,"#f8fafc",true);
-    var cx=R.x+R.w/2;
-    if(R.k==="meet"){c.fillStyle="#3b2a1a";rr(cx-60,R.y+78,120,66,8);c.fill();c.fillStyle="#e5e7eb";[-38,0,38].forEach(function(o){c.fillRect(cx+o-8,R.y+98,16,22)})}
-    if(R.k==="lib"){for(var i=0;i<10;i++){c.fillStyle=["#ef4444","#3b82f6","#22c55e","#eab308","#a855f7"][i%5];c.fillRect(R.x+18+i*19,R.y+42,14,34)}}
-    if(R.k==="arch"){c.fillStyle="#3a2f27";c.fillRect(R.x+16,R.y+42,R.w-32,22);c.fillRect(R.x+16,R.y+70,R.w-32,22);txt("📁 "+loadMissions().length+T().missionsCount,cx,R.y+142,15,"#f8fafc",true)}
-    if(R.k==="lounge"){c.fillStyle="#312744";rr(cx-55,R.y+76,110,44,8);c.fill();c.fillStyle="#fbbf24";c.beginPath();c.arc(cx+35,R.y+142,8,0,7);c.fill()}
-    if(R.role){
-      var r=roleById(R.role),work=R.role===activeWorkingId,dw=R.role==="ceo"?140:100,dxl=cx-dw/2,dy=R.y+122;
-      if(work){var g=c.createRadialGradient(cx+dw/2-10,dy+12,4,cx+dw/2-10,dy+12,72);g.addColorStop(0,"rgba(255,226,122,.75)");g.addColorStop(1,"rgba(255,226,122,0)");c.fillStyle=g;c.fillRect(R.x,R.y+60,R.w,118)}
-      c.fillStyle="#d5dbe3";rr(dxl,dy,dw,30,5);c.fill();
-      c.fillStyle=work?r.color:"#334155";rr(cx-16,dy+5,32,16,3);c.fill();
-      c.fillStyle=work?"#ffd54a":"#7a5a3a";c.beginPath();c.arc(dxl+dw-12,dy+10,6,0,7);c.fill();
-      tree(R.x+16,R.y+R.h-16);
-    }
-  }
-
-  function drawAgent(r,t){
-    var e=E[r.id],work=r.id===activeWorkingId,sel=r.id===current,bob=Math.sin(t*(work?12:7))*1.8;
-    if(sel||work){c.strokeStyle=work?"#22c55e":r.color;c.lineWidth=3;c.beginPath();c.arc(e.x,e.y+bob,22+Math.sin(t*4)*2,0,7);c.stroke()}
-    c.fillStyle="rgba(0,0,0,.35)";c.beginPath();c.ellipse(e.x,e.y+16,13,5,0,0,7);c.fill();
-    c.fillStyle=r.color;c.beginPath();c.arc(e.x,e.y+bob,16,0,7);c.fill();
-    c.lineWidth=3;c.strokeStyle="#fff";c.stroke();
-    txt(r.icon,e.x,e.y+bob+1,17,"#fff",false);
-    if(carrying[r.id])txt("📄",e.x+18,e.y-14+bob,18,"#fff",false);
-    var l=level(r.id),xp=XP[r.id]||0,pc=l>=10?1:(xp%60)/60,pw=76,py=e.y-32;
-    c.fillStyle="rgba(8,12,24,.85)";rr(e.x-pw/2,py-10,pw,20,8);c.fill();
-    txt("Lv"+l,e.x,py-1,13,"#fff",true);
-    c.fillStyle="#28324a";c.fillRect(e.x-pw/2+8,py+5,pw-16,3);c.fillStyle="#22c55e";c.fillRect(e.x-pw/2+8,py+5,(pw-16)*pc,3);
-    var s=null,b=T().bubs;
-    if(e.w){s=e.w.ph===1?(e.w.k==="ceo"?b.deliver:e.w.k==="lib"?b.learn:b.meet):(e.w.k==="ceo"?b.toCeo:null)}
-    else if(work)s=rBub(r);
-    else if(e.chat)s=e.chat;
-    if(s)bubble(s,e.x,e.y-60);
-  }
-
-  function frame(t){
-    c.setTransform(dpr,0,0,dpr,0,0);
-    c.fillStyle="#1d5a3a";c.fillRect(0,0,W,H);
-    c.fillStyle="#101a2c";c.fillRect(0,204,W,54);c.fillRect(0,444,W,72);c.fillRect(0,720,W,100);
-    [270,540,810].forEach(function(x){c.fillRect(x-12,256,24,464)});
-    c.fillRect(528,200,24,10);
-    c.strokeStyle="#eab308";c.lineWidth=2;c.setLineDash([14,10]);
-    [231,480].forEach(function(y){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()});c.setLineDash([]);
-    [[55,60],[160,125],[930,60],[1010,130],[750,60],[65,765],[360,770],[680,770],[980,765]].forEach(function(p){tree(p[0],p[1])});
-    ROOMS.forEach(function(R){drawRoom(R)});
-    ROLES.forEach(function(r){drawAgent(r,t)});
-    var live=!!activeWorkingId;
-    c.fillStyle="rgba(8,12,24,.85)";rr(12,12,106,34,17);c.fill();
-    c.fillStyle=live?"#ef4444":"#22c55e";c.beginPath();c.arc(32,29,7,0,7);c.fill();
-    txt(live?"LIVE":"ACTIVE",76,30,15,"#fff",true);
-  }
-
-  var last=performance.now()/1000;
-  function loop(){
-    requestAnimationFrame(loop);
-    if(document.hidden)return;
-    var t=performance.now()/1000,dt=Math.min(t-last,0.1);last=t;
-    ROLES.forEach(function(r,idx){step(r,E[r.id],dt,idx)});
-    frame(t);
-  }
-  cv.addEventListener("click",function(ev){
-    var rc=cv.getBoundingClientRect(),mx=(ev.clientX-rc.left)*W/rc.width,my=(ev.clientY-rc.top)*H/rc.height,best=null,bd=48;
-    ROLES.forEach(function(r){var e=E[r.id],d=Math.hypot(mx-e.x,my-e.y);if(d<bd){bd=d;best=r}});
-    if(!best)ROOMS.forEach(function(R){if(R.role&&mx>R.x&&mx<R.x+R.w&&my>R.y&&my<R.y+R.h)best=roleById(R.role)});
-    if(best)selectRole(best.id);
-  });
-  loop();
-}
-
-/* ============ إعدادات اللغة والمزوّد وكلمة السر ============ */
-function applyLang(){
-  document.documentElement.lang=T().htmlLang;
-  document.documentElement.dir=T().dir;
-  document.title=T().title;
-  $("t_title").textContent=T().title;
-  $("t_sub").textContent=T().sub;
-  $("langBtn").textContent=T().langBtn;
-  $("liveBadge").textContent=isBusy?T().working:T().ready;
-  $("t_map_h").firstChild.nodeValue=T().mapH+" ";
-  $("t_map_badge").textContent=T().mapBadge;
-  $("t_task_lbl").textContent=T().taskLbl;
-  $("task").placeholder=T().taskPh;
-  $("runPipeline").textContent=T().runPipeline;
-  $("runRole").textContent=T().runRole;
-  $("stopBtn").textContent=T().stopBtn;
-  $("t_levels_h").firstChild.nodeValue=T().levelsH+" ";
-  $("t_levels_badge").textContent=T().levelsBadge;
-  $("t_acad_h").textContent=T().acadH;
-  $("searchSkill").textContent=T().searchSkill;
-  $("selfUpgrade").textContent=T().selfUpgrade;
-  $("weeklyLearn").textContent=T().weeklyLearn;
-  $("t_rep_h").textContent=T().repH;
-  $("dailyBtn").textContent=T().dailyBtn;
-  $("meetBtn").textContent=T().meetBtn;
-  $("t_rep_hint").textContent=T().repHint;
-  $("t_api_h").firstChild.nodeValue=T().apiH+" ";
-  $("t_prov_lbl").textContent=T().provLbl;
-  $("t_url_lbl").textContent=T().urlLbl;
-  $("t_key_lbl").textContent=T().keyLbl;
-  $("t_model_lbl").textContent=T().modelLbl;
-  $("saveKey").textContent=T().saveKey;
-  $("toggleKey").textContent=T().toggleKey;
-  $("clearKey").textContent=T().clearKey;
-  $("t_pass_lbl").textContent=T().passLbl;
-  $("passcode").placeholder=T().passPh;
-  $("setLockBtn").textContent=T().setLock;
-  $("unlockBtn").textContent=T().unlock;
-  $("relockBtn").textContent=T().relock;
-  $("removeLockBtn").textContent=T().removeLock;
-  $("t_pass_hint").textContent=T().passHint;
-  $("t_out_h").firstChild.nodeValue=T().outH+" ";
-  $("t_out_badge").textContent=T().outBadge;
-  $("copyAll").textContent=T().copyAll;
-  $("saveMission").textContent=T().saveMission;
-  $("clearRes").textContent=T().clearRes;
-  $("t_mem_h").textContent=T().memH;
-  $("memory").placeholder=T().memPh;
-  $("saveMem").textContent=T().saveMem;
-  $("t_arch_h").firstChild.nodeValue=T().archH+" ";
-  $("t_arch_badge").textContent=T().archBadge;
-
-  buildChips();
-  updateSelectedUI();
-  renderLevels();
-  loadProviderFields();
-  renderResults();
-  renderMissions();
-}
-
-function getBaseUrl(p){
-  var c=PROVIDERS[p]||{};
-  var saved=(lsGet(urlName(p))||"").trim();
-  var inp=($("baseUrl").value||"").trim();
-  return (inp||saved||c.defUrl||"").replace(/\/+$/,"");
-}
-
-function loadProviderFields(){
-  var p=prov(),c=PROVIDERS[p]||PROVIDERS.gemini;
-  var showUrl=!!c.defUrl;
-  $("baseUrlWrap").className=showUrl?"":"hidden";
-  if(showUrl){
-    $("baseUrl").value=lsGet(urlName(p))||c.defUrl;
-    $("baseUrl").placeholder=c.defUrl;
-  }
-  $("apiKey").placeholder=c.ph;
-  $("model").value=lsGet(modelName(p))||c.defModel;
-  $("keyHint").textContent=lang==="ar"
-    ?"يُحفظ المفتاح محليًا في متصفحك فقط (localStorage) ويتصل بـ "+(showUrl?getBaseUrl(p):c.host)+"."
-    :"Stored locally in your browser only (localStorage) and sent to "+(showUrl?getBaseUrl(p):c.host)+".";
-  updateLockUI();
-  keyStatus(lsGet(keyName(p))?(lang==="ar"?"المفتاح محفوظ محليًا.":"Key saved locally."):"");
-}
-
-function copyText(text,btn){
-  function done(ok){if(!btn)return;var o=btn.dataset.old||btn.textContent;btn.dataset.old=o;btn.textContent=ok?T().copied:T().copyFail;setTimeout(function(){btn.textContent=o},1500)}
-  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;right:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done(ok)}
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},fb);else fb();
-}
-function renderResults(){
-  var box=$("results");box.innerHTML="";
-  if(!results.length){var p=el("div","hint");p.textContent=T().noRes;box.appendChild(p);return}
-  results.forEach(function(r){
-    var d=el("div","res"),h=el("div","res-h"),t=el("span"),b=el("button","small");
-    t.textContent=r.icon+" "+r.name+" · "+r.time;b.type="button";b.textContent=T().copy;b.onclick=function(){copyText(r.text,b)};
-    h.appendChild(t);h.appendChild(b);var pre=el("pre");pre.textContent=r.text;d.appendChild(h);d.appendChild(pre);box.appendChild(d);
-  });
-}
-function addResult(role,text){results.push({id:role.id,icon:role.icon,name:rName(role),text:text,time:nowStr()});renderResults()}
-function allText(){return results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n")}
-
-function extractOpenAIText(data){
-  var ch=(data&&data.choices&&data.choices[0])||{};
-  var msg=ch.message||ch.delta||{};
-  if(typeof msg.content==="string")return msg.content.trim();
-  if(Array.isArray(msg.content))return msg.content.map(function(x){return x.text||x.content||""}).join("\n").trim();
-  return (ch.text||"").trim();
-}
-
-function callAI(system,user){
-  var p=prov(),c=PROVIDERS[p]||PROVIDERS.gemini;
-  var key=(isLocked()?(lsGet(keyName(p))||""):($("apiKey").value||"")).trim();
-  var model=($("model").value||"").trim()||c.defModel;
-  if(!key)return Promise.reject(new Error(T().enterKey));
-  var mem=($("memory").value||"").trim();
-  var full=T().common+"\n\n"+system+(mem?"\n\n"+T().memH+":\n"+mem:"");
-
-  if(p==="gemini"){
-    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
-      body:JSON.stringify({systemInstruction:{parts:[{text:full}]},contents:[{role:"user",parts:[{text:user}]}]})
-    }).then(function(res){return res.json().then(function(data){
-      if(!res.ok)throw new Error((data&&data.error&&data.error.message)||("HTTP "+res.status));
-      var cand=(data.candidates||[])[0];
-      if(!cand){var br=data.promptFeedback&&data.promptFeedback.blockReason;throw new Error(br||"Empty response")}
-      var txt=((cand.content||{}).parts||[]).map(function(x){return x.text||""}).join("\n").trim();
-      if(!txt)throw new Error("Empty response");
-      return txt;
-    })});
-  }
-
-  if(p==="anthropic"){
-    return fetch("https://api.anthropic.com/v1/messages",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body:JSON.stringify({model:model,max_tokens:8000,system:full,messages:[{role:"user",content:user}]})
-    }).then(function(res){return res.json().then(function(data){
-      if(!res.ok)throw new Error((data&&data.error&&data.error.message)||("HTTP "+res.status));
-      return (data.content||[]).map(function(x){return x.type==="text"?x.text:""}).join("\n").trim();
-    })});
-  }
-
-  var base=getBaseUrl(p);
-  var endpoint=base.endsWith("/chat/completions")?base:(base+"/chat/completions");
-  var headers={"Content-Type":"application/json","Authorization":"Bearer "+key};
-  if(p==="openrouter"){headers["HTTP-Referer"]=location.origin;headers["X-Title"]="Content Agency HQ"}
-  return fetch(endpoint,{
-    method:"POST",
-    headers:headers,
-    body:JSON.stringify({model:model,messages:[{role:"system",content:full},{role:"user",content:user}]})
-  }).then(function(res){return res.json().then(function(data){
-    if(!res.ok)throw new Error((data&&data.error&&(data.error.message||data.error))||("HTTP "+res.status));
-    var txt=extractOpenAIText(data);
-    if(!txt)throw new Error("Empty response");
-    return txt;
-  })});
-}
-
-function callAIRetry(s,u,n){
-  n=n||0;
-  return callAI(s,u).catch(function(e){
-    if(n<2&&/429|503|quota|overloaded|high demand|exceeded/i.test(e.message)){
-      setStatus(lang==="ar"?"⏳ ضغط على الخدمة، إعادة المحاولة...":"⏳ High demand, retrying...");
-      return new Promise(function(r){setTimeout(r,3000*(n+1))}).then(function(){return callAIRetry(s,u,n+1)});
-    }
-    throw e;
-  });
-}
-
-function lock(on){
-  isBusy=on;
-  $("runRole").disabled=on;$("runPipeline").disabled=on;$("dailyBtn").disabled=on;$("meetBtn").disabled=on;$("selfUpgrade").disabled=on;$("stopBtn").disabled=!on;
-  $("liveBadge").textContent=on?T().working:T().ready;
-  if(!on)activeWorkingId=null;
-}
-function getTask(){var t=($("task").value||"").trim();lsSet(K.task,t);return t}
-
-function runRole(){
-  var task=getTask();if(!task){setStatus(T().enterTask,true);return}
-  var role=roleById(current);
-  lock(true);stopFlag=false;activeWorkingId=role.id;
-  setStatus("⏳ "+rName(role)+"...");
-  callAIRetry(agentSys(role),(lang==="ar"?"المهمة:\n":"Mission:\n")+task).then(function(text){
-    addResult(role,text);addXP(role.id,20);setStatus("✓ "+rName(role));
-    goFn(role.id,"ceo",2,true);
-  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
-}
-
-function runPipeline(){
-  var task=getTask();if(!task){setStatus(T().enterTask,true);return}
-  results=[];renderResults();lock(true);stopFlag=false;
-  var context=(lang==="ar"?"المهمة الأصلية:\n":"Original Mission:\n")+task,order=["ceo","trends","script","editor","publish"],i=0;
-  function step(){
-    if(stopFlag){setStatus(T().stopped);lock(false);return}
-    if(i>=order.length){finalize();return}
-    var role=roleById(order[i]);
-    current=role.id;activeWorkingId=role.id;updateSelectedUI();
-    setStatus("⏳ ("+(i+1)+"/"+(order.length+1)+") "+rName(role)+"...");
-    callAIRetry(agentSys(role),context).then(function(text){
-      addResult(role,text);addXP(role.id,20);
-      context+="\n\n--- "+rName(role)+" ---\n"+text.slice(0,3500);
-      goFn(role.id,"ceo",2,true);
-      i++;step();
-    }).catch(function(e){setStatus("❌ "+rName(role)+": "+e.message,true);lock(false)});
-  }
-  function finalize(){
-    var ceo=roleById("ceo");current="ceo";activeWorkingId="ceo";updateSelectedUI();
-    setStatus("⏳ ("+(order.length+1)+"/"+(order.length+1)+") "+T().finalReportName+"...");
-    var sys=agentSys(ceo)+"\n\n"+(lang==="ar"
-      ?"اجمع مخرجات كل الأدوار في تقرير تنفيذي نهائي مرتب: الملخص، الحزمة النهائية الجاهزة للنسخ (السكريبت، أوامر الصور، أوامر الفيديو، المؤثرات، النشر)، ثم خطوات التنفيذ من الهاتف بالترتيب."
-      :"Compile all outputs into a clean final executive report: summary, ready-to-copy package (script, image prompts, motion prompts, audio/SFX, publishing), and step-by-step mobile execution order.");
-    callAIRetry(sys,context).then(function(text){
-      results.push({id:"ceo",icon:"📦",name:T().finalReportName,text:text,time:nowStr()});
-      renderResults();addXP("ceo",20);setStatus(T().donePipeline);
-    }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
-  }
-  step();
-}
-
-function report(kind){
-  var list=loadMissions().slice(-8);
-  if(!list.length){setStatus(T().needArchive,true);return}
-  var log=list.map(function(m){return "- "+m.date+" | "+m.title+" | "+m.results.length}).join("\n");
-  var lv=ROLES.map(function(r){return rName(r)+": Lv"+level(r.id)}).join(", ");
-  var base=agentSys(roleById("ceo"))+"\n\n"+(lang==="ar"
-    ?"اعتمد فقط على سجل المهام المرفق ولا تذكر أعطالًا أو أرقامًا لا يدل عليها السجل؛ إن لم تكفِ البيانات اطلب من صاحب الوكالة تدوين ما حدث. "
-    :"Rely strictly on the provided mission log and do not invent issues or numbers not supported by it; ask the owner to log missing details. ");
-  var sys=kind==="daily"
-    ?base+(lang==="ar"?"اكتب ملخص الصباح (الساعة 8): ما أُنجز بدقة، ثم قائمة مرقمة بما يجب على صاحب الوكالة فعله اليوم.":"Write the 8 AM Morning Brief: what was completed accurately, followed by a numbered action list for today.")
-    :base+(lang==="ar"?"اكتب محضر اجتماع الأحد بصيغة حوار قصير بين الموظفين: ما الذي لم ينجح هذا الأسبوع، كيف سيصلحونه، وكيف سيطورون الشغل الأسبوع القادم.":"Write a short dialogue Sunday Meeting transcript: what fell short this week, how to fix it, and how to level up next week.");
-  lock(true);stopFlag=false;current="ceo";activeWorkingId="ceo";updateSelectedUI();
-  if(kind!=="daily"){ROLES.forEach(function(r,n){setTimeout(function(){goFn(r.id,"meet",12,false)},n*450)})}
-  setStatus("⏳ "+(kind==="daily"?T().dailyName:T().weeklyName)+"...");
-  callAIRetry(sys,(lang==="ar"?"سجل المهام:\n":"Mission Log:\n")+log+"\n"+(lang==="ar"?"المستويات: ":"Levels: ")+lv).then(function(text){
-    results.push({id:"ceo",icon:kind==="daily"?"☀️":"👥",name:kind==="daily"?T().dailyName:T().weeklyName,text:text,time:nowStr()});
-    renderResults();addXP("ceo",10);setStatus("✓");
-  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
-}
-
-function ghSearch(id){
-  return fetch("https://api.github.com/search/repositories?q="+encodeURIComponent(GHQ[id])+"&sort=stars&per_page=6")
-    .then(function(r){if(!r.ok)throw new Error("GitHub "+r.status);return r.json()})
-    .then(function(d){return (d.items||[]).map(function(i){return {n:i.full_name,s:i.stargazers_count}})});
-}
-function owned(id,n){return (SK[id]||[]).some(function(x){return x.n===n})}
-function addSkill(id,it){
-  if(owned(id,it.n))return false;
-  (SK[id]=SK[id]||[]).push(it);lsSet(K.sk,JSON.stringify(SK));addXP(id,30);
-  goFn(id,"lib",3,false);return true;
-}
-
-function searchSkill(){
-  var r=roleById(current),box=$("skillRes");box.innerHTML="";
-  setStatus("🔎 "+rName(r)+"...");
-  ghSearch(r.id).then(function(items){
-    setStatus("✓ "+rName(r));
-    items.forEach(function(it){
-      var d=el("div","mission"),t=el("b"),h=el("div","hint"),b=el("button","small");
-      t.textContent=it.n;h.textContent="⭐ "+it.s;b.type="button";b.textContent=owned(r.id,it.n)?T().addedSkill:T().addSkill;
-      b.onclick=function(){if(addSkill(r.id,it)){b.textContent=T().addedSkill;setStatus("✓ "+rName(r)+" (+30 XP)")}};
-      d.appendChild(t);d.appendChild(h);d.appendChild(b);box.appendChild(d);
+    var roomPal=["#1e3a5f","#2c254b","#3b1f36","#1b4332","#3f2e21","#263248"];
+    staff.forEach(function(r,idx){
+      var row=Math.floor(idx/cols),col=idx%cols;
+      var rx=startX+col*(roomW+gapX);
+      var ry=262+row*(roomH+65);
+      r.sx=rx+roomW/2;
+      r.sy=ry+96;
+      ROOMS.push({x:rx,y:ry,w:roomW,h:roomH,k:r.id,f:roomPal[idx%roomPal.length],role:r.id});
+      PATROL[r.id]=[[r.sx,r.sy],[rx+52,r.sy+8],[rx+roomW-52,r.sy+8],[r.sx,r.sy-6]];
+      MEETS[r.id]=[65+(idx%4)*42,bottomY+95+Math.floor(idx/4)*32];
     });
-  }).catch(function(e){setStatus("❌ "+e.message,true)});
-}
 
-function selfUpgradeAll(){
-  lock(true);stopFlag=false;
-  setStatus(T().upgradingAll);
-  var chain=Promise.resolve(),summary=[];
-  ROLES.forEach(function(r){
-    chain=chain.then(function(){
-      if(stopFlag)return;
-      activeWorkingId=r.id;
-      return ghSearch(r.id).then(function(items){
-        var pick=null;
-        for(var i=0;i<items.length;i++){if(!owned(r.id,items[i].n)){pick=items[i];break}}
-        if(!pick)pick=items[0]||{n:"self-improvement-"+r.id,s:0};
-        var prompt=lang==="ar"
-          ?"بناءً على مستودع GitHub ("+pick.n+") لدور "+rName(r)+"، اكتب قاعدة عملية واحدة قصيرة جدًا (أقل من 18 كلمة) ترفع جودة عمل هذا الدور."
-          :"Based on GitHub repo ("+pick.n+") for role "+rName(r)+", write one concise practical rule (under 18 words) to improve this role.";
-        return callAIRetry(rSys(r),prompt).then(function(rule){
-          addSkill(r.id,{n:pick.n,s:pick.s,rule:rule.replace(/\s+/g," ").slice(0,120)});
-          summary.push(r.icon+" "+rName(r)+" → "+pick.n);
-        }).catch(function(){
-          addSkill(r.id,{n:pick.n+"#"+Date.now().toString().slice(-3),s:pick.s,rule:""});
-          summary.push(r.icon+" "+rName(r)+" (+30 XP)");
-        });
-      });
-    });
-  });
-  chain.then(function(){
-    if(summary.length){
-      results.push({id:"ceo",icon:"⚡",name:lang==="ar"?"تقرير التطوير الذاتي":"Self-Upgrade Log",text:summary.join("\n"),time:nowStr()});
-      renderResults();
-    }
-    setStatus(stopFlag?T().stopped:T().upgradedDone);
-  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
-}
-
-function weeklyLearn(){
-  setStatus("📚 ...");
-  var chain=Promise.resolve(),got=[];
-  ROLES.forEach(function(r){
-    chain=chain.then(function(){
-      return ghSearch(r.id).then(function(items){
-        for(var i=0;i<items.length;i++){if(!owned(r.id,items[i].n)){addSkill(r.id,items[i]);got.push(rName(r)+": "+items[i].n);break}}
-      });
-    });
-  });
-  chain.then(function(){setStatus("✓ "+(got.length?got.join(" | "):T().noSkills))}).catch(function(e){setStatus("❌ "+e.message,true)});
-}
-
-function loadMissions(){return jget(K.missions,[])}
-function saveMissions(a){if(!lsSet(K.missions,JSON.stringify(a)))setStatus(T().saveErr,true)}
-function renderMissions(){
-  var box=$("missions");box.innerHTML="";var list=loadMissions();
-  if(!list.length){var p=el("div","hint");p.textContent=T().noMissions;box.appendChild(p);return}
-  list.slice().reverse().forEach(function(m){
-    var d=el("div","mission"),b=el("b"),t=el("div","hint"),row=el("div","row");
-    b.textContent=m.title;t.textContent=m.date+" · "+m.results.length;
-    var open=el("button","small");open.type="button";open.textContent=T().open;
-    open.onclick=function(){$("task").value=m.task;results=m.results.slice();renderResults();setStatus(T().missionOpened);window.scrollTo({top:0,behavior:"smooth"})};
-    var cp=el("button","small sec");cp.type="button";cp.textContent=T().copy;
-    cp.onclick=function(){copyText(m.title+"\n\n"+m.results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n"),cp)};
-    var del=el("button","small bad");del.type="button";del.textContent=T().del;
-    del.onclick=function(){
-      if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent=T().confirmDel;setTimeout(function(){del.dataset.sure="";del.textContent=T().del},2500);return}
-      saveMissions(loadMissions().filter(function(x){return x.id!==m.id}));renderMissions();
-    };
-    row.appendChild(open);row.appendChild(cp);row.appendChild(del);d.appendChild(b);d.appendChild(t);d.appendChild(row);box.appendChild(d);
-  });
-}
-function saveMission(){
-  var task=($("task").value||"").trim();
-  if(!task&&!results.length){setStatus(T().nothingToSave,true);return}
-  var a=loadMissions();
-  a.push({id:Date.now(),title:(task||(lang==="ar"?"مهمة بدون عنوان":"Untitled Mission")).slice(0,50),task:task,results:results.slice(),date:nowStr()});
-  saveMissions(a);renderMissions();setStatus(T().missionSaved);
-}
-
-$("langBtn").onclick=function(){lang=lang==="ar"?"en":"ar";lsSet(K.lang,lang);applyLang()};
-$("provider").onchange=function(){lsSet(K.provider,prov());loadProviderFields()};
-$("baseUrl").addEventListener("change",function(){if(isLocked()){keyStatus(T().lockedAction,true);return}lsSet(urlName(prov()),($("baseUrl").value||"").trim());loadProviderFields()});
-
-$("saveKey").onclick=function(){
-  if(isLocked()){keyStatus(T().lockedAction,true);return}
-  var p=prov(),k=($("apiKey").value||"").trim();
-  if(!k){keyStatus(T().enterKey,true);return}
-  if(PROVIDERS[p]&&PROVIDERS[p].defUrl)lsSet(urlName(p),getBaseUrl(p));
-  lsSet(modelName(p),($("model").value||"").trim());
-  var ok=lsSet(keyName(p),k);keyStatus(ok?T().keySaved:T().saveErr,!ok);
-};
-$("toggleKey").onclick=function(){if(isLocked()){keyStatus(T().lockedAction,true);return}var i=$("apiKey");i.type=i.type==="password"?"text":"password"};
-$("clearKey").onclick=function(){if(isLocked()){keyStatus(T().lockedAction,true);return}lsDel(keyName(prov()));$("apiKey").value="";keyStatus(T().keyCleared)};
-
-$("setLockBtn").onclick=function(){
-  var pw=($("passcode").value||"").trim();
-  if(!pw){keyStatus(T().needPass,true);return}
-  hashPass(pw).then(function(h){
-    lsSet(K.passHash,h);
-    $("passcode").value="";
-    setLockedState(true);
-    keyStatus(T().lockSet);
-  });
-};
-$("unlockBtn").onclick=function(){
-  var pw=($("passcode").value||"").trim();
-  if(!pw){keyStatus(T().needPass,true);return}
-  hashPass(pw).then(function(h){
-    if(h===lsGet(K.passHash)){
-      $("passcode").value="";
-      setLockedState(false);
-      keyStatus(T().lockOpened);
-    }else{
-      keyStatus(T().wrongPass,true);
-    }
-  });
-};
-$("relockBtn").onclick=function(){
-  if(!hasPass())return;
-  setLockedState(true);
-  keyStatus(T().lockClosed);
-};
-$("removeLockBtn").onclick=function(){
-  if(isLocked()){keyStatus(T().lockedAction,true);return}
-  lsDel(K.passHash);
-  lsDel(K.locked);
-  $("passcode").value="";
-  updateLockUI();
-  keyStatus(T().lockRemoved);
-};
-
-$("runRole").onclick=runRole;
-$("runPipeline").onclick=runPipeline;
-$("stopBtn").onclick=function(){stopFlag=true;setStatus(T().stopping)};
-$("copyAll").onclick=function(){if(results.length)copyText(allText(),$("copyAll"))};
-$("clearRes").onclick=function(){results=[];renderResults()};
-$("saveMission").onclick=saveMission;
-$("searchSkill").onclick=searchSkill;
-$("selfUpgrade").onclick=selfUpgradeAll;
-$("weeklyLearn").onclick=weeklyLearn;
-$("dailyBtn").onclick=function(){report("daily")};
-$("meetBtn").onclick=function(){report("weekly")};
-$("saveMem").onclick=function(){lsSet(K.mem,$("memory").value||"");var b=$("saveMem");b.textContent=T().saved;setTimeout(function(){b.textContent=T().saveMem},1500)};
-$("task").addEventListener("input",function(){lsSet(K.task,$("task").value)});
-
-$("provider").value=lsGet(K.provider)||"gemini";
-$("memory").value=lsGet(K.mem)||"";
-$("task").value=lsGet(K.task)||"";
-initMap();
-applyLang();
-})();
-</script>
-</body>
-</html>
+    SPOT_LIB=[405,bottomY+95];
+    SPOT_LOUNGE=[945,bottomY+105];
+    ROOMS.push(
+      {x:25,y:bottomY,w:220,h:185,k:"meet",f:"#2d2438"},
+      {x:295,y:bottomY,w:220,h:185,k:"lib",f:"#1d3547"},
+      {x:565
