@@ -5,85 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مكتب وكالة المحتوى الذكية · 3D</title>
 <style>
-:root{
-  --bg:#0d111b;--card:#151b2b;--card2:#1c2438;--text:#f1f5f9;--muted:#94a3b8;
-  --line:#28324a;--brand:#6366f1;--brand2:#8b5cf6;--ok:#22c55e;--bad:#ef4444;
-}
+:root{--bg:#0d111b;--card:#151b2b;--card2:#1c2438;--text:#f1f5f9;--muted:#94a3b8;--line:#28324a;--brand:#6366f1;--brand2:#8b5cf6;--ok:#22c55e;--bad:#ef4444}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.6;
-}
-.wrap{
-  max-width:920px;margin:0 auto;padding:14px;
-  padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));
-  padding-top:calc(14px + env(safe-area-inset-top,0px));
-}
-.top-bar{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  background:linear-gradient(135deg,#182035,#111626);border:1px solid var(--line);
-  border-radius:16px;padding:14px 16px;margin-bottom:14px;
-  box-shadow:0 16px 32px rgba(0,0,0,0.45);
-}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:14px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#182035,#111626);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 h1{font-size:20px;margin:0 0 2px}
 .sub{color:var(--muted);font-size:13px;margin:0}
-.pill{
-  background:rgba(99,102,241,0.18);border:1px solid rgba(129,140,248,0.4);
-  color:#c7d2fe;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
-}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:14px;margin-bottom:14px;box-shadow:0 14px 28px rgba(0,0,0,0.3);
-}
+.pill{background:rgba(99,102,241,.18);border:1px solid rgba(129,140,248,.4);color:#c7d2fe;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 10px}
-.office-stage{
-  position:relative;border-radius:14px;overflow:hidden;border:1px solid #2f3b59;background:#0a0e17;
-}
-#stage{position:relative;width:100%;height:min(82vw,520px);touch-action:none}
+.office-stage{border-radius:14px;overflow:hidden;border:1px solid #2f3b59;background:#0a0e17}
+#stage{position:relative;width:100%;height:min(88vw,540px);touch-action:none}
 #stage canvas{display:block;width:100%;height:100%}
-.office-hud{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:10px 12px;background:var(--card2);border-top:1px solid var(--line);font-size:13px;
-}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:var(--card2);border-top:1px solid var(--line);font-size:13px}
 .active-emp{font-weight:700;color:#a5b4fc}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{
-  background:var(--card2);color:var(--text);border:1px solid var(--line);
-  padding:6px 10px;border-radius:999px;font-size:13px;
-}
+.chip{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px}
 .chip.on{background:var(--brand);border-color:var(--brand2)}
 label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
-input,textarea,select{
-  width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);
-  background:var(--bg);color:var(--text);font-size:16px;font-family:inherit;
-}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
 textarea{min-height:105px;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button{
-  font-family:inherit;font-size:15px;border:0;border-radius:11px;padding:10px 14px;cursor:pointer;
-  background:var(--brand);color:#fff;transition:transform 0.12s ease,opacity 0.15s ease;
-}
+button{font-family:inherit;font-size:15px;border:0;border-radius:11px;padding:10px 14px;cursor:pointer;background:var(--brand);color:#fff}
 button:active:not(:disabled){transform:translateY(1px)}
 button.sec{background:var(--card2);color:var(--text);border:1px solid var(--line)}
 button.bad{background:var(--bad)}
 button.grad{background:linear-gradient(135deg,var(--brand),var(--brand2))}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 .small{padding:6px 10px;font-size:13px;border-radius:9px}
 .status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}
 .status.err{color:var(--bad)}
 .hint{font-size:12px;color:var(--muted);margin-top:6px}
 .badge{font-size:12px;color:var(--muted);font-weight:400}
-.res{border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden;background:var(--bg)}
-.res-h{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:8px 12px;background:var(--card2);font-size:14px;font-weight:600;
-}
-.res pre{
-  margin:0;padding:12px;white-space:pre-wrap;word-wrap:break-word;
-  font-family:inherit;font-size:15px;user-select:text;-webkit-user-select:text;
-}
-.mission{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--bg)}
-.mission b{font-size:14px}
+.res,.mission{border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden;background:var(--bg)}
+.mission{padding:10px 12px}
+.res-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--card2);font-size:14px;font-weight:600}
+.res pre{margin:0;padding:12px;white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:15px;user-select:text;-webkit-user-select:text}
+.bar{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok))}
 </style>
 </head>
 <body>
@@ -91,49 +51,66 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="top-bar">
     <div>
       <h1>🏢 مكتب وكالة المحتوى الذكية</h1>
-      <p class="sub">مكتب ثلاثي الأبعاد · 7 موظفين ذكاء اصطناعي · فيديو عمودي 1080×1920 (9:16)</p>
+      <p class="sub">5 موظفين ذكاء اصطناعي · تكلّم المدير التنفيذي فقط · فيديو 1080×1920 (9:16)</p>
     </div>
     <span class="pill" id="liveBadge">🟢 المكتب جاهز</span>
   </div>
 
   <div class="card">
-    <h2>🕹️ المكتب الافتراضي <span class="badge">(اسحب للتدوير · اقرص للتقريب · المس موظفًا لاختياره)</span></h2>
+    <h2>🕹️ المكتب الحي <span class="badge">(اسحب للتدوير · اقرص للتقريب · المس موظفًا)</span></h2>
     <div class="office-stage">
       <div id="stage"></div>
-      <div class="office-hud">
-        <div>الموظف المحدد: <span class="active-emp" id="selectedEmpLabel">👔 المدير التنفيذي</span></div>
-        <div id="empDesc" class="hint" style="margin:0">ينسق المهام ويجمع المخرجات في خطة وتقرير نهائي.</div>
+      <div class="hud">
+        <div>المحدد: <span class="active-emp" id="selLabel"></span></div>
+        <div id="empDesc" class="hint" style="margin:0"></div>
       </div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="row">
-      <button type="button" id="focusBtn" class="sec small">🎯 تقريب على المحدد</button>
-      <button type="button" id="resetCam" class="sec small">🏢 عرض المكتب كاملًا</button>
-      <label style="display:flex;align-items:center;gap:6px;margin:0;font-size:13px">
-        <input type="checkbox" id="followCam" checked style="width:auto"> 🎥 الكاميرا تتبع من يعمل
-      </label>
+      <button type="button" id="focusBtn" class="sec small">🎯 تقريب</button>
+      <button type="button" id="resetCam" class="sec small">🏢 المكتب كاملًا</button>
+      <label style="display:flex;align-items:center;gap:6px;margin:0;font-size:13px"><input type="checkbox" id="followCam" checked style="width:auto"> 🎥 الكاميرا تتبع من يعمل</label>
     </div>
 
-    <label for="task">المهمة</label>
-    <textarea id="task" placeholder="اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق"></textarea>
-
+    <label for="task">المهمة (تُرسل للمدير التنفيذي)</label>
+    <textarea id="task" placeholder="مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق"></textarea>
     <div class="row">
-      <button type="button" id="runRole">▶ تكليف الموظف المحدد</button>
-      <button type="button" id="runPipeline" class="grad">👔 اجتماع وخط إنتاج كامل (كل الفريق)</button>
+      <button type="button" id="runPipeline" class="grad">📞 أرسل المهمة للمدير</button>
+      <button type="button" id="runRole" class="sec">▶ تكليف المحدد فقط</button>
       <button type="button" id="stopBtn" class="sec" disabled>⏹ إيقاف</button>
     </div>
     <div id="status" class="status"></div>
   </div>
 
   <div class="card">
+    <h2>📊 المستويات والمهارات <span class="badge">(Lv1 متدرب → Lv10 أسطورة)</span></h2>
+    <div id="levels"></div>
+  </div>
+
+  <div class="card">
+    <h2>📚 مكتبة المهارات (من GitHub)</h2>
+    <div class="row">
+      <button type="button" id="searchSkill" class="small">🔎 ابحث للموظف المحدد</button>
+      <button type="button" id="weeklyLearn" class="sec small">📚 جلسة التطوير الأسبوعية (الكل)</button>
+    </div>
+    <div id="skillRes"></div>
+  </div>
+
+  <div class="card">
+    <h2>🗓️ التقارير</h2>
+    <div class="row">
+      <button type="button" id="dailyBtn" class="sec small">☀️ ملخص الصباح</button>
+      <button type="button" id="meetBtn" class="sec small">👥 اجتماع الأحد</button>
+    </div>
+    <div class="hint">التقارير تعتمد على سجل المهام المحفوظ أسفل الصفحة.</div>
+  </div>
+
+  <div class="card">
     <h2>🔑 ربط الذكاء الاصطناعي</h2>
     <label for="provider">المزوّد</label>
-    <select id="provider">
-      <option value="gemini">Google Gemini</option>
-      <option value="anthropic">Anthropic Claude</option>
-    </select>
+    <select id="provider"><option value="gemini">Google Gemini</option><option value="anthropic">Anthropic Claude</option></select>
     <label for="apiKey">مفتاح API</label>
-    <input id="apiKey" type="password" placeholder="الصق المفتاح هنا..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
     <label for="model">اسم النموذج</label>
     <input id="model" type="text" autocapitalize="off" spellcheck="false">
     <div class="row">
@@ -146,17 +123,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2>📄 مخرجات المكتب <span class="badge">(نص مباشر، اضغط نسخ)</span></h2>
+    <h2>📄 المخرجات <span class="badge">(نص مباشر، اضغط نسخ)</span></h2>
     <div class="row">
-      <button type="button" id="copyAll" class="sec small">نسخ كل النتائج</button>
+      <button type="button" id="copyAll" class="sec small">نسخ الكل</button>
       <button type="button" id="saveMission" class="sec small">💾 حفظ كمهمة</button>
-      <button type="button" id="clearRes" class="sec small">مسح النتائج</button>
+      <button type="button" id="clearRes" class="sec small">مسح</button>
     </div>
     <div id="results"></div>
   </div>
 
   <div class="card">
-    <h2>🧠 ذاكرة الوكالة (ملاحظات تُضاف لكل مهمة)</h2>
+    <h2>🧠 ذاكرة الوكالة</h2>
     <textarea id="memory" placeholder="مثال: الأسلوب سينمائي مظلم واقعي، اللغة عربية فصحى مبسطة..." style="min-height:80px"></textarea>
     <div class="row"><button type="button" id="saveMem" class="sec small">حفظ الذاكرة</button></div>
   </div>
@@ -170,654 +147,527 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-  "use strict";
-  var $ = function(id){return document.getElementById(id)};
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 
-  var COMMON = "أنت جزء من وكالة محتوى افتراضية تعمل بالكامل من هاتف iPhone. " +
-    "اكتب بالعربية. قدّم المخرجات نصًا واضحًا ومرتبًا قابلًا للنسخ واللصق مباشرة في تطبيق الملاحظات أو تطبيق المونتاج. " +
-    "لا تستخدم جداول معقدة ولا تقترح ملفات مضغوطة. صيغة الفيديو دائمًا عمودية 1080x1920 (9:16). " +
-    "لا تختلق معلومات أو أرقامًا غير مذكورة؛ إن نقصتك معلومة اذكر ذلك بوضوح.";
+var COMMON="أنت جزء من وكالة محتوى افتراضية تعمل بالكامل من هاتف iPhone. اكتب بالعربية. قدّم المخرجات نصًا واضحًا قابلًا للنسخ واللصق مباشرة. لا تستخدم جداول معقدة ولا ملفات مضغوطة. صيغة الفيديو دائمًا عمودية 1080x1920 (9:16). لا تختلق معلومات أو أرقامًا غير مذكورة؛ إن نقصتك معلومة اذكر ذلك بوضوح.";
 
-  var ROLES = [
-    {id:"ceo", icon:"👔", name:"المدير التنفيذي", color:0xf59e0b, gx:0, gz:-6.5, skin:0xe8b894, hair:0x1a1a1a,
-     desc:"ينسق المهام ويجمع المخرجات في خطة وتقرير نهائي.",
-     sys:"دورك: المدير التنفيذي (CEO) والمنسق الرئيسي. حلّل المهمة، حدد الهدف والجمهور والمنصة والمدة، وقسّم العمل على الأدوار الستة (البحث والإبداع، السكريبت، التصميم، التصوير والإنتاج، المراجعة، النشر) بنقاط قصيرة لكل دور."},
-    {id:"research", icon:"🔎", name:"البحث والإبداع", color:0x38bdf8, gx:-6, gz:-6.5, skin:0xc68642, hair:0x2b1d12,
-     desc:"أفكار وزوايا وهوك وتحليل الجمهور.",
-     sys:"دورك: البحث والإبداع. قدّم 3 أفكار/زوايا مع هوك قوي لأول ثانيتين، تحليل الجمهور المستهدف، والنبرة المقترحة، ثم رشّح أفضل فكرة مع السبب."},
-    {id:"script", icon:"✍️", name:"السكريبت", color:0xa78bfa, gx:6, gz:-6.5, skin:0xf1c7a5, hair:0x5a3a1e,
-     desc:"نص الفيديو مقسم لمشاهد مع الحوار والتعليق الصوتي.",
-     sys:"دورك: كاتب السكريبت. اكتب سكريبت مقسمًا إلى مشاهد مرقمة، لكل مشهد: المدة بالثواني، الوصف البصري، التعليق الصوتي/الحوار، المؤثرات الصوتية. التزم بالمدة الكلية المطلوبة."},
-    {id:"design", icon:"🎨", name:"التصميم", color:0xf472b6, gx:-7.5, gz:-1.5, skin:0xe0ac84, hair:0x111111,
-     desc:"أوامر الصور والهوية البصرية بالإنجليزية جاهزة للنسخ.",
-     sys:"دورك: التصميم. لكل مشهد اكتب أمر صورة (Image Prompt) بالإنجليزية جاهزًا للنسخ مع الإضاءة والزاوية والأسلوب وذكر النسبة 9:16 عمودي 1080x1920، ثم اقترح لوحة ألوان وخطًا للعناوين."},
-    {id:"publish", icon:"🚀", name:"النشر", color:0x2dd4bf, gx:-2.5, gz:-1.5, skin:0x8d5524, hair:0x0f0f0f,
-     desc:"عنوان ووصف وهاشتاغات وتوقيت النشر.",
-     sys:"دورك: النشر. اكتب 3 عناوين، وصفًا جذابًا، هاشتاغات مناسبة، نص التعليق المثبت، واقتراح توقيت النشر، مع تعليمات رفع الفيديو من الهاتف على المنصة المطلوبة."},
-    {id:"production", icon:"🎬", name:"التصوير والإنتاج", color:0xfb7185, gx:2.5, gz:-1.5, skin:0xf1c7a5, hair:0x3b2a1a,
-     desc:"خطة التنفيذ والمونتاج من الهاتف.",
-     sys:"دورك: التصوير والإنتاج. اكتب خطة تنفيذ خطوة بخطوة من iPhone فقط: أوامر الفيديو لكل مشهد (للتوليد بأدوات مثل Kling أو Veo)، قائمة المؤثرات الصوتية والموسيقى، تعليمات الصوت، وترتيب المونتاج والانتقالات والترجمة على الشاشة، بدون الاعتماد على كمبيوتر."},
-    {id:"review", icon:"✅", name:"المراجعة", color:0x4ade80, gx:7.5, gz:-1.5, skin:0xd9a47c, hair:0x1f1f1f,
-     desc:"فحص الجودة والاتساق وتحسينات مقترحة.",
-     sys:"دورك: المراجعة. راجع المخرجات المقدمة: الاتساق مع المهمة والمدة والصيغة العمودية، الأخطاء اللغوية، نقاط الضعف، وما يلزم تعديله. قدّم قائمة تعديلات محددة ثم حكمًا نهائيًا (جاهز/يحتاج تعديل)."}
-  ];
+var ROLES=[
+{id:"ceo",icon:"👔",name:"المدير التنفيذي",color:0xf59e0b,gx:0,gz:-7,skin:0xe8b894,hair:0x2a1a12,fem:1,bub:"📞 توزّع المهام",
+ desc:"ترفع السماعة وتوزّع مهمتك على الفريق ثم تجمع التقرير.",
+ sys:"دورك: المدير التنفيذي (CEO). استلمت مهمة من صاحب الوكالة. حلّل المهمة وحدد الهدف والجمهور والمنصة والمدة، ثم وزّعها بنقاط قصيرة على: التريند، السكريبت، المونتاج، النشر."},
+{id:"trends",icon:"🔎",name:"التريند",color:0x38bdf8,gx:-5,gz:-1.5,skin:0xc68642,hair:0x2b1d12,bub:"⚡ يبحث عن التريند",
+ desc:"أفكار وزوايا وهوك وتحليل الجمهور.",
+ sys:"دورك: قسم التريند والبحث. قدّم 3 أفكار/زوايا مع هوك قوي لأول ثانيتين، تحليل الجمهور، والنبرة المقترحة، ثم رشّح أفضل فكرة مع السبب. لا تذكر أرقام ترند لا تستطيع التحقق منها."},
+{id:"script",icon:"✍️",name:"السكريبت",color:0xa78bfa,gx:0,gz:-1.5,skin:0xf1c7a5,hair:0x5a3a1e,bub:"⚡ يكتب السكريبت",
+ desc:"نص الفيديو بمشاهد، وأوامر الصور.",
+ sys:"دورك: كاتب السكريبت. اكتب سكريبت مقسمًا إلى مشاهد مرقمة (المدة، الوصف البصري، التعليق/الحوار، المؤثرات)، ثم أمر صورة بالإنجليزية لكل مشهد بنسبة 9:16 عمودي 1080x1920. التزم بالمدة الكلية."},
+{id:"editor",icon:"🎬",name:"المونتاج",color:0xfb7185,gx:5,gz:-1.5,skin:0xe0ac84,hair:0x111111,bub:"⚡ يمنتج الآن",
+ desc:"خطة المونتاج من الهاتف ومراجعة الجودة.",
+ sys:"دورك: المونتاج. اكتب خطة تنفيذ من iPhone فقط: أوامر الفيديو لكل مشهد (Kling/Veo)، المؤثرات والموسيقى، تعليمات الصوت، ترتيب المونتاج والانتقالات والترجمة. ثم راجع المخرجات السابقة وأعطِ قائمة تعديلات وحكمًا (جاهز/يحتاج تعديل)."},
+{id:"publish",icon:"🚀",name:"النشر",color:0x2dd4bf,gx:10,gz:-1.5,skin:0x8d5524,hair:0x0f0f0f,bub:"⚡ يجهّز النشر",
+ desc:"عنوان ووصف وهاشتاغات وتوقيت النشر.",
+ sys:"دورك: النشر. اكتب 3 عناوين، وصفًا جذابًا، هاشتاغات، تعليقًا مثبتًا، اقتراح توقيت النشر، وخطوات الرفع من الهاتف."}
+];
+var LVN=["متدرب","مبتدئ","ناشئ","محترف مبتدئ","محترف","متقدم","خبير","خبير أول","نخبة","أسطورة"];
+var GHQ={ceo:"ai agent orchestration",trends:"social media trend analysis",script:"video script generator",editor:"video editing automation ffmpeg",publish:"social media scheduler"};
+var CEO_SPOT=[2.2,-5.6], LIB=[-10,-1.2];
+var MEET={trends:[-3.3,-5],script:[-1.1,-5],editor:[1.1,-5],publish:[3.3,-5]};
 
-  var PROVIDERS = {
-    gemini:{name:"Gemini", defModel:"gemini-flash-latest", host:"generativelanguage.googleapis.com", ph:"الصق مفتاح Gemini API هنا..."},
-    anthropic:{name:"Anthropic", defModel:"claude-sonnet-4-5", host:"api.anthropic.com", ph:"sk-ant-..."}
+var PROVIDERS={
+gemini:{defModel:"gemini-flash-latest",host:"generativelanguage.googleapis.com",ph:"الصق مفتاح Gemini API هنا..."},
+anthropic:{defModel:"claude-sonnet-4-5",host:"api.anthropic.com",ph:"sk-ant-..."}};
+var K={provider:"agency_provider",mem:"agency_memory",missions:"agency_missions",task:"agency_task",xp:"agency_xp",sk:"agency_skills"};
+function keyName(p){return p==="gemini"?"gemini_agency_key":"agency_key_"+p}
+function modelName(p){return p==="gemini"?"gemini_agency_model":"agency_model_"+p}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function jget(k,d){try{return JSON.parse(lsGet(k)||"")||d}catch(e){return d}}
+
+var current="ceo",activeWorkingId=null,results=[],stopFlag=false;
+var XP=jget(K.xp,{}),SK=jget(K.sk,{});
+var onSelect=function(){},focusOn=function(){},resetView=function(){},goFn=function(){return false};
+
+function setStatus(m,err){var s=$("status");s.textContent=m||"";s.className="status"+(err?" err":"")}
+function keyStatus(m,err){var s=$("keyStatus");s.textContent=m||"";s.className="status"+(err?" err":"")}
+function nowStr(){return new Date().toLocaleString("ar-EG")}
+function roleById(id){for(var i=0;i<ROLES.length;i++){if(ROLES[i].id===id)return ROLES[i]}return ROLES[0]}
+function prov(){return $("provider").value||"gemini"}
+function level(id){return Math.min(10,1+Math.floor((XP[id]||0)/60))}
+
+function agentSys(r){
+  var sk=(SK[r.id]||[]).slice(-5).map(function(x){return x.n}).join("، ");
+  return r.sys+"\n\nمستواك الحالي: Lv"+level(r.id)+" ("+LVN[level(r.id)-1]+")."+(sk?" مهاراتك المضافة (أسماء مستودعات فقط): "+sk+".":"")+" كلما ارتفع مستواك ارتفع مستوى عمقك واحترافيتك.";
+}
+function addXP(id,n){XP[id]=(XP[id]||0)+n;lsSet(K.xp,JSON.stringify(XP));renderLevels();onSelect()}
+function renderLevels(){
+  var b=$("levels");b.innerHTML="";
+  ROLES.forEach(function(r){
+    var l=level(r.id),xp=XP[r.id]||0,pc=l>=10?100:Math.round((xp%60)/60*100),sk=SK[r.id]||[];
+    var d=el("div","mission"),t=el("b"),bar=el("div","bar"),f=el("i"),s=el("div","hint");
+    t.textContent=r.icon+" "+r.name+" · Lv"+l+" "+LVN[l-1];
+    f.style.width=pc+"%";bar.appendChild(f);
+    s.textContent="المهارات: "+(sk.length?sk.slice(-3).map(function(x){return x.n}).join("، "):"لا يوجد بعد");
+    d.appendChild(t);d.appendChild(bar);d.appendChild(s);b.appendChild(d);
+  });
+}
+
+function updateSelectedUI(){
+  var r=roleById(current);
+  $("selLabel").textContent=r.icon+" "+r.name+" · Lv"+level(r.id);
+  $("empDesc").textContent=r.desc;
+  var c=$("chips").children;
+  for(var i=0;i<c.length;i++)c[i].className="chip"+(c[i].getAttribute("data-id")===current?" on":"");
+  onSelect();
+}
+function selectRole(id){current=id;updateSelectedUI();setStatus("تم اختيار: "+roleById(id).icon+" "+roleById(id).name)}
+function buildChips(){
+  ROLES.forEach(function(r){
+    var b=el("button","chip");b.type="button";b.setAttribute("data-id",r.id);
+    b.textContent=r.icon+" "+r.name;b.onclick=function(){selectRole(r.id)};$("chips").appendChild(b);
+  });
+}
+
+/* ============ المكتب ثلاثي الأبعاد ============ */
+function init3D(){
+  var stage=$("stage");
+  if(!window.THREE){stage.innerHTML='<div class="hint" style="padding:20px">تعذر تحميل مكتبة 3D. تأكد من الاتصال ثم حدّث الصفحة.</div>';return}
+  var T=THREE,renderer;
+  try{renderer=new T.WebGLRenderer({antialias:true})}catch(x){stage.innerHTML='<div class="hint" style="padding:20px">جهازك لا يدعم WebGL. بقية الصفحة تعمل.</div>';return}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(stage.clientWidth,stage.clientHeight);
+  renderer.shadowMap.enabled=true;
+  stage.appendChild(renderer.domElement);
+  var scene=new T.Scene();scene.background=new T.Color(0xcfe3f5);
+  var camera=new T.PerspectiveCamera(45,stage.clientWidth/stage.clientHeight,0.1,120);
+  scene.add(new T.AmbientLight(0xffffff,0.65));
+  var sun=new T.DirectionalLight(0xffffff,0.8);sun.position.set(8,14,10);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);
+  sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=14;sun.shadow.camera.bottom=-14;sun.shadow.camera.far=45;
+  scene.add(sun);
+
+  function mat(c){return new T.MeshLambertMaterial({color:c})}
+  function box(w,h,d,c,x,y,z,p){var m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;if(p)p.add(m);return m}
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
+  function lbl(text,bg,fg,bd,w,h,fs){
+    var cv=document.createElement("canvas");cv.width=w;cv.height=h;var c=cv.getContext("2d");
+    rr(c,4,4,w-8,h-8,h/2.6);c.fillStyle=bg;c.fill();c.lineWidth=5;c.strokeStyle=bd;c.stroke();
+    c.font="bold "+fs+"px -apple-system,Tahoma,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillStyle=fg;c.fillText(text,w/2,h/2+2);return cv;
+  }
+  function spr(cv,sw,sh){var s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(cv),transparent:true,depthTest:false}));s.scale.set(sw,sh,1);s.renderOrder=10;return s}
+  function hex(n){return "#"+("000000"+n.toString(16)).slice(-6)}
+
+  var floor=new T.Mesh(new T.PlaneGeometry(32,24),mat(0xd8b88f));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-2);floor.receiveShadow=true;scene.add(floor);
+  box(32,8,0.3,0xefe9df,0,4,-9.8,scene);
+  [-10,-5,0,5,10].forEach(function(x){
+    var g=new T.Mesh(new T.PlaneGeometry(3.4,4),new T.MeshBasicMaterial({color:0x9ccbf0}));g.position.set(x,3.9,-9.62);scene.add(g);
+    box(3.6,0.15,0.2,0x2b3340,x,5.95,-9.6,scene);box(3.6,0.15,0.2,0x2b3340,x,1.85,-9.6,scene);
+    box(0.12,4.2,0.2,0x2b3340,x-1.75,3.9,-9.6,scene);box(0.12,4.2,0.2,0x2b3340,x+1.75,3.9,-9.6,scene);
+  });
+
+  function room(cx,cz,w,d,col,label,lc,sy){
+    var fl=new T.Mesh(new T.PlaneGeometry(w-0.1,d),mat(col));fl.rotation.x=-Math.PI/2;fl.position.set(cx,0.02,cz);fl.receiveShadow=true;scene.add(fl);
+    [-1,1].forEach(function(s){
+      var p=new T.Mesh(new T.BoxGeometry(0.08,1.7,d),new T.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:0.35}));
+      p.position.set(cx+s*w/2,0.85,cz);scene.add(p);box(0.12,0.1,d,0x2b3340,cx+s*w/2,1.75,cz,scene);
+    });
+    var sg=spr(lbl(label,"#0f172a","#f8fafc",lc,560,110,48),4.4,0.86);sg.position.set(cx,sy,cz-d/2+0.4);scene.add(sg);
+  }
+  room(0,-7.2,10,4.8,0xe9d5b2,"👔 غرفة القيادة · CEO","#f59e0b",5.2);
+  room(-10,-1,5,4.6,0xf3e6c8,"📚 مكتبة المهارات","#facc15",4.2);
+  room(-5,-1,5,4.6,0xd6e9f7,"🔎 قسم التريند","#38bdf8",4.2);
+  room(0,-1,5,4.6,0xe6dcf5,"✍️ قسم السكريبت","#a78bfa",4.2);
+  room(5,-1,5,4.6,0xf7dbe3,"🎬 قسم المونتاج","#fb7185",4.2);
+  room(10,-1,5,4.6,0xd5f0e8,"🚀 قسم النشر","#2dd4bf",4.2);
+
+  box(4,2.4,0.5,0x6b4423,-10,1.2,-3,scene);
+  var bc=[0xef4444,0x3b82f6,0x22c55e,0xeab308,0xa855f7,0xf97316];
+  for(var i=0;i<3;i++)for(var j=0;j<9;j++)box(0.28,0.55,0.3,bc[(i*3+j)%6],-11.7+j*0.42,0.65+i*0.75,-2.75,scene);
+  box(2,0.8,1,0x8b5e3c,-10,0.4,0.6,scene);
+
+  function fplant(x,z){
+    var p=new T.Mesh(new T.CylinderGeometry(0.4,0.32,0.7,14),mat(0xc2410c));p.position.set(x,0.35,z);scene.add(p);
+    [[0,1.2,0,0.6],[0.25,1.7,0.1,0.45],[-0.25,1.6,-0.1,0.45]].forEach(function(s){var l=new T.Mesh(new T.SphereGeometry(s[3],12,10),mat(0x3f9e4d));l.position.set(x+s[0],s[1],z+s[2]);scene.add(l)});
+  }
+  fplant(-13.5,-8.6);fplant(13.5,-8.6);fplant(-5,-3.8);fplant(5,-3.8);
+
+  var emps={},pickables=[];
+  function drawTag(r,sel){
+    var e=emps[r.id],c=hex(r.color);
+    var cv=lbl(r.icon+" "+r.name+" · Lv"+level(r.id),sel?c:"#0f172a",sel?"#0b1020":"#f8fafc",c,600,100,42);
+    e.tag.material.map.image=cv;e.tag.material.map.needsUpdate=true;
+  }
+
+  function build(r,idx){
+    var f=new T.Group();f.position.set(r.gx,0,r.gz);scene.add(f);
+    var desk=new T.Group();desk.position.set(0,0,1.15);f.add(desk);
+    box(3,0.12,1.5,0xd5dbe3,0,1,0,desk);box(0.1,0.95,1.4,0xaab4c0,-1.4,0.48,0,desk);box(0.1,0.95,1.4,0xaab4c0,1.4,0.48,0,desk);box(2.8,0.7,0.08,0xbcc5d0,0,0.62,0.66,desk);
+    box(0.85,0.04,0.58,0x9aa5b1,0,1.08,-0.05,desk);
+    var sc=new T.Group();sc.position.set(0,1.1,0.22);sc.rotation.x=0.28;desk.add(sc);
+    box(0.85,0.58,0.04,0x6b7785,0,0.29,0,sc);
+    var glow=new T.Mesh(new T.PlaneGeometry(0.76,0.5),new T.MeshBasicMaterial({color:0x000000}));glow.position.set(0,0.29,-0.025);glow.rotation.y=Math.PI;sc.add(glow);
+    if(r.id==="ceo"){box(0.3,0.1,0.5,0x111827,-1.0,1.11,-0.2,desk);box(0.5,0.05,0.12,0x111827,-1.0,1.17,-0.2,desk)}
+    var lb=new T.Mesh(new T.CylinderGeometry(0.12,0.14,0.05,12),mat(0xf97316));lb.position.set(1.15,1.09,-0.3);desk.add(lb);
+    var la=new T.Mesh(new T.CylinderGeometry(0.02,0.02,0.8,6),mat(0xf97316));la.position.set(1.15,1.48,-0.3);la.rotation.z=0.5;desk.add(la);
+    var lampMat=new T.MeshBasicMaterial({color:0x7a5a3a});
+    var lh=new T.Mesh(new T.ConeGeometry(0.17,0.24,12),lampMat);lh.position.set(0.93,1.84,-0.3);lh.rotation.z=Math.PI-0.3;desk.add(lh);
+    var pool=new T.Mesh(new T.CircleGeometry(0.75,20),new T.MeshBasicMaterial({color:0xffe27a,transparent:true,opacity:0.4}));
+    pool.rotation.x=-Math.PI/2;pool.position.set(0.8,1.07,-0.3);pool.visible=false;desk.add(pool);
+    var pot=new T.Mesh(new T.CylinderGeometry(0.12,0.1,0.2,10),mat(0xc2410c));pot.position.set(-1.15,1.16,-0.2);desk.add(pot);
+    var pl=new T.Mesh(new T.SphereGeometry(0.2,10,8),mat(0x3f9e4d));pl.position.set(-1.15,1.42,-0.2);desk.add(pl);
+    box(0.9,0.1,0.9,0x3b3f4a,0,0.55,0,f);box(0.9,0.95,0.1,0x4a3f35,0,1.05,-0.45,f);box(0.1,0.55,0.1,0x222222,0,0.27,0,f);
+    var ring=new T.Mesh(new T.RingGeometry(1.1,1.3,40),new T.MeshBasicMaterial({color:r.color,side:T.DoubleSide,transparent:true,opacity:0.9}));
+    ring.rotation.x=-Math.PI/2;ring.position.set(0,0.05,0.5);ring.visible=false;f.add(ring);
+    f.traverse(function(m){if(m.isMesh){m.userData.rid=r.id;pickables.push(m)}});
+
+    var ch=new T.Group();ch.position.set(r.gx,0,r.gz);scene.add(ch);
+    var suitM=new T.MeshLambertMaterial({color:new T.Color(r.color).multiplyScalar(0.7)}),skinM=mat(r.skin),hairM=mat(r.hair);
+    var torso=new T.Mesh(new T.CylinderGeometry(0.34,0.4,0.9,14),suitM);torso.position.y=1.15;torso.castShadow=true;ch.add(torso);
+    box(0.2,0.5,0.02,0xffffff,0,1.3,0.37,ch);
+    var sit=new T.Group();ch.add(sit);
+    box(0.26,0.2,0.7,0x2b3340,-0.17,0.72,0.3,sit);box(0.26,0.2,0.7,0x2b3340,0.17,0.72,0.3,sit);box(0.2,0.6,0.2,0x2b3340,-0.17,0.3,0.62,sit);box(0.2,0.6,0.2,0x2b3340,0.17,0.3,0.62,sit);
+    var stand=new T.Group();stand.visible=false;ch.add(stand);
+    var legL=new T.Group(),legR=new T.Group();legL.position.set(-0.17,0.7,0);legR.position.set(0.17,0.7,0);stand.add(legL);stand.add(legR);
+    box(0.2,1.0,0.2,0x2b3340,0,-0.5,0,legL);box(0.2,1.0,0.2,0x2b3340,0,-0.5,0,legR);
+    var hg=new T.Group();hg.position.y=1.82;ch.add(hg);
+    var hd=new T.Mesh(new T.SphereGeometry(0.26,16,12),skinM);hd.castShadow=true;hg.add(hd);
+    var hr=new T.Mesh(new T.SphereGeometry(0.285,16,12,0,Math.PI*2,0,Math.PI*0.55),hairM);hr.position.y=0.03;hg.add(hr);
+    if(r.fem)box(0.62,0.8,0.2,r.hair,0,-0.22,-0.2,hg);
+    [-0.09,0.09].forEach(function(ex){var e=new T.Mesh(new T.SphereGeometry(0.03,8,6),mat(0x111111));e.position.set(ex,0.04,0.23);hg.add(e)});
+    function arm(side){
+      var pv=new T.Group();pv.position.set(side*0.42,1.5,0);pv.rotation.x=-1.15;ch.add(pv);
+      var a=new T.Mesh(new T.CylinderGeometry(0.085,0.075,0.72,10),suitM);a.position.y=-0.36;pv.add(a);
+      var h=new T.Mesh(new T.SphereGeometry(0.09,10,8),skinM);h.position.y=-0.74;pv.add(h);return pv;
+    }
+    var aL=arm(-1),aR=arm(1);
+    var paper=box(0.34,0.02,0.44,0xffffff,0.3,1.0,0.55,ch);paper.visible=false;
+    ch.traverse(function(m){if(m.isMesh){m.userData.rid=r.id;pickables.push(m)}});
+    var tag=spr(lbl(r.icon,"#0f172a","#fff","#fff",600,100,42),3.8,0.64);tag.position.set(0,2.85,0.3);tag.userData.rid=r.id;ch.add(tag);pickables.push(tag);
+    var bub=spr(lbl(r.bub,"#16a34a","#ffffff","#bbf7d0",520,100,44),3.2,0.62);bub.position.set(0,3.55,0.3);bub.visible=false;ch.add(bub);
+    emps[r.id]={f:f,ch:ch,aL:aL,aR:aR,torso:torso,hg:hg,glow:glow,ring:ring,bub:bub,tag:tag,paper:paper,sit:sit,stand:stand,legL:legL,legR:legR,lampMat:lampMat,pool:pool,seed:idx*1.7,
+      bright:new T.Color(r.color),dim:new T.Color(r.color).multiplyScalar(0.3),w:null};
+    drawTag(r,false);
+  }
+  ROLES.forEach(build);
+
+  function pose(e,seated){e.sit.visible=seated;e.stand.visible=!seated;e.ch.position.y=seated?0:0.3}
+  goFn=function(id,dest,wait,carry,done){
+    var e=emps[id];if(!e||e.w)return false;
+    var r=roleById(id),sx=r.gx,sz=r.gz,out;
+    if(id==="ceo")out=[[sx+2.2,sz],[sx+2.2,-4.2],[dest[0],-4.2],[dest[0],dest[1]]];
+    else out=[[sx+1.1,sz],[sx+1.1,-3.8],[dest[0],-3.8],[dest[0],dest[1]]];
+    e.w={p:out.slice(),out:out,i:0,ph:0,t:0,wait:wait,sx:sx,sz:sz,done:done};
+    e.paper.visible=!!carry;pose(e,false);return true;
   };
-
-  var K = {provider:"agency_provider", mem:"agency_memory", missions:"agency_missions", task:"agency_task"};
-  function keyName(p){return p==="gemini"?"gemini_agency_key":"agency_key_"+p}
-  function modelName(p){return p==="gemini"?"gemini_agency_model":"agency_model_"+p}
-
-  function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
-  function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
-
-  var current = "ceo", activeWorkingId = null, results = [], stopFlag = false, busy = false;
-  var onSelect = function(){}, focusOn = function(){}, resetView = function(){};
-
-  function setStatus(msg, err){var s=$("status");s.textContent=msg||"";s.className="status"+(err?" err":"")}
-  function keyStatus(msg, err){var s=$("keyStatus");s.textContent=msg||"";s.className="status"+(err?" err":"")}
-  function nowStr(){return new Date().toLocaleString("ar-EG")}
-  function roleById(id){for(var i=0;i<ROLES.length;i++){if(ROLES[i].id===id)return ROLES[i]}return ROLES[0]}
-  function prov(){return $("provider").value||"gemini"}
-
-  function updateSelectedUI(){
-    var r = roleById(current);
-    $("selectedEmpLabel").textContent = r.icon + " " + r.name;
-    $("empDesc").textContent = r.desc;
-    var chips = $("chips").children;
-    for(var i=0;i<chips.length;i++){
-      chips[i].className = "chip" + (chips[i].getAttribute("data-id")===current ? " on" : "");
+  function walk(e,dt,t){
+    var w=e.w,ch=e.ch;
+    if(w.ph===1){
+      w.t+=dt;e.aL.rotation.x=e.aR.rotation.x=-0.4;e.legL.rotation.x=e.legR.rotation.x=0;
+      if(w.t>=w.wait){w.ph=2;w.p=w.out.slice().reverse().slice(1).concat([[w.sx,w.sz]]);w.i=0;e.paper.visible=false}
+      return;
     }
-    onSelect();
-  }
-  function selectRole(id){
-    current = id;
-    updateSelectedUI();
-    var r = roleById(id);
-    setStatus("تم اختيار الموظف: " + r.icon + " " + r.name);
+    var tp=w.p[w.i],dx=tp[0]-ch.position.x,dz=tp[1]-ch.position.z,d=Math.hypot(dx,dz);
+    if(d<0.08){
+      w.i++;
+      if(w.i>=w.p.length){
+        if(w.ph===0){w.ph=1;w.t=0;ch.rotation.y=0}
+        else{ch.position.set(w.sx,0,w.sz);ch.rotation.y=0;pose(e,true);var dn=w.done;e.w=null;if(dn)dn()}
+      }
+      return;
+    }
+    var s=Math.min(d,4*dt);ch.position.x+=dx/d*s;ch.position.z+=dz/d*s;ch.rotation.y=Math.atan2(dx,dz);
+    var sw=Math.sin(t*10)*0.6;e.legL.rotation.x=sw;e.legR.rotation.x=-sw;
+    e.aL.rotation.x=-sw*0.8;e.aR.rotation.x=e.paper.visible?-1.0:sw*0.8;
   }
 
-  function buildChips(){
-    var box = $("chips");
+  var theta=0,phi=1.0,radius=30,goalR=30,target=new T.Vector3(0,1.2,-3),goalT=new T.Vector3(0,1.2,-3);
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function fitR(){return clamp(27/(0.828*camera.aspect),16,40)}
+  function place(){camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
+  focusOn=function(id){var e=emps[id];goalT.set(e.ch.position.x,1.4,e.ch.position.z+0.6);goalR=10};
+  resetView=function(){goalT.set(0,1.2,-3);goalR=fitR();theta=0;phi=1.0};
+  onSelect=function(){ROLES.forEach(function(r){drawTag(r,r.id===current)})};
+  radius=goalR=fitR();
+
+  var ray=new T.Raycaster(),mouse=new T.Vector2();
+  function pick(cx,cy){
+    var rc=renderer.domElement.getBoundingClientRect();
+    mouse.x=((cx-rc.left)/rc.width)*2-1;mouse.y=-((cy-rc.top)/rc.height)*2+1;
+    ray.setFromCamera(mouse,camera);
+    var h=ray.intersectObjects(pickables,false);
+    if(h.length&&h[0].object.userData.rid)selectRole(h[0].object.userData.rid);
+  }
+  var cv=renderer.domElement,ptrs={},st=null,ld=0;cv.style.touchAction="none";
+  cv.addEventListener("pointerdown",function(e){try{cv.setPointerCapture(e.pointerId)}catch(x){}ptrs[e.pointerId]={x:e.clientX,y:e.clientY};st={x:e.clientX,y:e.clientY,t:Date.now(),m:false};ld=0});
+  cv.addEventListener("pointermove",function(e){
+    var p=ptrs[e.pointerId];if(!p)return;var ids=Object.keys(ptrs);
+    if(ids.length===1){theta=clamp(theta-(e.clientX-p.x)*0.006,-1.2,1.2);phi=clamp(phi-(e.clientY-p.y)*0.005,0.35,1.45);if(Math.abs(e.clientX-st.x)+Math.abs(e.clientY-st.y)>8)st.m=true}
+    p.x=e.clientX;p.y=e.clientY;
+    if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(ld&&d>0)goalR=clamp(goalR*(ld/d),5,42);ld=d;if(st)st.m=true}
+  });
+  cv.addEventListener("pointerup",function(e){
+    if(ptrs[e.pointerId]&&Object.keys(ptrs).length===1&&st&&!st.m&&Date.now()-st.t<500)pick(e.clientX,e.clientY);
+    delete ptrs[e.pointerId];ld=0;
+  });
+  cv.addEventListener("pointercancel",function(e){delete ptrs[e.pointerId];ld=0});
+  cv.addEventListener("wheel",function(e){e.preventDefault();goalR=clamp(goalR+e.deltaY*0.02,5,42)},{passive:false});
+
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+  window.addEventListener("resize",resize);
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+
+  var last=performance.now()/1000;
+  function loop(){
+    requestAnimationFrame(loop);
+    if(document.hidden)return;
+    var t=performance.now()/1000,dt=Math.min(t-last,0.1);last=t;
+    if(activeWorkingId&&$("followCam").checked){var e0=emps[activeWorkingId];goalT.set(e0.ch.position.x,1.4,e0.ch.position.z+0.6);goalR=12}
+    target.lerp(goalT,0.06);radius+=(goalR-radius)*0.06;
     ROLES.forEach(function(r){
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.setAttribute("data-id", r.id);
-      b.textContent = r.icon + " " + r.name;
-      b.onclick = function(){selectRole(r.id)};
-      box.appendChild(b);
-    });
-  }
-
-  /* ================= المكتب ثلاثي الأبعاد (Three.js) ================= */
-  function init3D(){
-    var stage = $("stage");
-    if(!window.THREE){
-      stage.innerHTML = '<div class="hint" style="padding:20px">تعذر تحميل مكتبة 3D. تأكد من الاتصال بالإنترنت ثم حدّث الصفحة.</div>';
-      return;
-    }
-    var renderer;
-    try{
-      renderer = new THREE.WebGLRenderer({antialias:true});
-    }catch(e){
-      stage.innerHTML = '<div class="hint" style="padding:20px">جهازك لا يدعم WebGL، لذلك لا يمكن عرض المكتب ثلاثي الأبعاد. بقية الصفحة تعمل بشكل طبيعي.</div>';
-      return;
-    }
-    var T = THREE;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-    renderer.setSize(stage.clientWidth, stage.clientHeight);
-    renderer.shadowMap.enabled = true;
-    stage.appendChild(renderer.domElement);
-
-    var scene = new T.Scene();
-    scene.background = new T.Color(0xcfe3f5);
-    var camera = new T.PerspectiveCamera(45, stage.clientWidth/stage.clientHeight, 0.1, 100);
-
-    scene.add(new T.AmbientLight(0xffffff, 0.62));
-    var sun = new T.DirectionalLight(0xffffff, 0.8);
-    sun.position.set(8, 14, 10);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
-    sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
-    sun.shadow.camera.far = 40;
-    scene.add(sun);
-
-    function mat(c){return new T.MeshLambertMaterial({color:c})}
-    function box(w,h,d,c,x,y,z,p){
-      var m = new T.Mesh(new T.BoxGeometry(w,h,d), mat(c));
-      m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true;
-      if(p) p.add(m);
-      return m;
-    }
-    function rr(c,x,y,w,h,r){
-      c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
-      c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);
-      c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
-    }
-    function labelCanvas(text, bg, fg, border, w, h, fs){
-      var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-      var c = cv.getContext("2d");
-      rr(c, 4, 4, w-8, h-8, h/2.6);
-      c.fillStyle = bg; c.fill();
-      c.lineWidth = 5; c.strokeStyle = border; c.stroke();
-      c.font = "bold " + fs + "px -apple-system,Tahoma,sans-serif";
-      c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillStyle = fg; c.fillText(text, w/2, h/2 + 2);
-      return cv;
-    }
-    function makeSprite(cv, sw, sh){
-      var tex = new T.CanvasTexture(cv);
-      var sp = new T.Sprite(new T.SpriteMaterial({map:tex, transparent:true, depthTest:false}));
-      sp.scale.set(sw, sh, 1);
-      sp.renderOrder = 10;
-      return sp;
-    }
-    function hex(n){return "#" + ("000000" + n.toString(16)).slice(-6)}
-
-    /* الأرضية والجدار والنوافذ */
-    var floor = new T.Mesh(new T.PlaneGeometry(30, 22), mat(0xd8b88f));
-    floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -2); floor.receiveShadow = true;
-    scene.add(floor);
-    var rug = new T.Mesh(new T.PlaneGeometry(22, 11), mat(0x2aa198));
-    rug.rotation.x = -Math.PI/2; rug.position.set(0, 0.01, -4); rug.receiveShadow = true;
-    scene.add(rug);
-
-    box(30, 8, 0.3, 0xefe9df, 0, 4, -9.7, scene);
-    [-10,-5,0,5,10].forEach(function(x){
-      var glass = new T.Mesh(new T.PlaneGeometry(3.4, 4), new T.MeshBasicMaterial({color:0x9ccbf0}));
-      glass.position.set(x, 3.9, -9.52); scene.add(glass);
-      box(3.6, 0.15, 0.2, 0x2b3340, x, 5.95, -9.5, scene);
-      box(3.6, 0.15, 0.2, 0x2b3340, x, 1.85, -9.5, scene);
-      box(0.12, 4.2, 0.2, 0x2b3340, x-1.75, 3.9, -9.5, scene);
-      box(0.12, 4.2, 0.2, 0x2b3340, x+1.75, 3.9, -9.5, scene);
-      box(0.08, 4.0, 0.2, 0x2b3340, x, 3.9, -9.5, scene);
-    });
-    var sign = makeSprite(labelCanvas("🏢 وكالة المحتوى الذكية","#0f172a","#f8fafc","#6366f1",760,120,56), 7, 1.1);
-    sign.position.set(0, 7.2, -9.4); scene.add(sign);
-
-    function floorPlant(x, z){
-      var pot = new T.Mesh(new T.CylinderGeometry(0.4,0.32,0.7,14), mat(0xc2410c));
-      pot.position.set(x, 0.35, z); pot.castShadow = true; scene.add(pot);
-      [[0,1.2,0,0.6],[0.25,1.7,0.1,0.45],[-0.25,1.6,-0.1,0.45]].forEach(function(s){
-        var l = new T.Mesh(new T.SphereGeometry(s[3],12,10), mat(0x3f9e4d));
-        l.position.set(x+s[0], s[1], z+s[2]); l.castShadow = true; scene.add(l);
-      });
-    }
-    floorPlant(-12.5,-8.4); floorPlant(12.5,-8.4); floorPlant(-12.5,2.5); floorPlant(12.5,2.5);
-
-    /* الموظفون */
-    var emps = {}, pickables = [];
-    function drawTag(r, sel){
-      var e = emps[r.id];
-      var col = hex(r.color);
-      var cv = labelCanvas(r.icon + " " + r.name, sel ? col : "#0f172a", sel ? "#0b1020" : "#f8fafc", col, 520, 100, 46);
-      e.tag.material.map.image = cv;
-      e.tag.material.map.needsUpdate = true;
-    }
-
-    function buildEmployee(r, idx){
-      var root = new T.Group();
-      root.position.set(r.gx, 0, r.gz);
-      scene.add(root);
-
-      var desk = new T.Group(); desk.position.set(0, 0, 1.15); root.add(desk);
-      box(3.0,0.12,1.5,0xd5dbe3,0,1.0,0,desk);
-      box(0.1,0.95,1.4,0xaab4c0,-1.4,0.48,0,desk);
-      box(0.1,0.95,1.4,0xaab4c0,1.4,0.48,0,desk);
-      box(2.8,0.7,0.08,0xbcc5d0,0,0.62,0.66,desk);
-
-      box(0.85,0.04,0.58,0x9aa5b1,0,1.08,-0.05,desk);
-      var scr = new T.Group(); scr.position.set(0,1.1,0.22); scr.rotation.x = 0.28; desk.add(scr);
-      box(0.85,0.58,0.04,0x6b7785,0,0.29,0,scr);
-      var glow = new T.Mesh(new T.PlaneGeometry(0.76,0.5), new T.MeshBasicMaterial({color:0x000000}));
-      glow.position.set(0,0.29,-0.025); glow.rotation.y = Math.PI; scr.add(glow);
-
-      var lb = new T.Mesh(new T.CylinderGeometry(0.12,0.14,0.05,12), mat(0xf97316));
-      lb.position.set(1.15,1.09,-0.3); desk.add(lb);
-      var arm = new T.Mesh(new T.CylinderGeometry(0.02,0.02,0.8,6), mat(0xf97316));
-      arm.position.set(1.15,1.48,-0.3); arm.rotation.z = 0.5; desk.add(arm);
-      var lh = new T.Mesh(new T.ConeGeometry(0.15,0.22,12), mat(0xf97316));
-      lh.position.set(0.93,1.84,-0.3); lh.rotation.z = Math.PI - 0.3; desk.add(lh);
-
-      var pot = new T.Mesh(new T.CylinderGeometry(0.12,0.1,0.2,10), mat(0xc2410c));
-      pot.position.set(-1.15,1.16,-0.2); desk.add(pot);
-      var pl = new T.Mesh(new T.SphereGeometry(0.2,10,8), mat(0x3f9e4d));
-      pl.position.set(-1.15,1.42,-0.2); desk.add(pl);
-
-      box(0.9,0.1,0.9,0x3b3f4a,0,0.55,0,root);
-      box(0.9,0.95,0.1,0x4a3f35,0,1.05,-0.45,root);
-      box(0.1,0.55,0.1,0x222222,0,0.27,0,root);
-
-      var suit = new T.Color(r.color).multiplyScalar(0.7);
-      var skinM = mat(r.skin), hairM = mat(r.hair), suitM = new T.MeshLambertMaterial({color:suit});
-      var torso = new T.Mesh(new T.CylinderGeometry(0.34,0.4,0.9,14), suitM);
-      torso.position.y = 1.15; torso.castShadow = true; root.add(torso);
-      box(0.2,0.5,0.02,0xffffff,0,1.3,0.37,root);
-      box(0.26,0.2,0.7,0x2b3340,-0.17,0.72,0.3,root);
-      box(0.26,0.2,0.7,0x2b3340,0.17,0.72,0.3,root);
-      box(0.2,0.6,0.2,0x2b3340,-0.17,0.3,0.62,root);
-      box(0.2,0.6,0.2,0x2b3340,0.17,0.3,0.62,root);
-
-      var headG = new T.Group(); headG.position.y = 1.82; root.add(headG);
-      var head = new T.Mesh(new T.SphereGeometry(0.26,16,12), skinM); head.castShadow = true; headG.add(head);
-      var hair = new T.Mesh(new T.SphereGeometry(0.285,16,12,0,Math.PI*2,0,Math.PI*0.55), hairM);
-      hair.position.y = 0.03; headG.add(hair);
-      [-0.09,0.09].forEach(function(ex){
-        var eye = new T.Mesh(new T.SphereGeometry(0.03,8,6), mat(0x111111));
-        eye.position.set(ex,0.04,0.23); headG.add(eye);
-      });
-
-      function makeArm(side){
-        var pv = new T.Group(); pv.position.set(side*0.42,1.5,0); pv.rotation.x = -1.15; root.add(pv);
-        var a = new T.Mesh(new T.CylinderGeometry(0.085,0.075,0.72,10), suitM);
-        a.position.y = -0.36; a.castShadow = true; pv.add(a);
-        var h = new T.Mesh(new T.SphereGeometry(0.09,10,8), skinM);
-        h.position.y = -0.74; pv.add(h);
-        return pv;
+      var e=emps[r.id],work=r.id===activeWorkingId,sel=r.id===current;
+      if(e.w)walk(e,dt,t);
+      else{
+        var ph=t*(work?9:1.2)+e.seed;
+        e.aL.rotation.x=-1.15+(work?Math.sin(ph)*0.14:Math.sin(ph)*0.02);
+        e.aR.rotation.x=-1.15+(work?Math.sin(ph+Math.PI)*0.14:Math.sin(ph+1)*0.02);
+        e.torso.position.y=1.15+(work?Math.sin(t*6+e.seed)*0.02:Math.sin(t*1.5+e.seed)*0.01);
+        e.hg.rotation.y=work?Math.sin(t*2+e.seed)*0.25:Math.sin(t*0.6+e.seed)*0.3;
       }
-      var armL = makeArm(-1), armR = makeArm(1);
-
-      root.traverse(function(m){
-        if(m.isMesh){m.userData.rid = r.id; pickables.push(m)}
-      });
-
-      var ring = new T.Mesh(new T.RingGeometry(1.1,1.3,40), new T.MeshBasicMaterial({color:r.color, side:T.DoubleSide, transparent:true, opacity:0.9}));
-      ring.rotation.x = -Math.PI/2; ring.position.set(0,0.04,0.5); ring.visible = false; root.add(ring);
-
-      var tag = makeSprite(labelCanvas(r.icon+" "+r.name,"#0f172a","#f8fafc",hex(r.color),520,100,46), 3.4, 0.65);
-      tag.position.set(0, 2.85, 0.3); tag.userData.rid = r.id; root.add(tag); pickables.push(tag);
-
-      var bubble = makeSprite(labelCanvas("⚡ يعمل الآن...","#16a34a","#ffffff","#bbf7d0",420,100,46), 2.8, 0.66);
-      bubble.position.set(0, 3.55, 0.3); bubble.visible = false; root.add(bubble);
-
-      emps[r.id] = {
-        armL:armL, armR:armR, torso:torso, headG:headG, glow:glow, ring:ring, bubble:bubble, tag:tag,
-        seed: idx*1.7, bright:new T.Color(r.color), dim:new T.Color(r.color).multiplyScalar(0.3)
-      };
-      drawTag(r, false);
-    }
-    ROLES.forEach(buildEmployee);
-
-    /* الكاميرا والتحكم باللمس */
-    var theta = 0, phi = 1.0, radius = 22, goalR = 19;
-    var target = new T.Vector3(0,1.2,-3.5), goalT = new T.Vector3(0,1.2,-3.5);
-    function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-    function placeCamera(){
-      camera.position.set(
-        target.x + radius*Math.sin(phi)*Math.sin(theta),
-        target.y + radius*Math.cos(phi),
-        target.z + radius*Math.sin(phi)*Math.cos(theta)
-      );
-      camera.lookAt(target);
-    }
-
-    focusOn = function(id){
-      var r = roleById(id);
-      goalT.set(r.gx, 1.4, r.gz + 0.6);
-      goalR = 10;
-    };
-    resetView = function(){
-      goalT.set(0,1.2,-3.5); goalR = 19; theta = 0; phi = 1.0;
-    };
-    onSelect = function(){
-      ROLES.forEach(function(r){drawTag(r, r.id===current)});
-    };
-
-    var ray = new T.Raycaster(), mouse = new T.Vector2();
-    function pick(cx, cy){
-      var rect = renderer.domElement.getBoundingClientRect();
-      mouse.x = ((cx-rect.left)/rect.width)*2 - 1;
-      mouse.y = -((cy-rect.top)/rect.height)*2 + 1;
-      ray.setFromCamera(mouse, camera);
-      var hits = ray.intersectObjects(pickables, false);
-      if(hits.length && hits[0].object.userData.rid) selectRole(hits[0].object.userData.rid);
-    }
-
-    var el = renderer.domElement, ptrs = {}, startPt = null, lastDist = 0;
-    el.style.touchAction = "none";
-    el.addEventListener("pointerdown", function(e){
-      try{el.setPointerCapture(e.pointerId)}catch(x){}
-      ptrs[e.pointerId] = {x:e.clientX, y:e.clientY};
-      startPt = {x:e.clientX, y:e.clientY, t:Date.now(), moved:false};
-      lastDist = 0;
+      e.glow.material.color.copy(work?e.bright:e.dim);
+      e.lampMat.color.setHex(work?0xffd54a:0x7a5a3a);e.pool.visible=work;
+      e.ring.visible=sel||work;
+      if(e.ring.visible){e.ring.material.color.setHex(work?0x22c55e:r.color);var s=1+Math.sin(t*4)*0.05;e.ring.scale.set(s,s,s)}
+      e.bub.visible=work;if(work)e.bub.position.y=3.55+Math.sin(t*3)*0.06;
     });
-    el.addEventListener("pointermove", function(e){
-      var p = ptrs[e.pointerId]; if(!p) return;
-      var ids = Object.keys(ptrs);
-      if(ids.length === 1){
-        theta = clamp(theta - (e.clientX-p.x)*0.006, -1.2, 1.2);
-        phi = clamp(phi - (e.clientY-p.y)*0.005, 0.35, 1.45);
-        if(Math.abs(e.clientX-startPt.x)+Math.abs(e.clientY-startPt.y) > 8) startPt.moved = true;
-      }
-      p.x = e.clientX; p.y = e.clientY;
-      if(ids.length === 2){
-        var a = ptrs[ids[0]], b = ptrs[ids[1]];
-        var d = Math.hypot(a.x-b.x, a.y-b.y);
-        if(lastDist && d > 0) goalR = clamp(goalR*(lastDist/d), 5, 26);
-        lastDist = d;
-        if(startPt) startPt.moved = true;
-      }
-    });
-    el.addEventListener("pointerup", function(e){
-      if(ptrs[e.pointerId] && Object.keys(ptrs).length === 1 && startPt && !startPt.moved && Date.now()-startPt.t < 500){
-        pick(e.clientX, e.clientY);
-      }
-      delete ptrs[e.pointerId]; lastDist = 0;
-    });
-    el.addEventListener("pointercancel", function(e){delete ptrs[e.pointerId]; lastDist = 0});
-    el.addEventListener("wheel", function(e){
-      e.preventDefault();
-      goalR = clamp(goalR + e.deltaY*0.01, 5, 26);
-    }, {passive:false});
+    place();renderer.render(scene,camera);
+  }
+  place();loop();
+}
 
-    function resize(){
-      var w = stage.clientWidth, h = stage.clientHeight;
-      if(!w || !h) return;
-      renderer.setSize(w, h);
-      camera.aspect = w/h; camera.updateProjectionMatrix();
+/* ============ الواجهة والذكاء الاصطناعي ============ */
+function loadProviderFields(){
+  var p=prov(),c=PROVIDERS[p];
+  $("apiKey").value=lsGet(keyName(p))||"";$("apiKey").placeholder=c.ph;
+  $("model").value=lsGet(modelName(p))||c.defModel;
+  $("keyHint").textContent="يُحفظ المفتاح في متصفحك فقط (localStorage) ولا يُرسل إلا إلى "+c.host+".";
+  keyStatus(lsGet(keyName(p))?"المفتاح محفوظ محليًا.":"");
+}
+function copyText(text,btn){
+  function done(ok){if(!btn)return;var o=btn.dataset.old||btn.textContent;btn.dataset.old=o;btn.textContent=ok?"✓ تم النسخ":"تعذر النسخ";setTimeout(function(){btn.textContent=o},1500)}
+  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;right:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done(ok)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true)},fb);else fb();
+}
+function renderResults(){
+  var box=$("results");box.innerHTML="";
+  if(!results.length){var p=el("div","hint");p.textContent="لا توجد نتائج بعد.";box.appendChild(p);return}
+  results.forEach(function(r){
+    var d=el("div","res"),h=el("div","res-h"),t=el("span"),b=el("button","small");
+    t.textContent=r.icon+" "+r.name+" · "+r.time;b.type="button";b.textContent="نسخ";b.onclick=function(){copyText(r.text,b)};
+    h.appendChild(t);h.appendChild(b);var pre=el("pre");pre.textContent=r.text;d.appendChild(h);d.appendChild(pre);box.appendChild(d);
+  });
+}
+function addResult(role,text){results.push({id:role.id,icon:role.icon,name:role.name,text:text,time:nowStr()});renderResults()}
+function allText(){return results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n")}
+
+function callAI(system,user){
+  var p=prov(),c=PROVIDERS[p],key=($("apiKey").value||"").trim(),model=($("model").value||"").trim()||c.defModel;
+  if(!key)return Promise.reject(new Error("أدخل مفتاح API أولًا واضغط حفظ."));
+  var mem=($("memory").value||"").trim();
+  var full=COMMON+"\n\n"+system+(mem?"\n\nذاكرة الوكالة (التزم بها):\n"+mem:"");
+  if(p==="gemini"){
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({systemInstruction:{parts:[{text:full}]},contents:[{role:"user",parts:[{text:user}]}]})
+    }).then(function(res){return res.json().then(function(data){
+      if(!res.ok)throw new Error((data&&data.error&&data.error.message)||("خطأ "+res.status));
+      var cand=(data.candidates||[])[0];
+      if(!cand){var br=data.promptFeedback&&data.promptFeedback.blockReason;throw new Error(br?("حجب النموذج الطلب: "+br):"لم يرجع النموذج أي رد.")}
+      var txt=((cand.content||{}).parts||[]).map(function(x){return x.text||""}).join("\n").trim();
+      if(!txt)throw new Error("رد فارغ"+(cand.finishReason?(" ("+cand.finishReason+")"):"")+".");
+      return txt;
+    })});
+  }
+  return fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:model,max_tokens:8000,system:full,messages:[{role:"user",content:user}]})
+  }).then(function(res){return res.json().then(function(data){
+    if(!res.ok)throw new Error((data&&data.error&&data.error.message)||("خطأ "+res.status));
+    return (data.content||[]).map(function(x){return x.type==="text"?x.text:""}).join("\n").trim();
+  })});
+}
+function callAIRetry(s,u,n){
+  n=n||0;
+  return callAI(s,u).catch(function(e){
+    if(n<2&&/429|503|quota|overloaded|high demand|exceeded/i.test(e.message)){
+      setStatus("⏳ ضغط على الخدمة، إعادة المحاولة...");
+      return new Promise(function(r){setTimeout(r,3000*(n+1))}).then(function(){return callAIRetry(s,u,n+1)});
     }
-    window.addEventListener("resize", resize);
-    if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+    throw e;
+  });
+}
+function lock(on){
+  $("runRole").disabled=on;$("runPipeline").disabled=on;$("dailyBtn").disabled=on;$("meetBtn").disabled=on;$("stopBtn").disabled=!on;
+  $("liveBadge").textContent=on?"⚡ الفريق يعمل الآن...":"🟢 المكتب جاهز";
+  if(!on)activeWorkingId=null;
+}
+function getTask(){var t=($("task").value||"").trim();lsSet(K.task,t);return t}
 
-    function loop(){
-      requestAnimationFrame(loop);
-      if(document.hidden) return;
-      var t = performance.now()/1000;
-
-      if(activeWorkingId && $("followCam").checked){
-        var wr = roleById(activeWorkingId);
-        goalT.set(wr.gx, 1.4, wr.gz + 0.6);
-        goalR = 11;
-      }
-      target.lerp(goalT, 0.06);
-      radius += (goalR - radius)*0.06;
-
-      ROLES.forEach(function(r){
-        var e = emps[r.id];
-        var work = (r.id === activeWorkingId);
-        var sel = (r.id === current);
-        var ph = t*(work?9:1.2) + e.seed;
-        e.armL.rotation.x = -1.15 + (work ? Math.sin(ph)*0.14 : Math.sin(ph)*0.02);
-        e.armR.rotation.x = -1.15 + (work ? Math.sin(ph+Math.PI)*0.14 : Math.sin(ph+1)*0.02);
-        e.torso.position.y = 1.15 + (work ? Math.sin(t*6+e.seed)*0.02 : Math.sin(t*1.5+e.seed)*0.01);
-        e.headG.rotation.y = work ? Math.sin(t*2+e.seed)*0.25 : Math.sin(t*0.6+e.seed)*0.3;
-        e.glow.material.color.copy(work ? e.bright : e.dim);
-        e.ring.visible = sel || work;
-        if(e.ring.visible){
-          e.ring.material.color.setHex(work ? 0x22c55e : r.color);
-          var s = 1 + Math.sin(t*4)*0.05; e.ring.scale.set(s,s,s);
-        }
-        e.bubble.visible = work;
-        if(work) e.bubble.position.y = 3.55 + Math.sin(t*3)*0.06;
-      });
-
-      placeCamera();
-      renderer.render(scene, camera);
-    }
-    placeCamera();
-    loop();
+function runRole(){
+  var task=getTask();if(!task){setStatus("اكتب المهمة أولًا.",true);return}
+  var role=roleById(current);
+  lock(true);stopFlag=false;activeWorkingId=role.id;setStatus("⏳ "+role.name+" يعمل في مكتبه...");
+  callAIRetry(agentSys(role),"المهمة:\n"+task).then(function(text){
+    addResult(role,text);addXP(role.id,20);setStatus("✓ اكتمل: "+role.name);
+    if(role.id!=="ceo")goFn(role.id,CEO_SPOT,2,true);
+  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
+}
+function runPipeline(){
+  var task=getTask();if(!task){setStatus("اكتب المهمة أولًا.",true);return}
+  results=[];renderResults();lock(true);stopFlag=false;
+  var context="المهمة الأصلية:\n"+task,order=["ceo","trends","script","editor","publish"],i=0;
+  function step(){
+    if(stopFlag){setStatus("⏹ تم الإيقاف.");lock(false);return}
+    if(i>=order.length){finalize();return}
+    var role=roleById(order[i]);
+    current=role.id;activeWorkingId=role.id;updateSelectedUI();
+    setStatus("⏳ ("+(i+1)+"/"+(order.length+1)+") "+role.name+" يعمل...");
+    callAIRetry(agentSys(role),context).then(function(text){
+      addResult(role,text);addXP(role.id,20);
+      context+="\n\n--- مخرجات "+role.name+" ---\n"+text.slice(0,3500);
+      if(role.id!=="ceo")goFn(role.id,CEO_SPOT,2,true);
+      i++;step();
+    }).catch(function(e){setStatus("❌ "+role.name+": "+e.message,true);lock(false)});
   }
-
-  /* ================= الواجهة والذكاء الاصطناعي ================= */
-  function loadProviderFields(){
-    var p=prov(), cfg=PROVIDERS[p];
-    $("apiKey").value=lsGet(keyName(p))||"";
-    $("apiKey").placeholder=cfg.ph;
-    $("model").value=lsGet(modelName(p))||cfg.defModel;
-    $("keyHint").textContent="يُحفظ المفتاح في متصفحك فقط (localStorage) ولا يُرسل إلا إلى "+cfg.host+".";
-    keyStatus(lsGet(keyName(p))?"المفتاح محفوظ محليًا.":"");
-  }
-
-  function copyText(text, btn){
-    function done(ok){
-      if(!btn)return;
-      var old=btn.dataset.old||btn.textContent;btn.dataset.old=old;
-      btn.textContent=ok?"✓ تم النسخ":"تعذر النسخ";
-      setTimeout(function(){btn.textContent=old},1500);
-    }
-    function fallback(){
-      var ta=document.createElement("textarea");
-      ta.value=text;ta.setAttribute("readonly","");
-      ta.style.cssText="position:fixed;top:0;right:0;opacity:0;font-size:16px";
-      document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
-      var ok=false;try{ok=document.execCommand("copy")}catch(e){}
-      document.body.removeChild(ta);done(ok);
-    }
-    if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
-    }else fallback();
-  }
-
-  function renderResults(){
-    var box=$("results");box.innerHTML="";
-    if(!results.length){
-      var p=document.createElement("div");p.className="hint";p.textContent="لا توجد نتائج بعد.";box.appendChild(p);return;
-    }
-    results.forEach(function(r){
-      var d=document.createElement("div");d.className="res";
-      var h=document.createElement("div");h.className="res-h";
-      var title=document.createElement("span");title.textContent=r.icon+" "+r.name+"  ·  "+r.time;
-      var b=document.createElement("button");b.type="button";b.className="small";b.textContent="نسخ";
-      b.onclick=function(){copyText(r.text,b)};
-      h.appendChild(title);h.appendChild(b);
-      var pre=document.createElement("pre");pre.textContent=r.text;
-      d.appendChild(h);d.appendChild(pre);box.appendChild(d);
-    });
-  }
-  function addResult(role,text){
-    results.push({id:role.id,icon:role.icon,name:role.name,text:text,time:nowStr()});
-    renderResults();
-  }
-  function allText(){
-    return results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n");
-  }
-
-  function callAI(system, user){
-    var p=prov(), cfg=PROVIDERS[p];
-    var key=($("apiKey").value||"").trim();
-    var model=($("model").value||"").trim()||cfg.defModel;
-    if(!key)return Promise.reject(new Error("أدخل مفتاح API أولًا واضغط حفظ."));
-    var mem=($("memory").value||"").trim();
-    var full=COMMON+"\n\n"+system+(mem?"\n\nذاكرة الوكالة (التزم بها):\n"+mem:"");
-
-    if(p==="gemini"){
-      var url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
-      return fetch(url,{
-        method:"POST",
-        headers:{"Content-Type":"application/json","x-goog-api-key":key},
-        body:JSON.stringify({
-          systemInstruction:{parts:[{text:full}]},
-          contents:[{role:"user",parts:[{text:user}]}]
-        })
-      }).then(function(res){
-        return res.json().then(function(data){
-          if(!res.ok){
-            throw new Error((data&&data.error&&data.error.message)||("خطأ "+res.status));
-          }
-          var cand=(data.candidates||[])[0];
-          if(!cand){
-            var br=data.promptFeedback&&data.promptFeedback.blockReason;
-            throw new Error(br?("حجب النموذج الطلب: "+br):"لم يرجع النموذج أي رد.");
-          }
-          var parts=(cand.content||{}).parts||[];
-          var txt=parts.map(function(x){return x.text||""}).join("\n").trim();
-          if(!txt)throw new Error("رد فارغ"+(cand.finishReason?(" ("+cand.finishReason+")"):"")+".");
-          return txt;
-        });
-      });
-    }
-
-    return fetch("https://api.anthropic.com/v1/messages",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "x-api-key":key,
-        "anthropic-version":"2023-06-01",
-        "anthropic-dangerous-direct-browser-access":"true"
-      },
-      body:JSON.stringify({model:model,max_tokens:8000,system:full,messages:[{role:"user",content:user}]})
-    }).then(function(res){
-      return res.json().then(function(data){
-        if(!res.ok){
-          throw new Error((data&&data.error&&data.error.message)||("خطأ "+res.status));
-        }
-        return (data.content||[]).map(function(c){return c.type==="text"?c.text:""}).join("\n").trim();
-      });
-    });
-  }
-
-  function callAIRetry(s,u,n){
-    n=n||0;
-    return callAI(s,u).catch(function(e){
-      if(n<2 && /429|503|quota|overloaded|high demand|exceeded/i.test(e.message)){
-        setStatus("⏳ ضغط على الخدمة، إعادة المحاولة...");
-        return new Promise(function(r){setTimeout(r,3000*(n+1))})
-          .then(function(){return callAIRetry(s,u,n+1)});
-      }
-      throw e;
-    });
-  }
-
-  function lock(on){
-    busy=on;
-    $("runRole").disabled=on;$("runPipeline").disabled=on;$("stopBtn").disabled=!on;
-    $("liveBadge").textContent = on ? "⚡ الفريق يعمل الآن..." : "🟢 المكتب جاهز";
-    if(!on)activeWorkingId = null;
-  }
-
-  function getTask(){
-    var t=($("task").value||"").trim();
-    lsSet(K.task,t);
-    return t;
-  }
-
-  function runRole(){
-    var task=getTask();
-    if(!task){setStatus("اكتب المهمة أولًا.",true);return}
-    var role=roleById(current);
-    activeWorkingId = role.id;
-    lock(true);stopFlag=false;setStatus("⏳ "+role.name+" يعمل في مكتبه...");
-    activeWorkingId = role.id;
-    callAIRetry(role.sys,"المهمة:\n"+task).then(function(text){
-      addResult(role,text);setStatus("✓ اكتمل: "+role.name);
+  function finalize(){
+    var ceo=roleById("ceo");current="ceo";activeWorkingId="ceo";updateSelectedUI();
+    setStatus("⏳ ("+(order.length+1)+"/"+(order.length+1)+") المدير التنفيذي يجمع التقرير النهائي...");
+    var sys=agentSys(ceo)+"\n\nاجمع مخرجات كل الأدوار في تقرير تنفيذي نهائي مرتب: الملخص، الحزمة النهائية الجاهزة للنسخ (السكريبت، أوامر الصور، أوامر الفيديو، المؤثرات، النشر)، ثم خطوات التنفيذ من الهاتف بالترتيب.";
+    callAIRetry(sys,context).then(function(text){
+      results.push({id:"ceo",icon:"📦",name:"التقرير النهائي (CEO)",text:text,time:nowStr()});
+      renderResults();addXP("ceo",20);setStatus("✓ اكتمل خط الإنتاج. يمكنك حفظه كمهمة.");
     }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
   }
+  step();
+}
 
-  function runPipeline(){
-    var task=getTask();
-    if(!task){setStatus("اكتب المهمة أولًا.",true);return}
-    results=[];renderResults();
-    lock(true);stopFlag=false;
-    var context="المهمة الأصلية:\n"+task;
-    var order=["ceo","research","script","design","production","review","publish"];
-    var i=0;
-    function step(){
-      if(stopFlag){setStatus("⏹ تم الإيقاف.");lock(false);return}
-      if(i>=order.length){finalize();return}
-      var role=roleById(order[i]);
-      current = role.id;
-      activeWorkingId = role.id;
-      updateSelectedUI();
-      setStatus("⏳ ("+(i+1)+"/"+(order.length+1)+") "+role.name+" يعمل...");
-      callAIRetry(role.sys,context).then(function(text){
-        addResult(role,text);
-        context+="\n\n--- مخرجات "+role.name+" ---\n"+text.slice(0,3500);
-        i++;step();
-      }).catch(function(e){setStatus("❌ "+role.name+": "+e.message,true);lock(false)});
-    }
-    function finalize(){
-      activeWorkingId = "ceo";
-      current = "ceo";
-      updateSelectedUI();
-      setStatus("⏳ ("+(order.length+1)+"/"+(order.length+1)+") المدير التنفيذي يجمع التقرير النهائي...");
-      var sys="دورك: المدير التنفيذي. اجمع مخرجات كل الأدوار في تقرير تنفيذي نهائي مرتب: الملخص، الحزمة النهائية الجاهزة للنسخ (السكريبت، أوامر الصور، أوامر الفيديو، المؤثرات، النشر)، ثم خطوات التنفيذ من الهاتف بالترتيب.";
-      callAIRetry(sys,context).then(function(text){
-        results.push({id:"ceo",icon:"📦",name:"التقرير النهائي (CEO)",text:text,time:nowStr()});
-        renderResults();setStatus("✓ اكتمل خط الإنتاج في المكتب. يمكنك حفظه كمهمة.");
-      }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
-    }
-    step();
-  }
+/* التقارير */
+function report(kind){
+  var list=loadMissions().slice(-8);
+  if(!list.length){setStatus("احفظ مهمة واحدة على الأقل في السجل أولًا.",true);return}
+  var log=list.map(function(m){return "- "+m.date+" | "+m.title+" | "+m.results.length+" مخرجات"}).join("\n");
+  var lv=ROLES.map(function(r){return r.name+": Lv"+level(r.id)}).join("، ");
+  var base=agentSys(roleById("ceo"))+"\n\nاعتمد فقط على سجل المهام المرفق ولا تذكر أعطالًا أو أرقامًا لا يدل عليها السجل؛ إن لم تكفِ البيانات اطلب من صاحب الوكالة تدوين ما حدث. ";
+  var sys=kind==="daily"
+    ?base+"اكتب ملخص الصباح (الساعة 8): ما أُنجز بدقة، ثم قائمة مرقمة بما يجب على صاحب الوكالة فعله اليوم."
+    :base+"اكتب محضر اجتماع الأحد بصيغة حوار قصير بين الموظفين: ما الذي لم ينجح هذا الأسبوع، كيف سيصلحونه، وكيف سيطورون الشغل الأسبوع القادم.";
+  lock(true);stopFlag=false;current="ceo";activeWorkingId="ceo";updateSelectedUI();
+  if(kind!=="daily"){var n=0;ROLES.forEach(function(r){if(MEET[r.id]){setTimeout(function(){goFn(r.id,MEET[r.id],12,false)},n*600);n++}})}
+  setStatus(kind==="daily"?"⏳ المدير يجهّز ملخص الصباح...":"⏳ الفريق يجتمع في غرفة القيادة...");
+  callAIRetry(sys,"سجل المهام:\n"+log+"\nالمستويات: "+lv).then(function(text){
+    results.push({id:"ceo",icon:kind==="daily"?"☀️":"👥",name:kind==="daily"?"ملخص الصباح":"اجتماع الأحد",text:text,time:nowStr()});
+    renderResults();addXP("ceo",10);setStatus("✓ جاهز.");
+  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
+}
 
-  function loadMissions(){
-    try{return JSON.parse(lsGet(K.missions)||"[]")}catch(e){return []}
-  }
-  function saveMissions(a){
-    if(!lsSet(K.missions,JSON.stringify(a)))setStatus("تعذر الحفظ المحلي (قد يكون التخزين ممتلئًا).",true);
-  }
-  function renderMissions(){
-    var box=$("missions");box.innerHTML="";
-    var list=loadMissions();
-    if(!list.length){var p=document.createElement("div");p.className="hint";p.textContent="لا توجد مهام محفوظة.";box.appendChild(p);return}
-    list.slice().reverse().forEach(function(m){
-      var d=document.createElement("div");d.className="mission";
-      var b=document.createElement("b");b.textContent=m.title;
-      var t=document.createElement("div");t.className="hint";t.textContent=m.date+" · "+m.results.length+" نتيجة";
-      var row=document.createElement("div");row.className="row";
-      var open=document.createElement("button");open.type="button";open.className="small";open.textContent="فتح";
-      open.onclick=function(){
-        $("task").value=m.task;results=m.results.slice();renderResults();
-        setStatus("تم فتح المهمة.");window.scrollTo({top:0,behavior:"smooth"});
-      };
-      var cp=document.createElement("button");cp.type="button";cp.className="small sec";cp.textContent="نسخ";
-      cp.onclick=function(){
-        copyText("المهمة: "+m.task+"\n\n"+m.results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n"),cp);
-      };
-      var del=document.createElement("button");del.type="button";del.className="small bad";del.textContent="حذف";
-      del.onclick=function(){
-        if(del.dataset.sure!=="1"){
-          del.dataset.sure="1";del.textContent="تأكيد؟";
-          setTimeout(function(){del.dataset.sure="";del.textContent="حذف"},2500);
-          return;
-        }
-        saveMissions(loadMissions().filter(function(x){return x.id!==m.id}));renderMissions();
-      };
-      row.appendChild(open);row.appendChild(cp);row.appendChild(del);
-      d.appendChild(b);d.appendChild(t);d.appendChild(row);box.appendChild(d);
+/* مكتبة المهارات (GitHub) */
+function ghSearch(id){
+  return fetch("https://api.github.com/search/repositories?q="+encodeURIComponent(GHQ[id])+"&sort=stars&per_page=6")
+    .then(function(r){if(!r.ok)throw new Error("GitHub "+r.status+" (قد تكون حدود البحث انتهت، جرّب بعد دقيقة)");return r.json()})
+    .then(function(d){return (d.items||[]).map(function(i){return {n:i.full_name,s:i.stargazers_count}})});
+}
+function owned(id,n){return (SK[id]||[]).some(function(x){return x.n===n})}
+function addSkill(id,it){
+  if(owned(id,it.n))return false;
+  (SK[id]=SK[id]||[]).push(it);lsSet(K.sk,JSON.stringify(SK));addXP(id,30);
+  goFn(id,LIB,3,false);return true;
+}
+function searchSkill(){
+  var r=roleById(current),box=$("skillRes");box.innerHTML="";
+  setStatus("🔎 "+r.name+" يبحث في GitHub...");
+  ghSearch(r.id).then(function(items){
+    setStatus("✓ نتائج البحث لـ "+r.name);
+    items.forEach(function(it){
+      var d=el("div","mission"),t=el("b"),h=el("div","hint"),b=el("button","small");
+      t.textContent=it.n;h.textContent="⭐ "+it.s;b.type="button";b.textContent=owned(r.id,it.n)?"✓ مُضافة":"➕ أضف كمهارة";
+      b.onclick=function(){if(addSkill(r.id,it)){b.textContent="✓ مُضافة";setStatus("✓ تعلّم "+r.name+" مهارة جديدة (+30 خبرة)")}};
+      d.appendChild(t);d.appendChild(h);d.appendChild(b);box.appendChild(d);
     });
-  }
-  function saveMission(){
-    var task=($("task").value||"").trim();
-    if(!task&&!results.length){setStatus("لا يوجد ما يُحفظ.",true);return}
-    var a=loadMissions();
-    a.push({id:Date.now(),title:(task||"مهمة بدون عنوان").slice(0,50),task:task,results:results.slice(),date:nowStr()});
-    saveMissions(a);renderMissions();setStatus("✓ تم حفظ المهمة في السجل.");
-  }
+  }).catch(function(e){setStatus("❌ "+e.message,true)});
+}
+function weeklyLearn(){
+  setStatus("📚 جلسة التطوير الأسبوعية بدأت...");
+  var chain=Promise.resolve(),got=[];
+  ROLES.forEach(function(r){
+    chain=chain.then(function(){
+      return ghSearch(r.id).then(function(items){
+        for(var i=0;i<items.length;i++){if(!owned(r.id,items[i].n)){addSkill(r.id,items[i]);got.push(r.name+": "+items[i].n);break}}
+      });
+    });
+  });
+  chain.then(function(){setStatus("✓ انتهت الجلسة. "+(got.length?got.join(" | "):"لا مهارات جديدة."))}).catch(function(e){setStatus("❌ "+e.message,true)});
+}
 
-  $("provider").onchange=function(){lsSet(K.provider,prov());loadProviderFields()};
-  $("saveKey").onclick=function(){
-    var p=prov(), k=($("apiKey").value||"").trim();
-    if(!k){keyStatus("أدخل المفتاح أولًا.",true);return}
-    lsSet(modelName(p),($("model").value||"").trim());
-    var ok=lsSet(keyName(p),k);
-    keyStatus(ok?"✓ تم حفظ المفتاح محليًا في هذا المتصفح.":"تعذر الحفظ المحلي.",!ok);
-  };
-  $("toggleKey").onclick=function(){var i=$("apiKey");i.type=i.type==="password"?"text":"password"};
-  $("clearKey").onclick=function(){lsDel(keyName(prov()));$("apiKey").value="";keyStatus("تم مسح المفتاح.")};
-  $("runRole").onclick=runRole;
-  $("runPipeline").onclick=runPipeline;
-  $("stopBtn").onclick=function(){stopFlag=true;setStatus("جارٍ الإيقاف بعد الخطوة الحالية...")};
-  $("copyAll").onclick=function(){if(results.length)copyText(allText(),$("copyAll"))};
-  $("clearRes").onclick=function(){results=[];renderResults()};
-  $("saveMission").onclick=saveMission;
-  $("focusBtn").onclick=function(){focusOn(current)};
-  $("resetCam").onclick=function(){resetView()};
-  $("saveMem").onclick=function(){lsSet(K.mem,$("memory").value||"");var b=$("saveMem");b.textContent="✓ تم الحفظ";setTimeout(function(){b.textContent="حفظ الذاكرة"},1500)};
-  $("task").addEventListener("input",function(){lsSet(K.task,$("task").value)});
+/* سجل المهام */
+function loadMissions(){return jget(K.missions,[])}
+function saveMissions(a){if(!lsSet(K.missions,JSON.stringify(a)))setStatus("تعذر الحفظ المحلي (قد يكون التخزين ممتلئًا).",true)}
+function renderMissions(){
+  var box=$("missions");box.innerHTML="";var list=loadMissions();
+  if(!list.length){var p=el("div","hint");p.textContent="لا توجد مهام محفوظة.";box.appendChild(p);return}
+  list.slice().reverse().forEach(function(m){
+    var d=el("div","mission"),b=el("b"),t=el("div","hint"),row=el("div","row");
+    b.textContent=m.title;t.textContent=m.date+" · "+m.results.length+" نتيجة";
+    var open=el("button","small");open.type="button";open.textContent="فتح";
+    open.onclick=function(){$("task").value=m.task;results=m.results.slice();renderResults();setStatus("تم فتح المهمة.");window.scrollTo({top:0,behavior:"smooth"})};
+    var cp=el("button","small sec");cp.type="button";cp.textContent="نسخ";
+    cp.onclick=function(){copyText("المهمة: "+m.task+"\n\n"+m.results.map(function(r){return "===== "+r.name+" =====\n"+r.text}).join("\n\n"),cp)};
+    var del=el("button","small bad");del.type="button";del.textContent="حذف";
+    del.onclick=function(){
+      if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="تأكيد؟";setTimeout(function(){del.dataset.sure="";del.textContent="حذف"},2500);return}
+      saveMissions(loadMissions().filter(function(x){return x.id!==m.id}));renderMissions();
+    };
+    row.appendChild(open);row.appendChild(cp);row.appendChild(del);d.appendChild(b);d.appendChild(t);d.appendChild(row);box.appendChild(d);
+  });
+}
+function saveMission(){
+  var task=($("task").value||"").trim();
+  if(!task&&!results.length){setStatus("لا يوجد ما يُحفظ.",true);return}
+  var a=loadMissions();
+  a.push({id:Date.now(),title:(task||"مهمة بدون عنوان").slice(0,50),task:task,results:results.slice(),date:nowStr()});
+  saveMissions(a);renderMissions();setStatus("✓ تم حفظ المهمة في السجل.");
+}
 
-  $("provider").value=lsGet(K.provider)||"gemini";
-  loadProviderFields();
-  $("memory").value=lsGet(K.mem)||"";
-  $("task").value=lsGet(K.task)||"";
-  buildChips();
-  init3D();
-  updateSelectedUI();
-  renderResults();
-  renderMissions();
+$("provider").onchange=function(){lsSet(K.provider,prov());loadProviderFields()};
+$("saveKey").onclick=function(){
+  var p=prov(),k=($("apiKey").value||"").trim();
+  if(!k){keyStatus("أدخل المفتاح أولًا.",true);return}
+  lsSet(modelName(p),($("model").value||"").trim());
+  var ok=lsSet(keyName(p),k);keyStatus(ok?"✓ تم حفظ المفتاح محليًا في هذا المتصفح.":"تعذر الحفظ المحلي.",!ok);
+};
+$("toggleKey").onclick=function(){var i=$("apiKey");i.type=i.type==="password"?"text":"password"};
+$("clearKey").onclick=function(){lsDel(keyName(prov()));$("apiKey").value="";keyStatus("تم مسح المفتاح.")};
+$("runRole").onclick=runRole;
+$("runPipeline").onclick=runPipeline;
+$("stopBtn").onclick=function(){stopFlag=true;setStatus("جارٍ الإيقاف بعد الخطوة الحالية...")};
+$("copyAll").onclick=function(){if(results.length)copyText(allText(),$("copyAll"))};
+$("clearRes").onclick=function(){results=[];renderResults()};
+$("saveMission").onclick=saveMission;
+$("focusBtn").onclick=function(){focusOn(current)};
+$("resetCam").onclick=function(){resetView()};
+$("searchSkill").onclick=searchSkill;
+$("weeklyLearn").onclick=weeklyLearn;
+$("dailyBtn").onclick=function(){report("daily")};
+$("meetBtn").onclick=function(){report("weekly")};
+$("saveMem").onclick=function(){lsSet(K.mem,$("memory").value||"");var b=$("saveMem");b.textContent="✓ تم الحفظ";setTimeout(function(){b.textContent="حفظ الذاكرة"},1500)};
+$("task").addEventListener("input",function(){lsSet(K.task,$("task").value)});
+
+$("provider").value=lsGet(K.provider)||"gemini";
+loadProviderFields();
+$("memory").value=lsGet(K.mem)||"";
+$("task").value=lsGet(K.task)||"";
+buildChips();init3D();updateSelectedUI();renderLevels();renderResults();renderMissions();
 })();
 </script>
 </body>
