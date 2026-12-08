@@ -8,7 +8,7 @@
 :root{--bg:#0d111b;--card:#151b2b;--card2:#1c2438;--text:#f1f5f9;--muted:#94a3b8;--line:#28324a;--brand:#6366f1;--brand2:#8b5cf6;--bad:#ef4444;--ok:#22c55e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.6}
-.wrap{max-width:1040px;margin:0 auto;padding:14px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
 .top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#182035,#111626);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h1{font-size:20px;margin:0 0 2px}
@@ -17,7 +17,7 @@ h1{font-size:20px;margin:0 0 2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stage{overflow-x:auto;border-radius:14px;border:1px solid #2f3b59;background:#0a0e17;-webkit-overflow-scrolling:touch}
-#map{display:block;width:max(100%,920px);aspect-ratio:1060/780;cursor:pointer}
+#map{display:block;width:max(100%,940px);aspect-ratio:1080/820;cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{background:var(--card2);color:var(--text);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:13px}
 .chip.on{background:var(--brand);border-color:var(--brand2)}
@@ -44,6 +44,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .res pre{margin:0;padding:12px;white-space:pre-wrap;word-wrap:break-word;font-family:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
 .bar{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok))}
+.lock-box{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .hidden{display:none!important}
 </style>
 </head>
@@ -61,7 +62,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2 id="t_map_h">🗺️ خريطة المقر الموسّعة <span class="badge" id="t_map_badge">(اسحب لرؤية الكل · المس موظفًا لاختياره · الموظفون يتحركون تلقائيًا)</span></h2>
+    <h2 id="t_map_h">🗺️ خريطة المقر الحيّة <span class="badge" id="t_map_badge">(الموظفون يتحدثون ويتحركون للمدير والأقسام · المس موظفًا لاختياره)</span></h2>
     <div class="stage"><canvas id="map"></canvas></div>
     <div class="hint" id="selInfo"></div>
     <div class="chips" id="chips"></div>
@@ -81,9 +82,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2 id="t_acad_h">📚 الأكاديمية (مهارات من GitHub)</h2>
+    <h2 id="t_acad_h">📚 الأكاديمية والتطوير الذاتي</h2>
     <div class="row">
       <button type="button" id="searchSkill" class="small">🔎 ابحث للموظف المحدد</button>
+      <button type="button" id="selfUpgrade" class="grad small">⚡ تطوير ذاتي للكل (ذكاء اصطناعي + GitHub)</button>
       <button type="button" id="weeklyLearn" class="sec small">📚 جلسة التطوير الأسبوعية (الكل)</button>
     </div>
     <div id="skillRes"></div>
@@ -99,7 +101,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 
   <div class="card">
-    <h2 id="t_api_h">🔑 ربط الذكاء الاصطناعي</h2>
+    <h2 id="t_api_h">🔑 ربط الذكاء الاصطناعي <span class="pill" id="lockPill">🔓 غير مقفل</span></h2>
     <label for="provider" id="t_prov_lbl">المزوّد</label>
     <select id="provider">
       <option value="gemini">Google Gemini</option>
@@ -121,6 +123,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <button type="button" id="toggleKey" class="sec">إظهار/إخفاء</button>
       <button type="button" id="clearKey" class="sec">مسح المفتاح</button>
     </div>
+
+    <div class="lock-box">
+      <label for="passcode" id="t_pass_lbl">كلمة سر حماية الربط</label>
+      <input id="passcode" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="أدخل كلمة سر للقفل أو الفتح...">
+      <div class="row">
+        <button type="button" id="setLockBtn" class="grad small">🔒 تعيين وقفل</button>
+        <button type="button" id="unlockBtn" class="sec small">🔓 فتح القفل</button>
+        <button type="button" id="relockBtn" class="sec small">🔐 قفل الآن</button>
+        <button type="button" id="removeLockBtn" class="bad small">🗑️ إلغاء كلمة السر</button>
+      </div>
+      <div class="hint" id="t_pass_hint">بعد الربط، يمكنك تعيين كلمة سر لحماية المفاتيح والإعدادات من التعديل أو العرض بدون إذن.</div>
+    </div>
+
     <div id="keyHint" class="hint"></div>
     <div id="keyStatus" class="status"></div>
   </div>
@@ -153,7 +168,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 var $=function(id){return document.getElementById(id)};
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 
-var K={lang:"agency_lang",provider:"agency_provider",mem:"agency_memory",missions:"agency_missions",task:"agency_task",xp:"agency_xp",sk:"agency_skills"};
+var K={lang:"agency_lang",provider:"agency_provider",mem:"agency_memory",missions:"agency_missions",task:"agency_task",xp:"agency_xp",sk:"agency_skills",passHash:"agency_pass_hash",locked:"agency_locked"};
 function keyName(p){return p==="gemini"?"gemini_agency_key":"agency_key_"+p}
 function modelName(p){return p==="gemini"?"gemini_agency_model":"agency_model_"+p}
 function urlName(p){return "agency_url_"+p}
@@ -172,8 +187,8 @@ var I18N={
     langBtn:"🌐 English",
     ready:"🟢 المكتب جاهز",
     working:"⚡ الفريق يعمل الآن...",
-    mapH:"🗺️ خريطة المقر الموسّعة",
-    mapBadge:"(اسحب لرؤية الكل · المس موظفًا لاختياره · الموظفون يتحركون تلقائيًا)",
+    mapH:"🗺️ خريطة المقر الحيّة",
+    mapBadge:"(الموظفون يتحدثون ويتحركون للمدير والأقسام · المس موظفًا لاختياره)",
     taskLbl:"المهمة (تُرسل للمدير التنفيذي)",
     taskPh:"مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق",
     runPipeline:"📞 أرسل المهمة للمدير",
@@ -181,8 +196,9 @@ var I18N={
     stopBtn:"⏹ إيقاف",
     levelsH:"📊 المستويات والمهارات",
     levelsBadge:"(Lv1 متدرب → Lv10 أسطورة)",
-    acadH:"📚 الأكاديمية (مهارات من GitHub)",
+    acadH:"📚 الأكاديمية والتطوير الذاتي",
     searchSkill:"🔎 ابحث للموظف المحدد",
+    selfUpgrade:"⚡ تطوير ذاتي للكل (ذكاء اصطناعي + GitHub)",
     weeklyLearn:"📚 جلسة التطوير الأسبوعية (الكل)",
     repH:"🗓️ التقارير",
     dailyBtn:"☀️ ملخص الصباح",
@@ -196,6 +212,23 @@ var I18N={
     saveKey:"حفظ",
     toggleKey:"إظهار/إخفاء",
     clearKey:"مسح المفتاح",
+    passLbl:"كلمة سر حماية الربط",
+    passPh:"أدخل كلمة سر للقفل أو الفتح...",
+    setLock:"🔒 تعيين وقفل",
+    unlock:"🔓 فتح القفل",
+    relock:"🔐 قفل الآن",
+    removeLock:"🗑️ إلغاء كلمة السر",
+    passHint:"بعد الربط، يمكنك تعيين كلمة سر لحماية المفاتيح والإعدادات من التعديل أو العرض بدون إذن.",
+    pillLocked:"🔒 مقفل بكلمة سر",
+    pillUnlocked:"🔓 غير مقفل",
+    needPass:"أدخل كلمة السر أولًا.",
+    wrongPass:"كلمة السر غير صحيحة.",
+    lockSet:"✓ تم تعيين كلمة السر وقفل إعدادات الربط.",
+    lockOpened:"🔓 تم فتح القفل.",
+    lockClosed:"🔒 تم قفل إعدادات الربط.",
+    lockRemoved:"✓ تم إلغاء كلمة السر.",
+    lockedAction:"🔒 الإعدادات مقفلة؛ أدخل كلمة السر واضغط «فتح القفل» أولًا.",
+    hiddenMask:"••••••••••••••••••••••••",
     outH:"📄 المخرجات",
     outBadge:"(نص مباشر، اضغط نسخ)",
     copyAll:"نسخ الكل",
@@ -236,8 +269,9 @@ var I18N={
     finalReportName:"التقرير النهائي (CEO)",
     dailyName:"ملخص الصباح",
     weeklyName:"اجتماع الأحد",
-    vacant:"بانتظار موظف جديد",
     missionsCount:" مهمة",
+    upgradingAll:"⚡ جارٍ التطوير الذاتي للفريق عبر GitHub والذكاء الاصطناعي...",
+    upgradedDone:"✓ اكتمل التطوير الذاتي وارتفعت خبرات الموظفين.",
     roomNames:{
       ceo:"👔 غرفة القيادة · CEO",
       trends:"🔎 قسم التريند",
@@ -247,16 +281,21 @@ var I18N={
       meet:"👥 غرفة الاجتماعات",
       lib:"📚 الأكاديمية",
       arch:"🗄️ الأرشيف",
-      lounge:"☕ استراحة وطاولة عمل",
-      vac:"➕ شاغرة (للتوسّع)"
+      lounge:"☕ استراحة وحوار"
     },
     bubs:{
-      deliver:"📄 يسلّم العمل",
-      toCeo:"📄 في الطريق للمدير",
-      learn:"📖 يتعلّم",
-      meet:"🗣️ اجتماع",
-      roam:"🚶 يتجول ويراجع"
+      deliver:"📄 يسلّم للمدير",
+      toCeo:"🚶 متجه للمدير",
+      learn:"📖 يتطوّر",
+      meet:"🗣️ اجتماع"
     },
+    chatter:[
+      "💬 ننسّق الفكرة والهوك؟",
+      "💬 راجعت المشاهد 9:16",
+      "⚡ سأحدّث خطتي للمدير",
+      "💬 ما رأيك في الإيقاع؟",
+      "📌 جاهز لتسليم التقرير"
+    ],
     common:"أنت جزء من وكالة محتوى افتراضية. افهم رسائل المستخدم وتحدث معه بالعربية أو الإنجليزية حسب لغة سؤاله أو ما يطلبه. قدّم المخرجات نصًا واضحًا قابلًا للنسخ واللصق مباشرة دون جداول معقدة أو ملفات مضغوطة. صيغة الفيديو دائمًا عمودية 1080x1920 (9:16). لا تختلق معلومات أو أرقامًا غير مذكورة؛ إن نقصتك معلومة اذكر ذلك بوضوح."
   },
   en:{
@@ -266,8 +305,8 @@ var I18N={
     langBtn:"🌐 عربي",
     ready:"🟢 Office Ready",
     working:"⚡ Team Working...",
-    mapH:"🗺️ Expanded HQ Floorplan",
-    mapBadge:"(Scroll to pan · Tap an agent to select · Staff move around automatically)",
+    mapH:"🗺️ Live HQ Floorplan",
+    mapBadge:"(Agents chat, walk to the CEO & rooms · Tap an agent to select)",
     taskLbl:"Mission (Sent to the CEO)",
     taskPh:"Example: 60-second horror video for YouTube Shorts about a hotel night guard",
     runPipeline:"📞 Send Mission to CEO",
@@ -275,8 +314,9 @@ var I18N={
     stopBtn:"⏹ Stop",
     levelsH:"📊 Levels & Skills",
     levelsBadge:"(Lv1 Trainee → Lv10 Legend)",
-    acadH:"📚 Academy (Skills from GitHub)",
+    acadH:"📚 Academy & Self-Upgrade",
     searchSkill:"🔎 Search for Selected Agent",
+    selfUpgrade:"⚡ Self-Upgrade All (AI + GitHub)",
     weeklyLearn:"📚 Weekly Upskilling (All)",
     repH:"🗓️ Reports",
     dailyBtn:"☀️ Morning Brief",
@@ -290,6 +330,23 @@ var I18N={
     saveKey:"Save",
     toggleKey:"Show/Hide",
     clearKey:"Clear Key",
+    passLbl:"Connection Passcode",
+    passPh:"Enter passcode to lock or unlock...",
+    setLock:"🔒 Set & Lock",
+    unlock:"🔓 Unlock",
+    relock:"🔐 Lock Now",
+    removeLock:"🗑️ Remove Passcode",
+    passHint:"After connecting, set a passcode to protect keys and settings from unauthorized viewing or changes.",
+    pillLocked:"🔒 Passcode Locked",
+    pillUnlocked:"🔓 Unlocked",
+    needPass:"Enter a passcode first.",
+    wrongPass:"Incorrect passcode.",
+    lockSet:"✓ Passcode set and connection settings locked.",
+    lockOpened:"🔓 Connection settings unlocked.",
+    lockClosed:"🔒 Connection settings locked.",
+    lockRemoved:"✓ Passcode removed.",
+    lockedAction:"🔒 Settings are locked; enter passcode and click Unlock first.",
+    hiddenMask:"••••••••••••••••••••••••",
     outH:"📄 Outputs",
     outBadge:"(Plain text, tap Copy)",
     copyAll:"Copy All",
@@ -330,8 +387,9 @@ var I18N={
     finalReportName:"Final Report (CEO)",
     dailyName:"Morning Brief",
     weeklyName:"Sunday Meeting",
-    vacant:"Open for expansion",
     missionsCount:" missions",
+    upgradingAll:"⚡ Self-upgrading the team with GitHub & AI...",
+    upgradedDone:"✓ Self-upgrade complete and agent XP increased.",
     roomNames:{
       ceo:"👔 Executive Suite · CEO",
       trends:"🔎 Trends & Research",
@@ -341,43 +399,48 @@ var I18N={
       meet:"👥 Meeting Room",
       lib:"📚 Academy Library",
       arch:"🗄️ Archive Vault",
-      lounge:"☕ Work Lounge",
-      vac:"➕ Open Room (Expansion)"
+      lounge:"☕ Lounge & Chat"
     },
     bubs:{
-      deliver:"📄 Delivering",
-      toCeo:"📄 Heading to CEO",
-      learn:"📖 Studying",
-      meet:"🗣️ Meeting",
-      roam:"🚶 Checking in"
+      deliver:"📄 Reporting to CEO",
+      toCeo:"🚶 Walking to CEO",
+      learn:"📖 Upgrading",
+      meet:"🗣️ Meeting"
     },
+    chatter:[
+      "💬 Syncing hook & angle?",
+      "💬 Checked 9:16 framing",
+      "⚡ Updating CEO brief",
+      "💬 How's the pacing?",
+      "📌 Ready to report"
+    ],
     common:"You are part of a virtual content agency. Understand the user and reply in Arabic or English matching their language or request. Output clean copy-pasteable text without complex tables or archives. Always use vertical 1080x1920 (9:16) video format. Never fabricate facts or metrics; state clearly if information is missing."
   }
 };
 function T(){return I18N[lang]}
 
 var ROLES=[
-  {id:"ceo",icon:"👔",color:"#f59e0b",sx:530,sy:120,
-   ar:{name:"المدير التنفيذي",bub:"📞 توزّع المهام",desc:"ترفع السماعة وتوزّع مهمتك على الفريق ثم تجمع التقرير.",
+  {id:"ceo",icon:"👔",color:"#f59e0b",sx:540,sy:122,
+   ar:{name:"المدير التنفيذي",bub:"📞 يوزّع المهام",desc:"ترفع السماعة وتوزّع مهمتك على الفريق ثم تجمع التقرير.",
        sys:"دورك: المدير التنفيذي (CEO). استلمت مهمة من صاحب الوكالة. حلّل المهمة وحدد الهدف والجمهور والمنصة والمدة، ثم وزّعها بنقاط قصيرة على: التريند، السكريبت، المونتاج، النشر."},
    en:{name:"CEO",bub:"📞 Assigning tasks",desc:"Takes your mission, assigns it to the team, and compiles the report.",
        sys:"Role: CEO. Analyze the mission (goal, audience, platform, length) and distribute concise action points to Trends, Script, Editor, and Publish."}},
-  {id:"trends",icon:"🔎",color:"#38bdf8",sx:135,sy:345,
+  {id:"trends",icon:"🔎",color:"#38bdf8",sx:135,sy:355,
    ar:{name:"التريند",bub:"⚡ يبحث عن التريند",desc:"أفكار وزوايا وهوك وتحليل الجمهور.",
        sys:"دورك: قسم التريند والبحث. قدّم 3 أفكار/زوايا مع هوك قوي لأول ثانيتين، تحليل الجمهور، والنبرة المقترحة، ثم رشّح أفضل فكرة مع السبب. لا تذكر أرقام ترند لا تستطيع التحقق منها."},
    en:{name:"Trends",bub:"⚡ Finding trends",desc:"Angles, 2-second hooks, audience breakdown, and top pick.",
        sys:"Role: Trends & Research. Provide 3 angles with strong 2-second hooks, audience profile, and tone, then pick the best idea with reasoning. Do not invent unverified metrics."}},
-  {id:"script",icon:"✍️",color:"#a78bfa",sx:395,sy:345,
+  {id:"script",icon:"✍️",color:"#a78bfa",sx:405,sy:355,
    ar:{name:"السكريبت",bub:"⚡ يكتب السكريبت",desc:"نص الفيديو بمشاهد، وأوامر الصور.",
        sys:"دورك: كاتب السكريبت. اكتب سكريبت مقسمًا إلى مشاهد مرقمة (المدة، الوصف البصري، التعليق/الحوار، المؤثرات)، ثم أمر صورة بالإنجليزية لكل مشهد بنسبة 9:16 عمودي 1080x1920. التزم بالمدة الكلية."},
    en:{name:"Script",bub:"⚡ Writing script",desc:"Numbered scenes, voiceover/dialogue, and 9:16 image prompts.",
        sys:"Role: Scriptwriter. Write numbered scenes (duration, visual, VO/dialogue, SFX), plus an English image prompt per scene in vertical 9:16 (1080x1920). Respect total duration."}},
-  {id:"editor",icon:"🎬",color:"#fb7185",sx:655,sy:345,
+  {id:"editor",icon:"🎬",color:"#fb7185",sx:675,sy:355,
    ar:{name:"المونتاج",bub:"⚡ يمنتج الآن",desc:"خطة المونتاج من الهاتف ومراجعة الجودة.",
        sys:"دورك: المونتاج. اكتب خطة تنفيذ من الهاتف فقط: أوامر الفيديو لكل مشهد، المؤثرات والموسيقى، تعليمات الصوت، ترتيب المونتاج والانتقالات والترجمة. ثم راجع المخرجات السابقة وأعطِ قائمة تعديلات وحكمًا (جاهز/يحتاج تعديل)."},
    en:{name:"Editor",bub:"⚡ Editing cut",desc:"Mobile editing plan, motion prompts, audio, and QA review.",
        sys:"Role: Editor. Provide a mobile editing plan: per-scene motion prompts, SFX/music, audio notes, pacing, transitions, and captions, followed by a QA checklist and verdict (Ready / Needs Revision)."}},
-  {id:"publish",icon:"🚀",color:"#2dd4bf",sx:915,sy:345,
+  {id:"publish",icon:"🚀",color:"#2dd4bf",sx:945,sy:355,
    ar:{name:"النشر",bub:"⚡ يجهّز النشر",desc:"عنوان ووصف وهاشتاغات وتوقيت النشر.",
        sys:"دورك: النشر. اكتب 3 عناوين، وصفًا جذابًا، هاشتاغات، تعليقًا مثبتًا، اقتراح توقيت النشر، وخطوات الرفع من الهاتف."},
    en:{name:"Publish",bub:"⚡ Prepping launch",desc:"Titles, description, hashtags, pinned comment, and posting steps.",
@@ -393,8 +456,8 @@ var LVN={
   en:["Trainee","Novice","Rising","Junior Pro","Pro","Advanced","Senior","Lead","Elite","Legend"]
 };
 var GHQ={ceo:"ai agent orchestration",trends:"social media trend analysis",script:"video script generator",editor:"video editing automation ffmpeg",publish:"social media scheduler"};
-var SPOT={ceo:[590,145],lib:[395,585]};
-var MEETS={ceo:[135,555],trends:[65,610],script:[205,610],editor:[95,665],publish:[175,665]};
+var SPOT={ceo:[595,148],lib:[405,610]};
+var MEETS={ceo:[135,580],trends:[65,635],script:[205,635],editor:[95,685],publish:[175,685]};
 
 var PROVIDERS={
   gemini:{defModel:"gemini-flash-latest",host:"generativelanguage.googleapis.com",ph:"AIza..."},
@@ -408,19 +471,59 @@ var current="ceo",activeWorkingId=null,results=[],stopFlag=false,isBusy=false;
 var XP=jget(K.xp,{}),SK=jget(K.sk,{});
 var goFn=function(){return false};
 
+function hasPass(){return !!lsGet(K.passHash)}
+function isLocked(){return hasPass() && lsGet(K.locked)==="1"}
+function setLockedState(v){lsSet(K.locked,v?"1":"0");updateLockUI()}
+
+function hashPass(str){
+  if(window.crypto&&crypto.subtle){
+    var enc=new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256",enc).then(function(buf){
+      return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+    });
+  }
+  var h=2166136261;
+  for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return Promise.resolve((h>>>0).toString(16));
+}
+
+function updateLockUI(){
+  var locked=isLocked();
+  $("lockPill").textContent=locked?T().pillLocked:T().pillUnlocked;
+  $("apiKey").disabled=locked;
+  $("model").disabled=locked;
+  $("baseUrl").disabled=locked;
+  $("saveKey").disabled=locked;
+  $("toggleKey").disabled=locked;
+  $("clearKey").disabled=locked;
+  $("relockBtn").disabled=!hasPass()||locked;
+  $("unlockBtn").disabled=!hasPass()||!locked;
+  $("removeLockBtn").disabled=!hasPass()||locked;
+  if(locked){
+    $("apiKey").type="password";
+    $("apiKey").value=lsGet(keyName(prov()))?T().hiddenMask:"";
+  }else{
+    $("apiKey").value=lsGet(keyName(prov()))||"";
+  }
+}
+
 function setStatus(m,err){var s=$("status");s.textContent=m||"";s.className="status"+(err?" err":"")}
 function keyStatus(m,err){var s=$("keyStatus");s.textContent=m||"";s.className="status"+(err?" err":"")}
 function nowStr(){return new Date().toLocaleString(lang==="ar"?"ar-EG":"en-US")}
 function roleById(id){for(var i=0;i<ROLES.length;i++){if(ROLES[i].id===id)return ROLES[i]}return ROLES[0]}
 function prov(){return $("provider").value||"gemini"}
 function level(id){return Math.min(10,1+Math.floor((XP[id]||0)/60))}
+
 function agentSys(r){
-  var sk=(SK[r.id]||[]).slice(-5).map(function(x){return x.n}).join(", ");
+  var list=SK[r.id]||[];
+  var names=list.slice(-5).map(function(x){return x.n}).join(", ");
+  var rules=list.slice(-3).map(function(x){return x.rule}).filter(Boolean).join(" | ");
   var lvlLabel=lang==="ar"?"مستواك الحالي: Lv":"Current level: Lv";
-  var skLabel=sk?(lang==="ar"?" مهاراتك المضافة: "+sk+".":" Added skills: "+sk+"."):"";
-  var grow=lang==="ar"?" كلما ارتفع مستواك ارتفع عمقك واحترافيتك.":" Higher levels mean deeper, sharper execution.";
-  return rSys(r)+"\n\n"+lvlLabel+level(r.id)+" ("+LVN[lang][level(r.id)-1]+")."+skLabel+grow;
+  var skLabel=names?(lang==="ar"?" مهاراتك المضافة: "+names+".":" Added skills: "+names+"."):"";
+  var rlLabel=rules?(lang==="ar"?" قواعد مطوّرة ذاتيًا التزم بها: "+rules+".":" Self-upgraded rules to apply: "+rules+"."):"";
+  return rSys(r)+"\n\n"+lvlLabel+level(r.id)+" ("+LVN[lang][level(r.id)-1]+")."+skLabel+rlLabel;
 }
+
 function addXP(id,n){XP[id]=(XP[id]||0)+n;lsSet(K.xp,JSON.stringify(XP));renderLevels()}
 function renderLevels(){
   var b=$("levels");b.innerHTML="";
@@ -449,29 +552,29 @@ function buildChips(){
   });
 }
 
-/* ============ خريطة المقر الموسّعة مع حركة مستمرة ============ */
+/* ============ خريطة المقر الحيّة ============ */
 function initMap(){
-  var cv=$("map"),c=cv.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W=1060,H=780;
+  var cv=$("map"),c=cv.getContext("2d"),dpr=Math.min(window.devicePixelRatio||1,2),W=1080,H=820;
   cv.width=W*dpr;cv.height=H*dpr;
   var FONT="-apple-system,Tahoma,'Noto Naskh Arabic',sans-serif";
   var ROOMS=[
-    {x:390,y:22,w:280,h:175,k:"ceo",f:"#a9743f",role:"ceo"},
-    {x:25,y:255,w:220,h:175,k:"trends",f:"#8d6a45",role:"trends"},
-    {x:285,y:255,w:220,h:175,k:"script",f:"#8d6a45",role:"script"},
-    {x:545,y:255,w:220,h:175,k:"editor",f:"#8d6a45",role:"editor"},
-    {x:805,y:255,w:230,h:175,k:"publish",f:"#8d6a45",role:"publish"},
-    {x:25,y:500,w:220,h:185,k:"meet",f:"#9a6a3b"},
-    {x:285,y:500,w:220,h:185,k:"lib",f:"#7d5a3a"},
-    {x:545,y:500,w:220,h:185,k:"arch",f:"#6f5a48"},
-    {x:805,y:500,w:230,h:185,k:"lounge",f:"#57496b"}
+    {x:400,y:22,w:280,h:178,k:"ceo",f:"#a9743f",role:"ceo"},
+    {x:25,y:262,w:220,h:178,k:"trends",f:"#8d6a45",role:"trends"},
+    {x:295,y:262,w:220,h:178,k:"script",f:"#8d6a45",role:"script"},
+    {x:565,y:262,w:220,h:178,k:"editor",f:"#8d6a45",role:"editor"},
+    {x:835,y:262,w:220,h:178,k:"publish",f:"#8d6a45",role:"publish"},
+    {x:25,y:520,w:220,h:195,k:"meet",f:"#9a6a3b"},
+    {x:295,y:520,w:220,h:195,k:"lib",f:"#7d5a3a"},
+    {x:565,y:520,w:220,h:195,k:"arch",f:"#6f5a48"},
+    {x:835,y:520,w:220,h:195,k:"lounge",f:"#57496b"}
   ];
 
   var PATROL={
-    ceo:[[530,120],[460,120],[595,120],[530,150]],
-    trends:[[135,345],[75,345],[190,345],[135,375]],
-    script:[[395,345],[335,345],[450,345],[395,375]],
-    editor:[[655,345],[595,345],[710,345],[655,375]],
-    publish:[[915,345],[850,345],[980,345],[915,375]]
+    ceo:[[540,122],[475,122],[605,122],[540,152]],
+    trends:[[135,355],[75,355],[195,355],[135,385]],
+    script:[[405,355],[345,355],[465,355],[405,385]],
+    editor:[[675,355],[615,355],[735,355],[675,385]],
+    publish:[[945,355],[885,355],[1005,355],[945,385]]
   };
 
   function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
@@ -479,24 +582,44 @@ function initMap(){
   function tree(x,y){c.fillStyle="#1f7a46";c.beginPath();c.arc(x,y,13,0,7);c.fill();c.fillStyle="#2da35f";c.beginPath();c.arc(x-3,y-3,8,0,7);c.fill()}
 
   var E={};
-  ROLES.forEach(function(r,idx){E[r.id]={x:r.sx,y:r.sy,w:null,pIdx:idx%4,pause:0.6+idx*0.4}});
+  ROLES.forEach(function(r,idx){
+    E[r.id]={x:r.sx,y:r.sy,w:null,pIdx:idx%4,pause:0.5+idx*0.35,chat:null,chatTimer:1.2+idx*1.4,visitTimer:3.5+idx*2.2};
+  });
   var carrying={};
 
   function route(id,dest){
-    var r=roleById(id),p,dx=dest==="lib"?395:135;
-    if(dest==="ceo")return [[r.sx,255],[r.sx,225],[530,225],[530,197],SPOT.ceo];
-    if(id==="ceo")p=[[530,197],[530,225],[265,225],[265,465]];
-    else p=[[r.sx+60,r.sy],[r.sx+60,430],[r.sx+60,465]];
-    p.push([dx,465],[dx,500],dest==="lib"?SPOT.lib:MEETS[id]);
+    var r=roleById(id),p,dx=dest==="lib"?405:135;
+    if(dest==="ceo")return [[r.sx,262],[r.sx,230],[540,230],[540,200],SPOT.ceo];
+    if(id==="ceo")p=[[540,200],[540,230],[270,230],[270,480]];
+    else p=[[r.sx+55,r.sy],[r.sx+55,440],[r.sx+55,480]];
+    p.push([dx,480],[dx,520],dest==="lib"?SPOT.lib:MEETS[id]);
     return p;
   }
+
   goFn=function(id,dest,wait,carry,done){
     var e=E[id];if(!e||(id==="ceo"&&dest==="ceo"))return false;
     var out=route(id,dest);
     e.w={out:out,p:out.slice(),i:0,ph:0,t:0,wait:wait,done:done,k:dest};
     carrying[id]=!!carry;return true;
   };
-  function step(r,e,dt){
+
+  function step(r,e,dt,idx){
+    e.chatTimer-=dt;
+    if(e.chatTimer<=0){
+      var list=T().chatter;
+      e.chat=list[(idx+Math.floor(performance.now()/1500))%list.length];
+      e.chatTimer=4.5+idx*1.1;
+      setTimeout(function(){e.chat=null},2400);
+    }
+
+    if(!e.w&&!isBusy&&r.id!=="ceo"){
+      e.visitTimer-=dt;
+      if(e.visitTimer<=0){
+        e.visitTimer=9+idx*3;
+        goFn(r.id,"ceo",1.6,false);
+      }
+    }
+
     if(e.w){
       var w=e.w;
       if(w.ph===1){
@@ -509,42 +632,43 @@ function initMap(){
         w.i++;
         if(w.i>=w.p.length){
           if(w.ph===0){w.ph=1;w.t=0}
-          else{e.x=r.sx;e.y=r.sy;var dn=w.done;e.w=null;e.pause=0.5;if(dn)dn()}
+          else{e.x=r.sx;e.y=r.sy;var dn=w.done;e.w=null;e.pause=0.4;if(dn)dn()}
         }
         return;
       }
-      var s=Math.min(d,165*dt);e.x+=dx/d*s;e.y+=dy/d*s;
+      var s=Math.min(d,175*dt);e.x+=dx/d*s;e.y+=dy/d*s;
       return;
     }
+
     var pat=PATROL[r.id];
     if(!pat||!pat.length)return;
     if(e.pause>0){e.pause-=dt;return}
     var target=pat[e.pIdx],pdx=target[0]-e.x,pdy=target[1]-e.y,pd=Math.hypot(pdx,pdy);
-    if(pd<2){e.pIdx=(e.pIdx+1)%pat.length;e.pause=r.id===activeWorkingId?0.25:0.9;return}
-    var spd=(r.id===activeWorkingId?72:42)*dt,stepD=Math.min(pd,spd);
+    if(pd<2){e.pIdx=(e.pIdx+1)%pat.length;e.pause=r.id===activeWorkingId?0.2:0.75;return}
+    var spd=(r.id===activeWorkingId?82:48)*dt,stepD=Math.min(pd,spd);
     e.x+=pdx/pd*stepD;e.y+=pdy/pd*stepD;
   }
 
   function bubble(s,x,y){
-    c.font="bold 14px "+FONT;var w=c.measureText(s).width+22,h=26;
-    c.fillStyle="#fff";rr(x-w/2,y-h/2,w,h,10);c.fill();
+    c.font="bold 13px "+FONT;var w=Math.min(240,c.measureText(s).width+20),h=25;
+    c.fillStyle="#fff";rr(x-w/2,y-h/2,w,h,9);c.fill();
     c.beginPath();c.moveTo(x-5,y+h/2-1);c.lineTo(x+5,y+h/2-1);c.lineTo(x,y+h/2+6);c.closePath();c.fill();
-    txt(s,x,y+1,14,"#111827",true);
+    txt(s,x,y+1,13,"#111827",true);
   }
 
   function drawRoom(R){
     c.fillStyle=R.f;rr(R.x,R.y,R.w,R.h,10);c.fill();
     c.lineWidth=4;c.strokeStyle="#0b1220";c.stroke();
     c.fillStyle="rgba(8,12,24,.72)";rr(R.x,R.y,R.w,28,10);c.fill();
-    txt(T().roomNames[R.k]||R.k,R.x+R.w/2,R.y+15,14,"#f8fafc",true);
+    txt(T().roomNames[R.k]||R.k,R.x+R.w/2,R.y+15,13,"#f8fafc",true);
     var cx=R.x+R.w/2;
-    if(R.k==="meet"){c.fillStyle="#3b2a1a";rr(cx-60,R.y+75,120,65,8);c.fill();c.fillStyle="#e5e7eb";[-38,0,38].forEach(function(o){c.fillRect(cx+o-8,R.y+95,16,22)})}
-    if(R.k==="lib"){for(var i=0;i<10;i++){c.fillStyle=["#ef4444","#3b82f6","#22c55e","#eab308","#a855f7"][i%5];c.fillRect(R.x+18+i*19,R.y+40,14,34)}}
-    if(R.k==="arch"){c.fillStyle="#3a2f27";c.fillRect(R.x+16,R.y+40,R.w-32,22);c.fillRect(R.x+16,R.y+68,R.w-32,22);txt("📁 "+loadMissions().length+T().missionsCount,cx,R.y+138,16,"#f8fafc",true)}
-    if(R.k==="lounge"){c.fillStyle="#312744";rr(cx-55,R.y+72,110,44,8);c.fill();c.fillStyle="#fbbf24";c.beginPath();c.arc(cx+35,R.y+136,8,0,7);c.fill()}
+    if(R.k==="meet"){c.fillStyle="#3b2a1a";rr(cx-60,R.y+78,120,66,8);c.fill();c.fillStyle="#e5e7eb";[-38,0,38].forEach(function(o){c.fillRect(cx+o-8,R.y+98,16,22)})}
+    if(R.k==="lib"){for(var i=0;i<10;i++){c.fillStyle=["#ef4444","#3b82f6","#22c55e","#eab308","#a855f7"][i%5];c.fillRect(R.x+18+i*19,R.y+42,14,34)}}
+    if(R.k==="arch"){c.fillStyle="#3a2f27";c.fillRect(R.x+16,R.y+42,R.w-32,22);c.fillRect(R.x+16,R.y+70,R.w-32,22);txt("📁 "+loadMissions().length+T().missionsCount,cx,R.y+142,15,"#f8fafc",true)}
+    if(R.k==="lounge"){c.fillStyle="#312744";rr(cx-55,R.y+76,110,44,8);c.fill();c.fillStyle="#fbbf24";c.beginPath();c.arc(cx+35,R.y+142,8,0,7);c.fill()}
     if(R.role){
-      var r=roleById(R.role),work=R.role===activeWorkingId,dw=R.role==="ceo"?140:100,dxl=cx-dw/2,dy=R.y+118;
-      if(work){var g=c.createRadialGradient(cx+dw/2-10,dy+12,4,cx+dw/2-10,dy+12,72);g.addColorStop(0,"rgba(255,226,122,.75)");g.addColorStop(1,"rgba(255,226,122,0)");c.fillStyle=g;c.fillRect(R.x,R.y+60,R.w,115)}
+      var r=roleById(R.role),work=R.role===activeWorkingId,dw=R.role==="ceo"?140:100,dxl=cx-dw/2,dy=R.y+122;
+      if(work){var g=c.createRadialGradient(cx+dw/2-10,dy+12,4,cx+dw/2-10,dy+12,72);g.addColorStop(0,"rgba(255,226,122,.75)");g.addColorStop(1,"rgba(255,226,122,0)");c.fillStyle=g;c.fillRect(R.x,R.y+60,R.w,118)}
       c.fillStyle="#d5dbe3";rr(dxl,dy,dw,30,5);c.fill();
       c.fillStyle=work?r.color:"#334155";rr(cx-16,dy+5,32,16,3);c.fill();
       c.fillStyle=work?"#ffd54a":"#7a5a3a";c.beginPath();c.arc(dxl+dw-12,dy+10,6,0,7);c.fill();
@@ -567,19 +691,19 @@ function initMap(){
     var s=null,b=T().bubs;
     if(e.w){s=e.w.ph===1?(e.w.k==="ceo"?b.deliver:e.w.k==="lib"?b.learn:b.meet):(e.w.k==="ceo"?b.toCeo:null)}
     else if(work)s=rBub(r);
-    else if(e.pause<=0.05)s=b.roam;
+    else if(e.chat)s=e.chat;
     if(s)bubble(s,e.x,e.y-60);
   }
 
   function frame(t){
     c.setTransform(dpr,0,0,dpr,0,0);
     c.fillStyle="#1d5a3a";c.fillRect(0,0,W,H);
-    c.fillStyle="#101a2c";c.fillRect(0,200,W,52);c.fillRect(0,435,W,62);c.fillRect(0,690,W,90);
-    [265,525,785].forEach(function(x){c.fillRect(x-12,250,24,440)});
-    c.fillRect(518,197,24,10);
+    c.fillStyle="#101a2c";c.fillRect(0,204,W,54);c.fillRect(0,444,W,72);c.fillRect(0,720,W,100);
+    [270,540,810].forEach(function(x){c.fillRect(x-12,256,24,464)});
+    c.fillRect(528,200,24,10);
     c.strokeStyle="#eab308";c.lineWidth=2;c.setLineDash([14,10]);
-    [226,466].forEach(function(y){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()});c.setLineDash([]);
-    [[55,60],[150,120],[920,60],[990,130],[740,60],[65,735],[360,740],[660,740],[960,735]].forEach(function(p){tree(p[0],p[1])});
+    [231,480].forEach(function(y){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()});c.setLineDash([]);
+    [[55,60],[160,125],[930,60],[1010,130],[750,60],[65,765],[360,770],[680,770],[980,765]].forEach(function(p){tree(p[0],p[1])});
     ROOMS.forEach(function(R){drawRoom(R)});
     ROLES.forEach(function(r){drawAgent(r,t)});
     var live=!!activeWorkingId;
@@ -593,7 +717,7 @@ function initMap(){
     requestAnimationFrame(loop);
     if(document.hidden)return;
     var t=performance.now()/1000,dt=Math.min(t-last,0.1);last=t;
-    ROLES.forEach(function(r){step(r,E[r.id],dt)});
+    ROLES.forEach(function(r,idx){step(r,E[r.id],dt,idx)});
     frame(t);
   }
   cv.addEventListener("click",function(ev){
@@ -605,7 +729,7 @@ function initMap(){
   loop();
 }
 
-/* ============ إعدادات اللغة والمزوّد والذكاء الاصطناعي ============ */
+/* ============ إعدادات اللغة والمزوّد وكلمة السر ============ */
 function applyLang(){
   document.documentElement.lang=T().htmlLang;
   document.documentElement.dir=T().dir;
@@ -625,12 +749,13 @@ function applyLang(){
   $("t_levels_badge").textContent=T().levelsBadge;
   $("t_acad_h").textContent=T().acadH;
   $("searchSkill").textContent=T().searchSkill;
+  $("selfUpgrade").textContent=T().selfUpgrade;
   $("weeklyLearn").textContent=T().weeklyLearn;
   $("t_rep_h").textContent=T().repH;
   $("dailyBtn").textContent=T().dailyBtn;
   $("meetBtn").textContent=T().meetBtn;
   $("t_rep_hint").textContent=T().repHint;
-  $("t_api_h").textContent=T().apiH;
+  $("t_api_h").firstChild.nodeValue=T().apiH+" ";
   $("t_prov_lbl").textContent=T().provLbl;
   $("t_url_lbl").textContent=T().urlLbl;
   $("t_key_lbl").textContent=T().keyLbl;
@@ -638,6 +763,13 @@ function applyLang(){
   $("saveKey").textContent=T().saveKey;
   $("toggleKey").textContent=T().toggleKey;
   $("clearKey").textContent=T().clearKey;
+  $("t_pass_lbl").textContent=T().passLbl;
+  $("passcode").placeholder=T().passPh;
+  $("setLockBtn").textContent=T().setLock;
+  $("unlockBtn").textContent=T().unlock;
+  $("relockBtn").textContent=T().relock;
+  $("removeLockBtn").textContent=T().removeLock;
+  $("t_pass_hint").textContent=T().passHint;
   $("t_out_h").firstChild.nodeValue=T().outH+" ";
   $("t_out_badge").textContent=T().outBadge;
   $("copyAll").textContent=T().copyAll;
@@ -672,12 +804,12 @@ function loadProviderFields(){
     $("baseUrl").value=lsGet(urlName(p))||c.defUrl;
     $("baseUrl").placeholder=c.defUrl;
   }
-  $("apiKey").value=lsGet(keyName(p))||"";
   $("apiKey").placeholder=c.ph;
   $("model").value=lsGet(modelName(p))||c.defModel;
   $("keyHint").textContent=lang==="ar"
     ?"يُحفظ المفتاح محليًا في متصفحك فقط (localStorage) ويتصل بـ "+(showUrl?getBaseUrl(p):c.host)+"."
     :"Stored locally in your browser only (localStorage) and sent to "+(showUrl?getBaseUrl(p):c.host)+".";
+  updateLockUI();
   keyStatus(lsGet(keyName(p))?(lang==="ar"?"المفتاح محفوظ محليًا.":"Key saved locally."):"");
 }
 
@@ -707,7 +839,9 @@ function extractOpenAIText(data){
 }
 
 function callAI(system,user){
-  var p=prov(),c=PROVIDERS[p]||PROVIDERS.gemini,key=($("apiKey").value||"").trim(),model=($("model").value||"").trim()||c.defModel;
+  var p=prov(),c=PROVIDERS[p]||PROVIDERS.gemini;
+  var key=(isLocked()?(lsGet(keyName(p))||""):($("apiKey").value||"")).trim();
+  var model=($("model").value||"").trim()||c.defModel;
   if(!key)return Promise.reject(new Error(T().enterKey));
   var mem=($("memory").value||"").trim();
   var full=T().common+"\n\n"+system+(mem?"\n\n"+T().memH+":\n"+mem:"");
@@ -766,7 +900,7 @@ function callAIRetry(s,u,n){
 
 function lock(on){
   isBusy=on;
-  $("runRole").disabled=on;$("runPipeline").disabled=on;$("dailyBtn").disabled=on;$("meetBtn").disabled=on;$("stopBtn").disabled=!on;
+  $("runRole").disabled=on;$("runPipeline").disabled=on;$("dailyBtn").disabled=on;$("meetBtn").disabled=on;$("selfUpgrade").disabled=on;$("stopBtn").disabled=!on;
   $("liveBadge").textContent=on?T().working:T().ready;
   if(!on)activeWorkingId=null;
 }
@@ -845,6 +979,7 @@ function addSkill(id,it){
   (SK[id]=SK[id]||[]).push(it);lsSet(K.sk,JSON.stringify(SK));addXP(id,30);
   goFn(id,"lib",3,false);return true;
 }
+
 function searchSkill(){
   var r=roleById(current),box=$("skillRes");box.innerHTML="";
   setStatus("🔎 "+rName(r)+"...");
@@ -858,6 +993,41 @@ function searchSkill(){
     });
   }).catch(function(e){setStatus("❌ "+e.message,true)});
 }
+
+function selfUpgradeAll(){
+  lock(true);stopFlag=false;
+  setStatus(T().upgradingAll);
+  var chain=Promise.resolve(),summary=[];
+  ROLES.forEach(function(r){
+    chain=chain.then(function(){
+      if(stopFlag)return;
+      activeWorkingId=r.id;
+      return ghSearch(r.id).then(function(items){
+        var pick=null;
+        for(var i=0;i<items.length;i++){if(!owned(r.id,items[i].n)){pick=items[i];break}}
+        if(!pick)pick=items[0]||{n:"self-improvement-"+r.id,s:0};
+        var prompt=lang==="ar"
+          ?"بناءً على مستودع GitHub ("+pick.n+") لدور "+rName(r)+"، اكتب قاعدة عملية واحدة قصيرة جدًا (أقل من 18 كلمة) ترفع جودة عمل هذا الدور."
+          :"Based on GitHub repo ("+pick.n+") for role "+rName(r)+", write one concise practical rule (under 18 words) to improve this role.";
+        return callAIRetry(rSys(r),prompt).then(function(rule){
+          addSkill(r.id,{n:pick.n,s:pick.s,rule:rule.replace(/\s+/g," ").slice(0,120)});
+          summary.push(r.icon+" "+rName(r)+" → "+pick.n);
+        }).catch(function(){
+          addSkill(r.id,{n:pick.n+"#"+Date.now().toString().slice(-3),s:pick.s,rule:""});
+          summary.push(r.icon+" "+rName(r)+" (+30 XP)");
+        });
+      });
+    });
+  });
+  chain.then(function(){
+    if(summary.length){
+      results.push({id:"ceo",icon:"⚡",name:lang==="ar"?"تقرير التطوير الذاتي":"Self-Upgrade Log",text:summary.join("\n"),time:nowStr()});
+      renderResults();
+    }
+    setStatus(stopFlag?T().stopped:T().upgradedDone);
+  }).catch(function(e){setStatus("❌ "+e.message,true)}).then(function(){lock(false)});
+}
+
 function weeklyLearn(){
   setStatus("📚 ...");
   var chain=Promise.resolve(),got=[];
@@ -901,16 +1071,56 @@ function saveMission(){
 
 $("langBtn").onclick=function(){lang=lang==="ar"?"en":"ar";lsSet(K.lang,lang);applyLang()};
 $("provider").onchange=function(){lsSet(K.provider,prov());loadProviderFields()};
-$("baseUrl").addEventListener("change",function(){lsSet(urlName(prov()),($("baseUrl").value||"").trim());loadProviderFields()});
+$("baseUrl").addEventListener("change",function(){if(isLocked()){keyStatus(T().lockedAction,true);return}lsSet(urlName(prov()),($("baseUrl").value||"").trim());loadProviderFields()});
+
 $("saveKey").onclick=function(){
+  if(isLocked()){keyStatus(T().lockedAction,true);return}
   var p=prov(),k=($("apiKey").value||"").trim();
   if(!k){keyStatus(T().enterKey,true);return}
   if(PROVIDERS[p]&&PROVIDERS[p].defUrl)lsSet(urlName(p),getBaseUrl(p));
   lsSet(modelName(p),($("model").value||"").trim());
   var ok=lsSet(keyName(p),k);keyStatus(ok?T().keySaved:T().saveErr,!ok);
 };
-$("toggleKey").onclick=function(){var i=$("apiKey");i.type=i.type==="password"?"text":"password"};
-$("clearKey").onclick=function(){lsDel(keyName(prov()));$("apiKey").value="";keyStatus(T().keyCleared)};
+$("toggleKey").onclick=function(){if(isLocked()){keyStatus(T().lockedAction,true);return}var i=$("apiKey");i.type=i.type==="password"?"text":"password"};
+$("clearKey").onclick=function(){if(isLocked()){keyStatus(T().lockedAction,true);return}lsDel(keyName(prov()));$("apiKey").value="";keyStatus(T().keyCleared)};
+
+$("setLockBtn").onclick=function(){
+  var pw=($("passcode").value||"").trim();
+  if(!pw){keyStatus(T().needPass,true);return}
+  hashPass(pw).then(function(h){
+    lsSet(K.passHash,h);
+    $("passcode").value="";
+    setLockedState(true);
+    keyStatus(T().lockSet);
+  });
+};
+$("unlockBtn").onclick=function(){
+  var pw=($("passcode").value||"").trim();
+  if(!pw){keyStatus(T().needPass,true);return}
+  hashPass(pw).then(function(h){
+    if(h===lsGet(K.passHash)){
+      $("passcode").value="";
+      setLockedState(false);
+      keyStatus(T().lockOpened);
+    }else{
+      keyStatus(T().wrongPass,true);
+    }
+  });
+};
+$("relockBtn").onclick=function(){
+  if(!hasPass())return;
+  setLockedState(true);
+  keyStatus(T().lockClosed);
+};
+$("removeLockBtn").onclick=function(){
+  if(isLocked()){keyStatus(T().lockedAction,true);return}
+  lsDel(K.passHash);
+  lsDel(K.locked);
+  $("passcode").value="";
+  updateLockUI();
+  keyStatus(T().lockRemoved);
+};
+
 $("runRole").onclick=runRole;
 $("runPipeline").onclick=runPipeline;
 $("stopBtn").onclick=function(){stopFlag=true;setStatus(T().stopping)};
@@ -918,6 +1128,7 @@ $("copyAll").onclick=function(){if(results.length)copyText(allText(),$("copyAll"
 $("clearRes").onclick=function(){results=[];renderResults()};
 $("saveMission").onclick=saveMission;
 $("searchSkill").onclick=searchSkill;
+$("selfUpgrade").onclick=selfUpgradeAll;
 $("weeklyLearn").onclick=weeklyLearn;
 $("dailyBtn").onclick=function(){report("daily")};
 $("meetBtn").onclick=function(){report("weekly")};
