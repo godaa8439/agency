@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>غرفة عمليات الإنتاج v5</title>
+<title>غرفة عمليات الإنتاج v6</title>
 <style>
 :root{--bg:#f1f5f9;--sf:#fff;--sf2:#e2e8f0;--bd:#cbd5e1;--pr:#0369a1;--gold:#b45309;--ok:#047857;--pu:#7e22ce;--dn:#b91c1c;--tx:#0f172a;--mu:#475569;--l1:#b91c1c;--l2:#b45309;--l3:#0369a1;--l4:#047857}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--sf:#111827;--sf2:#1e293b;--bd:#334155;--pr:#38bdf8;--gold:#f59e0b;--ok:#6ee7b7;--pu:#d8b4fe;--dn:#fca5a5;--tx:#f8fafc;--mu:#94a3b8;--l1:#fca5a5;--l2:#fcd34d;--l3:#7dd3fc;--l4:#6ee7b7}}
@@ -11,6 +11,18 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:var(--bg);color:var(--tx);line-height:1.65;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* Login Overlay */
+#loginOverlay {
+    position: fixed; inset: 0; background: var(--bg); z-index: 1000;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+}
+.loginBox {
+    background: var(--sf); padding: 30px; border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 350px;
+}
+.loginBox input { width: 100%; margin: 15px 0; text-align: center; font-size: 1.2rem; }
+
 .top{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .top h1{margin:0;font-size:1.05rem;color:var(--pr)}
 .wrap{max-width:1000px;margin:0 auto;padding:14px}
@@ -42,15 +54,36 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;overflow-y:auto;padding:14px}
 .mbox{max-width:760px;margin:10px auto;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;display:none;z-index:30}
+
+/* Archive Styles */
+.archive-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px; border-bottom: 1px solid var(--bd);
+}
+.archive-item:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
+
+<!-- Login Screen -->
+<div id="loginOverlay">
+    <div class="loginBox">
+        <h2 style="color:var(--pr)">🔒 دخول آمن</h2>
+        <p class="small">أدخل كلمة المرور للوصول إلى غرفة العمليات</p>
+        <input type="password" id="passInput" placeholder="كلمة المرور" onkeypress="if(event.key==='Enter')checkPass()">
+        <button class="b1" onclick="checkPass()" style="width:100%">دخول</button>
+        <p id="loginMsg" class="small err"></p>
+    </div>
+</div>
+
 <div class="top">
-  <h1>⚖️ غرفة عمليات الإنتاج v5</h1>
+  <h1>⚖️ غرفة عمليات الإنتاج v6</h1>
   <div class="row">
+    <button onclick="toggleLang()" id="btnLang">🌐 English / عربي</button>
     <button class="b2" onclick="openM('rev')">⚖️ وكيل المراجعة</button>
     <button class="b3" onclick="openM('rules')">⚡ قواعد المستويات</button>
     <button onclick="openM('st')">📊 إحصاءات</button>
+    <button onclick="openM('arch')" style="border-color:var(--mu)">🗄️ الأرشيف</button>
     <button class="b1" onclick="copyAll()">📋 نسخ المشروع</button>
     <button onclick="toggleTheme()">🌗</button>
   </div>
@@ -126,6 +159,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
   </div>
 </div>
 
+<!-- Modals -->
 <div class="modal" id="rev" onclick="bgClose(event,'rev')">
   <div class="mbox">
     <div class="row" style="justify-content:space-between">
@@ -173,11 +207,102 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
   </div>
 </div>
 
+<!-- Archive Modal -->
+<div class="modal" id="arch" onclick="bgClose(event,'arch')">
+  <div class="mbox">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="margin:0;color:var(--mu)">🗄️ أرشيف المشاريع المحذوفة</h3>
+      <button class="b4" onclick="closeM('arch')">✕</button>
+    </div>
+    <div id="archList" style="margin-top:15px"></div>
+  </div>
+</div>
+
 <div id="toast"></div> 
 
 <script>
 const $ = id => document.getElementById(id);
 
+// --- Language Configuration ---
+let isArabic = true;
+const TXT = {
+    ar: {
+        title: "⚖️ غرفة عمليات الإنتاج v6",
+        review: "⚖️ وكيل المراجعة",
+        rules: "⚡ قواعد المستويات",
+        stats: "📊 إحصاءات",
+        archive: "🗄️ الأرشيف",
+        copyProj: "📋 نسخ المشروع",
+        aiConnect: "🔑 ربط الذكاء الاصطناعي",
+        apiKeyPh: "الصق مفتاح API هنا",
+        modelPh: "اسم النموذج",
+        save: "حفظ",
+        toggle: "إظهار/إخفاء",
+        clearKey: "مسح المفتاح",
+        memory: "🧠 ذاكرة الوكالة (ملاحظات تُضاف لكل طلب)",
+        memPh: "مثال: الأسلوب سينمائي مظلم واقعي، اللغة عربية فصحى مبسطة...",
+        saveMem: "حفظ الذاكرة",
+        newProjPh: "اسم مشروع جديد",
+        addProj: "➕ مشروع",
+        backup: "💾 نسخ احتياطي",
+        import: "📥 استيراد",
+        delProj: "🗑️ حذف المشروع",
+        task: "🎯 مهمة المشروع",
+        taskPh: "اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts...",
+        runFull: "👔 تشغيل خط الإنتاج الكامل",
+        resume: "▶ استكمل من حيث توقف",
+        stop: "⏹ إيقاف",
+        autoRate: "تقييم تلقائي بعد كل مرحلة",
+        addManual: "➕ إضافة مخرج يدويًا",
+        saveOut: "حفظ المخرج",
+        resetData: "🗑️ مسح كل البيانات",
+        searchPh: "🔍 ابحث في المخرجات...",
+        loginTitle: "🔒 دخول آمن",
+        loginDesc: "أدخل كلمة المرور للوصول إلى غرفة العمليات",
+        loginBtn: "دخول",
+        loginErr: "كلمة المرور غير صحيحة",
+        passPh: "كلمة المرور"
+    },
+    en: {
+        title: "⚖️ Production Ops Room v6",
+        review: "⚖️ Review Agent",
+        rules: "⚡ Level Rules",
+        stats: "📊 Statistics",
+        archive: "🗄️ Archive",
+        copyProj: "📋 Copy Project",
+        aiConnect: "🔑 AI Connection",
+        apiKeyPh: "Paste API Key here",
+        modelPh: "Model Name",
+        save: "Save",
+        toggle: "Show/Hide",
+        clearKey: "Clear Key",
+        memory: "🧠 Agency Memory (Added to every prompt)",
+        memPh: "Ex: Cinematic dark realistic style, simple formal Arabic...",
+        saveMem: "Save Memory",
+        newProjPh: "New Project Name",
+        addProj: "➕ Project",
+        backup: "💾 Backup",
+        import: "📥 Import",
+        delProj: "🗑️ Delete Project",
+        task: "🎯 Project Mission",
+        taskPh: "Write mission here... Ex: 60s Horror video for Shorts...",
+        runFull: "👔 Run Full Pipeline",
+        resume: "▶ Resume",
+        stop: "⏹ Stop",
+        autoRate: "Auto-rate after each stage",
+        addManual: "➕ Add Manual Output",
+        saveOut: "Save Output",
+        resetData: "🗑️ Reset All Data",
+        searchPh: "🔍 Search outputs...",
+        loginTitle: "🔒 Secure Login",
+        loginDesc: "Enter password to access the operations room",
+        loginBtn: "Login",
+        loginErr: "Incorrect Password",
+        passPh: "Password"
+    }
+};
+
+// --- Core Logic ---
 const STAGES = [
   {k:"manager", n:"1️⃣ المدير التنفيذي", g:"حدد هوية المشروع ووزّع المهام واعتمد مستوى كل وكيل."},
   {k:"research", n:"2️⃣ البحث وزاوية التميز", g:"استخرج حقائق عميقة وزاوية تميز تمنع المعلومات السطحية."},
@@ -278,19 +403,62 @@ const clean = t => String(t || "").replace(/<br\s*\/?>/gi,"\n").replace(/\*\*/g,
 const nowT = () => new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
 
 let projects = [{name:"مشروعي الأول", brief:"", items:[]}];
+let archivedProjects = [];
 let cur = 0, filter = "ALL", items, busy = false, stopFlag = false;
 const confirmSet = new Set();
 
-try {
-  const s = localStorage.getItem("prod_v4");
-  if (s) {
-    const p = JSON.parse(s);
-    projects = Array.isArray(p) && p.length && p[0].items ? p : [{name:"مشروعي", brief:"", items:p}];
-  }
-} catch (e) {}
-items = projects[0].items;
+// --- Initialization & Security ---
+function init() {
+    // Load Projects
+    try {
+        const s = localStorage.getItem("prod_v4");
+        if (s) {
+            const p = JSON.parse(s);
+            projects = Array.isArray(p) && p.length && p[0].items ? p : [{name:"مشروعي", brief:"", items:p}];
+        }
+        // Load Archive
+        const a = localStorage.getItem("prod_archive");
+        if (a) archivedProjects = JSON.parse(a);
+    } catch (e) {}
+    items = projects[0].items;
+
+    // Check Login State
+    if (sessionStorage.getItem("isLoggedIn") === "true") {
+        $("loginOverlay").style.display = "none";
+        setupApp();
+    } else {
+        // Default Pass is 1234 if not set
+        if (!lsGet("app_pass")) lsSet("app_pass", "1234");
+    }
+}
+
+function checkPass() {
+    const input = $("passInput").value;
+    const stored = lsGet("app_pass");
+    if (input === stored) {
+        sessionStorage.setItem("isLoggedIn", "true");
+        $("loginOverlay").style.display = "none";
+        setupApp();
+    } else {
+        $("loginMsg").textContent = TXT[isArabic ? 'ar' : 'en'].loginErr;
+        $("passInput").value = "";
+    }
+}
+
+function setupApp() {
+    $("provider").value = lsGet(KP) || "gemini";
+    loadProv();
+    $("memory").value = lsGet(KM) || "";
+    const opts = STAGES.map(s => `<option value="${s.k}">${s.n}</option>`).join("");
+    $("nStage").innerHTML = opts;
+    $("rStage").innerHTML = opts;
+    $("nStage").value = "script";
+    syncBrief();
+    render();
+}
 
 function save(){try{localStorage.setItem("prod_v4", JSON.stringify(projects))}catch(e){}}
+function saveArchive(){try{localStorage.setItem("prod_archive", JSON.stringify(archivedProjects))}catch(e){}}
 
 function fillP(){
   $("pSel").innerHTML = projects.map((p,i) => `<option value="${i}" ${i===cur?"selected":""}>${esc(p.name)} (${p.items.length})</option>`).join("");
@@ -313,8 +481,56 @@ function delP(){
   if (projects.length < 2) {toast("لا يمكن حذف المشروع الوحيد"); return}
   if (!window._dp) {window._dp = 1; toast("اضغط مرة أخرى لحذف المشروع"); setTimeout(()=>{window._dp = 0}, 2500); return}
   window._dp = 0;
-  projects.splice(cur, 1); cur = 0; items = projects[0].items;
+  
+  // Move to Archive
+  const deleted = projects.splice(cur, 1)[0];
+  deleted.deletedAt = new Date().toISOString();
+  archivedProjects.push(deleted);
+  saveArchive();
+  
+  cur = 0; items = projects[0].items;
   save(); syncBrief(); render();
+  toast("تم نقل المشروع للأرشيف");
+}
+
+// --- Archive Functions ---
+function renderArchive() {
+    const list = $("archList");
+    if (!archivedProjects.length) {
+        list.innerHTML = "<p class='small'>الأرشيف فارغ.</p>";
+        return;
+    }
+    list.innerHTML = archivedProjects.map((p, i) => `
+        <div class="archive-item">
+            <div>
+                <strong>${esc(p.name)}</strong>
+                <div class="small">${new Date(p.deletedAt).toLocaleDateString()}</div>
+            </div>
+            <div class="row">
+                <button class="b1" onclick="restoreArch(${i})">استعادة</button>
+                <button class="b4" onclick="permDelArch(${i})">حذف نهائي</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function restoreArch(idx) {
+    const p = archivedProjects.splice(idx, 1)[0];
+    delete p.deletedAt;
+    projects.push(p);
+    saveArchive();
+    save();
+    renderArchive();
+    fillP();
+    toast("تمت استعادة المشروع");
+}
+
+function permDelArch(idx) {
+    if(confirm("هل أنت متأكد من الحذف النهائي؟ لا يمكن التراجع.")) {
+        archivedProjects.splice(idx, 1);
+        saveArchive();
+        renderArchive();
+    }
 }
 
 function importJ(){
@@ -502,10 +718,11 @@ function openM(id){
   $(id).style.display = "block";
   if (id === "rules") renderRules();
   if (id === "st") renderStats();
+  if (id === "arch") renderArchive();
 }
 function closeM(id){$(id).style.display = "none"}
 function bgClose(e, id){if (e.target && e.target.id === id) closeM(id)}
-document.addEventListener("keydown", e => {if (e.key === "Escape") ["rev","rules","st","imp"].forEach(closeM)});
+document.addEventListener("keydown", e => {if (e.key === "Escape") ["rev","rules","st","imp","arch"].forEach(closeM)});
 
 function ruleText(n){return (R[$("rStage").value] || GEN)[n]}
 function renderRules(){
@@ -519,6 +736,57 @@ function toggleTheme(){
   const r = document.documentElement;
   const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   r.dataset.theme = dark ? "light" : "dark";
+}
+
+// --- Language Toggle ---
+function toggleLang() {
+    isArabic = !isArabic;
+    const lang = isArabic ? 'ar' : 'en';
+    const dir = isArabic ? 'rtl' : 'ltr';
+    
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+    
+    // Update static texts
+    const t = TXT[lang];
+    document.querySelector('.top h1').textContent = t.title;
+    document.querySelector('button[onclick="openM(\'rev\')"]').textContent = t.review;
+    document.querySelector('button[onclick="openM(\'rules\')"]').textContent = t.rules;
+    document.querySelector('button[onclick="openM(\'st\')"]').textContent = t.stats;
+    document.querySelector('button[onclick="openM(\'arch\')"]').textContent = t.archive;
+    document.querySelector('button[onclick="copyAll()"]').textContent = t.copyProj;
+    
+    document.querySelector('.card strong').textContent = t.aiConnect;
+    $("apiKey").placeholder = t.apiKeyPh;
+    $("model").placeholder = t.modelPh;
+    document.querySelectorAll('button')[3].textContent = t.save; // Save Key
+    document.querySelectorAll('button')[4].textContent = t.toggle; // Toggle Key
+    document.querySelectorAll('button')[5].textContent = t.clearKey; // Clear Key
+    
+    document.querySelectorAll('.small')[3].textContent = t.memory; // Memory label
+    $("memory").placeholder = t.memPh;
+    $("btnMem").textContent = t.saveMem;
+    
+    $("pName").placeholder = t.newProjPh;
+    document.querySelectorAll('button')[7].textContent = t.addProj;
+    document.querySelectorAll('button')[8].textContent = t.backup;
+    document.querySelectorAll('button')[9].textContent = t.import;
+    document.querySelectorAll('button')[10].textContent = t.delProj;
+    
+    document.querySelectorAll('.card strong')[1].textContent = t.task;
+    $("brief").placeholder = t.taskPh;
+    $("btnPipe").textContent = t.runFull;
+    $("btnResume").textContent = t.resume;
+    $("btnStop").textContent = t.stop;
+    document.querySelector('label').childNodes[1].textContent = t.autoRate;
+    
+    document.querySelector('h3').textContent = t.addManual;
+    document.querySelectorAll('button')[13].textContent = t.saveOut;
+    document.querySelectorAll('button')[14].textContent = t.resetData;
+    $("q").placeholder = t.searchPh;
+    
+    // Re-render dynamic parts
+    render();
 }
 
 /* ---------- المزوّد والمفتاح ---------- */
@@ -713,16 +981,8 @@ function runPipeline(resume){
   });
 }
 
-/* ---------- تهيئة ---------- */
-$("provider").value = lsGet(KP) || "gemini";
-loadProv();
-$("memory").value = lsGet(KM) || "";
-const opts = STAGES.map(s => `<option value="${s.k}">${s.n}</option>`).join("");
-$("nStage").innerHTML = opts;
-$("rStage").innerHTML = opts;
-$("nStage").value = "script";
-syncBrief();
-render();
+// Start App
+init();
 </script>
 </body>
 </html>
