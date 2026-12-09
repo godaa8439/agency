@@ -100,6 +100,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
     <textarea id="brief" oninput="setBrief(this.value)" placeholder="اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق، أسلوب سينمائي مظلم"></textarea>
     <div class="row" style="margin-top:8px">
       <button id="btnPipe" class="b1" onclick="runPipeline()">👔 تشغيل خط الإنتاج الكامل</button>
+      <button id="btnResume" class="b3" onclick="runPipeline(true)">▶ استكمل من حيث توقف</button>
       <button id="btnStop" class="b4" onclick="stopRun()" disabled>⏹ إيقاف</button>
       <label><input type="checkbox" id="autoRate"> تقييم تلقائي بعد كل مرحلة</label>
     </div>
@@ -172,7 +173,9 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
   </div>
 </div>
 
-<div id="toast"></div><script>
+<div id="toast"></div> 
+
+<script>
 const $ = id => document.getElementById(id);
 
 const STAGES = [
@@ -426,7 +429,7 @@ function render(){
 }
 
 function setF(k){filter = k; render()}
-function setRate(i, v){items[i].rating = numRate(v); save(); render()}function del(i){
+function setRate(i, v){items[i].rating = numRate(v); save(); render()} function del(i){
   const it = items[i];
   if (!it) return;
   if (confirmSet.has(it)) {confirmSet.delete(it); items.splice(i, 1); save(); render(); return}
@@ -547,8 +550,26 @@ function saveMem(){
   setTimeout(() => {b.textContent = "حفظ الذاكرة"}, 1500);
 }
 
-/* ---------- الاتصال بالذكاء الاصطناعي ---------- */
+/* ---------- الاتصال بالذكاء الاصطناعي (مع إعادة المحاولة) ---------- */
 function callAI(system, user){
+  let n = 0;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const attempt = () => callAIOnce(system, user).catch(async e => {
+    const m = String(e.message || "");
+    const again = /high demand|overloaded|unavailable|try again|rate limit|429|503|500/i.test(m);
+    if (!again || n >= 3 || stopFlag) throw e;
+    n++;
+    for (let s = 5 * n * n; s > 0; s--) {
+      if (stopFlag) throw e;
+      setAI("⚠️ الخادم مشغول، إعادة المحاولة " + n + "/3 بعد " + s + " ثانية...", true);
+      await wait(1000);
+    }
+    return attempt();
+  });
+  return attempt();
+}
+
+function callAIOnce(system, user){
   const p = prov(), c = PROVIDERS[p];
   const key = ($("apiKey").value || "").trim();
   const model = ($("model").value || "").trim() || c.defModel;
@@ -641,7 +662,7 @@ function rateObj(p, it){
   });
 }
 
-function ui(){$("btnPipe").disabled = busy; $("btnStop").disabled = !busy}
+function ui(){$("btnPipe").disabled = busy; $("btnResume").disabled = busy; $("btnStop").disabled = !busy}
 
 function guard(fn){
   if (busy) {toast("انتظر انتهاء العملية الحالية"); return}
@@ -674,18 +695,21 @@ function rateIt(i){
   });
 }
 
-function runPipeline(){
+function runPipeline(resume){
   guard(async () => {
     const p = projects[cur];
     if (!(p.brief || "").trim()) {toast("اكتب مهمة المشروع أولًا"); return}
     const auto = $("autoRate").checked;
+    let ran = 0;
     for (const s of STAGES) {
       if (s.k === "qa") continue;
-      if (stopFlag) {setAI("⏹ تم الإيقاف."); return}
+      if (stopFlag) {setAI("⏹ تم الإيقاف. اضغط «استكمل» للمتابعة."); return}
+      if (resume === true && lastOf(p, s.k)) continue;
       const it = await execStage(p, s.k);
+      ran++;
       if (auto && !stopFlag) await rateObj(p, it);
     }
-    setAI("✓ اكتمل خط الإنتاج.");
+    setAI(ran ? "✓ اكتمل خط الإنتاج." : "✓ كل المراحل منجزة، لا شيء للاستكمال.");
   });
 }
 
