@@ -86,6 +86,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
       <div class="row" style="margin-top:10px">
         <select id="provider" onchange="onProv()" aria-label="المزوّد">
           <option value="gemini">Google Gemini</option>
+          <option value="groq">Groq (سريع)</option>
           <option value="anthropic">Anthropic Claude</option>
         </select>
         <input id="apiKey" type="password" class="grow" placeholder="الصق مفتاح API هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -163,7 +164,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
         <h3 style="margin:0">📋 قائمة التوليد</h3>
         <span class="small">المتبقي: <strong id="qCount">0</strong></span>
       </div>
-      <div class="guide">من غرفة الإنتاج اضغط «🏭 للقائمة» على مخرج الصور أو الصوت أو الفيديو. يُقسَّم إلى مشاهد، فتنسخ كل مشهد وتلصقه في الأداة، ثم تضغط «تم».</div>
+      <div class="guide">من غرفة الإنتاج اضغط «🏭 للقائمة» على مخرج الصور أو الصوت أو الفيديو. يُقسَّم إلى مشاهد، فتنسخ كل مشهد وتلصقه في الأداة (Google Flow للصور والفيديو، لهجاتي للصوت)، ثم تضغط «تم».</div>
       <div class="row"><button class="b4" onclick="qClearDone()">🧹 مسح المنجزة</button></div>
       <div id="queueList"></div>
     </div>
@@ -299,16 +300,17 @@ const STAGE_SYS = {
   script:"دورك: كاتب الاسكريبت. اكتب سكريبت بمشاهد مرقمة (ابدأ كل مشهد بسطر: المشهد 1، المشهد 2...)، لكل مشهد: المدة بالثواني، الوصف البصري، التعليق الصوتي/الحوار مع [وقفة] و[تشديد] حيث يلزم. خطاف قوي في أول 3 ثوانٍ والتزم بالمدة الكلية.",
   visual:"دورك: الصور والبرومبتات. لكل مشهد اكتب Image Prompt بالإنجليزية جاهزًا للنسخ، وابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم المشهد والبيئة والزاوية والإضاءة والأسلوب، مع توحيد الشخصيات والألوان، والنسبة 9:16 عمودي 1080x1920.",
   audio:"دورك: الصوت والموسيقى. ابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم حدد النبرة والسرعة والوقفات، والموسيقى وتصاعدها، وقائمة المؤثرات الصوتية مع توقيت كل مؤثر، وتعليمات الإلقاء لأداة الصوت.",
-  video:"دورك: الفيديو والإخراج. ابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم Video Prompt بالإنجليزية لأدوات مثل Kling أو Veo: حركة الكاميرا والمدة والانتقال، بقياس عمودي 9:16.",
+  video:"دورك: الفيديو والإخراج. ابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم Video Prompt بالإنجليزية لأدوات مثل Veo أو Kling: حركة الكاميرا والمدة والانتقال، بقياس عمودي 9:16.",
   edit:"دورك: المونتاج والنشر. اكتب ترتيب التجميع من iPhone خطوة بخطوة، الانتقالات، الترجمة على الشاشة، مستويات الصوت، ثم 3 عناوين ووصفًا وهاشتاغات وتوقيت النشر.",
   qa:"دورك: وكيل المراجعة والتقييم. قيّم المخرج بصرامة وموضوعية. السطر الأول فقط بالشكل: التقييم: X/10. ثم المستوى (1 تأسيسي إذا أقل من 5، 2 تعزيز القوة من 5 إلى 6.9، 3 احترافي متقدم من 7 إلى 8.9، 4 النخبة من 9). ثم نقاط القوة والضعف، ثم تعليمات مختصرة لكل وكيل تالٍ."
 };
 
-const TOOL = {visual:"أداة الصور", audio:"ElevenLabs", video:"Kling / Veo"};
-const TOOLURL = {audio:"https://elevenlabs.io", video:"https://klingai.com"};
+const TOOL = {visual:"Google Flow", audio:"لهجاتي", video:"Google Flow (Veo)"};
+const TOOLURL = {visual:"https://flow.google.com", audio:"https://lahajati.ai/ar", video:"https://flow.google.com"};
 
 const PROVIDERS = {
   gemini:{defModel:"gemini-flash-latest", host:"generativelanguage.googleapis.com", ph:"الصق مفتاح Gemini API هنا"},
+  groq:{defModel:"llama-3.3-70b-versatile", host:"api.groq.com", ph:"gsk_..."},
   anthropic:{defModel:"claude-sonnet-5-5", host:"api.anthropic.com", ph:"sk-ant-..."}
 };
 const KP = "agency_provider", KM = "agency_memory", RUNK = "agency_run", OPTK = "agency_opts";
@@ -692,6 +694,19 @@ function callAIOnce(system, user){
       const txt = ((cand.content || {}).parts || []).map(x => x.text || "").join("\n").trim();
       if (!txt) throw new Error("رد فارغ" + (cand.finishReason ? (" (" + cand.finishReason + ")") : "") + ".");
       return txt;
+    }));
+  }
+
+  if (p === "groq") {
+    return fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method:"POST",
+      headers:{"Content-Type":"application/json", "Authorization":"Bearer " + key},
+      body:JSON.stringify({model:model, max_tokens:4000, messages:[{role:"system", content:full}, {role:"user", content:user}]})
+    }).then(res => res.json().then(data => {
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || ("خطأ " + res.status));
+      const txt = (((data.choices || [])[0] || {}).message || {}).content;
+      if (!txt || !String(txt).trim()) throw new Error("رد فارغ.");
+      return String(txt).trim();
     }));
   }
 
