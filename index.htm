@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>غرفة عمليات الإنتاج v6</title>
+<title>غرفة عمليات الإنتاج v8</title>
 <style>
 :root{--bg:#f1f5f9;--sf:#fff;--sf2:#e2e8f0;--bd:#cbd5e1;--pr:#0369a1;--gold:#b45309;--ok:#047857;--pu:#7e22ce;--dn:#b91c1c;--tx:#0f172a;--mu:#475569;--l1:#b91c1c;--l2:#b45309;--l3:#0369a1;--l4:#047857}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--sf:#111827;--sf2:#1e293b;--bd:#334155;--pr:#38bdf8;--gold:#f59e0b;--ok:#6ee7b7;--pu:#d8b4fe;--dn:#fca5a5;--tx:#f8fafc;--mu:#94a3b8;--l1:#fca5a5;--l2:#fcd34d;--l3:#7dd3fc;--l4:#6ee7b7}}
@@ -11,18 +11,6 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:var(--bg);color:var(--tx);line-height:1.65;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-
-/* Login Overlay */
-#loginOverlay {
-    position: fixed; inset: 0; background: var(--bg); z-index: 1000;
-    display: flex; align-items: center; justify-content: center; flex-direction: column;
-}
-.loginBox {
-    background: var(--sf); padding: 30px; border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; width: 90%; max-width: 350px;
-}
-.loginBox input { width: 100%; margin: 15px 0; text-align: center; font-size: 1.2rem; }
-
 .top{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .top h1{margin:0;font-size:1.05rem;color:var(--pr)}
 .wrap{max-width:1000px;margin:0 auto;padding:14px}
@@ -31,7 +19,7 @@ body{margin:0;background:var(--bg);color:var(--tx);line-height:1.65;padding-top:
 .grow{flex:1;min-width:150px}
 input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:9px 12px;border-radius:10px;font-size:16px;max-width:100%}
 textarea{width:100%;min-height:90px;margin-top:8px}
-button{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer;background:var(--sf2);color:var(--tx)}
+button,.btnlink{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer;background:var(--sf2);color:var(--tx);text-decoration:none;display:inline-block}
 button:disabled{opacity:.5}
 .b1{background:var(--pr);color:var(--bg);border-color:var(--pr)}
 .b2{color:var(--pu)}.b3{color:var(--gold)}.b4{color:var(--dn)}
@@ -41,125 +29,147 @@ button:disabled{opacity:.5}
 .l1{color:var(--l1)}.l2{color:var(--l2)}.l3{color:var(--l3)}.l4{color:var(--l4)}
 .bar{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--ok)}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.pills,.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.pills{margin-bottom:12px}
 .pill{white-space:nowrap}
 .pill.on{border-color:var(--pr);color:var(--pr)}
+.chip{white-space:nowrap;font-size:.8rem;border-radius:99px;color:var(--mu)}
+.chip.done{color:var(--ok);border-color:var(--ok)}
+.chip.run{color:var(--pr);border-color:var(--pr);animation:pulse 1s infinite}
+.chip.fail{color:var(--dn);border-color:var(--dn)}
+@keyframes pulse{50%{opacity:.45}}
 .guide{border-right:4px solid var(--pr);padding:8px 12px;margin:8px 0;font-size:.9rem;color:var(--mu)}
 .item{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg)}
 .item h4{color:var(--gold);margin:8px 0 4px}
 .item p{margin:4px 0}
 .item ul{margin:4px 0;padding-right:20px}
 .rule{background:var(--sf2);border-radius:8px;padding:8px 10px;font-size:.86rem;margin-top:8px}
+details.old{margin-top:10px}
+details.old summary,details.card summary{cursor:pointer;color:var(--mu);font-size:.9rem}
+details.card summary{color:var(--tx);font-size:1rem}
 pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding:10px;border-radius:10px;font-size:.85rem}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab-btn{flex:1;padding:11px;font-size:.95rem}
+.tab-btn.active{background:var(--pr);color:var(--bg);border-color:var(--pr)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.q-item{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:10px;background:var(--bg)}
+.q-item.done{opacity:.6}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;overflow-y:auto;padding:14px}
 .mbox{max-width:760px;margin:10px auto;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;display:none;z-index:30}
-
-/* Archive Styles */
-.archive-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px; border-bottom: 1px solid var(--bd);
-}
-.archive-item:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
-
-<!-- Login Screen -->
-<div id="loginOverlay">
-    <div class="loginBox">
-        <h2 style="color:var(--pr)">🔒 دخول آمن</h2>
-        <p class="small">أدخل كلمة المرور للوصول إلى غرفة العمليات</p>
-        <input type="password" id="passInput" placeholder="كلمة المرور" onkeypress="if(event.key==='Enter')checkPass()">
-        <button class="b1" onclick="checkPass()" style="width:100%">دخول</button>
-        <p id="loginMsg" class="small err"></p>
-    </div>
-</div>
-
 <div class="top">
-  <h1>⚖️ غرفة عمليات الإنتاج v6</h1>
+  <h1>⚖️ غرفة عمليات الإنتاج v8</h1>
   <div class="row">
-    <button onclick="toggleLang()" id="btnLang">🌐 English / عربي</button>
-    <button class="b2" onclick="openM('rev')">⚖️ وكيل المراجعة</button>
-    <button class="b3" onclick="openM('rules')">⚡ قواعد المستويات</button>
-    <button onclick="openM('st')">📊 إحصاءات</button>
-    <button onclick="openM('arch')" style="border-color:var(--mu)">🗄️ الأرشيف</button>
+    <button class="b2" onclick="openM('rev')">⚖️ المراجعة</button>
+    <button class="b3" onclick="openM('rules')">⚡ القواعد</button>
+    <button onclick="openM('st')">📊</button>
+    <button onclick="openM('arch')">🗄️</button>
     <button class="b1" onclick="copyAll()">📋 نسخ المشروع</button>
     <button onclick="toggleTheme()">🌗</button>
   </div>
 </div>
 
 <div class="wrap">
-  <div class="card">
-    <strong>🔑 ربط الذكاء الاصطناعي</strong>
-    <div class="row" style="margin-top:8px">
-      <select id="provider" onchange="onProv()" aria-label="المزوّد">
-        <option value="gemini">Google Gemini</option>
-        <option value="anthropic">Anthropic Claude</option>
+  <div class="tabs">
+    <button id="tb-production" class="tab-btn active" onclick="switchTab('production')">🧠 غرفة الإنتاج</button>
+    <button id="tb-factory" class="tab-btn" onclick="switchTab('factory')">🏭 قائمة التوليد</button>
+  </div>
+
+  <div id="tab-production" class="tab-content active">
+
+    <details id="aiBox" class="card">
+      <summary><strong>🔑 ربط الذكاء الاصطناعي والذاكرة</strong></summary>
+      <div class="row" style="margin-top:10px">
+        <select id="provider" onchange="onProv()" aria-label="المزوّد">
+          <option value="gemini">Google Gemini</option>
+          <option value="anthropic">Anthropic Claude</option>
+        </select>
+        <input id="apiKey" type="password" class="grow" placeholder="الصق مفتاح API هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <input id="model" class="grow" placeholder="اسم النموذج" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="b1" onclick="saveKey()">حفظ</button>
+        <button onclick="toggleKey()">إظهار/إخفاء</button>
+        <button class="b4" onclick="clearKey()">مسح المفتاح</button>
+      </div>
+      <div id="keyHint" class="small"></div>
+      <div id="keyStatus" class="small"></div>
+      <div class="small" style="margin-top:12px">🧠 ذاكرة الوكالة (ملاحظات تُضاف لكل طلب)</div>
+      <textarea id="memory" placeholder="مثال: الأسلوب سينمائي مظلم واقعي، اللغة عربية فصحى مبسطة..." style="min-height:70px"></textarea>
+      <div class="row" style="margin-top:8px"><button onclick="saveMem()" id="btnMem">حفظ الذاكرة</button></div>
+    </details>
+
+    <div class="card row">
+      <select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select>
+      <input id="pName" class="grow" placeholder="اسم مشروع جديد">
+      <select id="pTpl" aria-label="قالب">
+        <option value="">بدون قالب</option>
+        <option value="cartoon">قالب: كرتوني كوميدي</option>
+        <option value="docu">قالب: تراثي وثائقي</option>
+        <option value="edu">قالب: تعليمي</option>
+        <option value="ad">قالب: إعلان</option>
       </select>
-      <input id="apiKey" type="password" class="grow" placeholder="الصق مفتاح API هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <input id="model" class="grow" placeholder="اسم النموذج" autocapitalize="off" spellcheck="false">
+      <button class="b1" onclick="addP()">➕ مشروع</button>
+      <button onclick="copy(JSON.stringify(projects, null, 2))">💾 نسخ احتياطي</button>
+      <button onclick="openM('imp')">📥 استيراد</button>
+      <button class="b4" onclick="delP()">🗑️ حذف المشروع</button>
     </div>
-    <div class="row" style="margin-top:8px">
-      <button class="b1" onclick="saveKey()">حفظ</button>
-      <button onclick="toggleKey()">إظهار/إخفاء</button>
-      <button class="b4" onclick="clearKey()">مسح المفتاح</button>
+
+    <div class="card">
+      <strong>🎯 مهمة المشروع</strong>
+      <textarea id="brief" oninput="setBrief(this.value)" placeholder="اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق، أسلوب سينمائي مظلم"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="btnPipe" class="b1" onclick="runPipeline()">▶ ابدأ / استكمل</button>
+        <button id="btnRedo" class="b3" onclick="redoAll()">🔄 أعد من الصفر</button>
+        <button id="btnStop" class="b4" onclick="stopRun()" disabled>⏹ إيقاف</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label><input type="checkbox" id="autoRate" onchange="saveOpts()"> تقييم تلقائي بعد كل مرحلة</label>
+        <label><input type="checkbox" id="autoRes" onchange="saveOpts()" checked> استكمال تلقائي عند الفشل</label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="aiStatus" class="small"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnRetry" class="b3" style="display:none" onclick="runPipeline()">🔁 أعد الاستكمال</button>
+      </div>
     </div>
-    <div id="keyHint" class="small"></div>
-    <div id="keyStatus" class="small"></div>
-    <div class="small" style="margin-top:12px">🧠 ذاكرة الوكالة (ملاحظات تُضاف لكل طلب)</div>
-    <textarea id="memory" placeholder="مثال: الأسلوب سينمائي مظلم واقعي، اللغة عربية فصحى مبسطة..." style="min-height:70px"></textarea>
-    <div class="row" style="margin-top:8px"><button onclick="saveMem()" id="btnMem">حفظ الذاكرة</button></div>
+
+    <div class="card" id="head"></div>
+    <div class="pills" id="pills"></div>
+    <input id="q" class="grow" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في المخرجات..." oninput="render()">
+    <div id="list"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0">➕ إضافة مخرج يدويًا</h3>
+      <div class="row">
+        <select id="nStage" class="grow"></select>
+        <input id="nRate" type="number" min="0" max="10" step="0.5" value="7" style="width:90px" aria-label="التقييم">
+      </div>
+      <textarea id="nText" placeholder="الصق مخرج الوكيل هنا..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="b1" onclick="addItem()">حفظ المخرج</button>
+        <button class="b4" onclick="resetAll()">🗑️ مسح كل البيانات</button>
+      </div>
+    </div>
   </div>
 
-  <div class="card row">
-    <select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select>
-    <input id="pName" class="grow" placeholder="اسم مشروع جديد">
-    <select id="pTpl" aria-label="قالب">
-      <option value="">بدون قالب</option>
-      <option value="cartoon">قالب: كرتوني كوميدي</option>
-      <option value="docu">قالب: تراثي وثائقي</option>
-      <option value="edu">قالب: تعليمي</option>
-      <option value="ad">قالب: إعلان</option>
-    </select>
-    <button class="b1" onclick="addP()">➕ مشروع</button>
-    <button onclick="copy(JSON.stringify(projects, null, 2))">💾 نسخ احتياطي</button>
-    <button onclick="openM('imp')">📥 استيراد</button>
-    <button class="b4" onclick="delP()">🗑️ حذف المشروع</button>
-  </div>
-
-  <div class="card">
-    <strong>🎯 مهمة المشروع</strong>
-    <textarea id="brief" oninput="setBrief(this.value)" placeholder="اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts عن حارس ليلي في فندق، أسلوب سينمائي مظلم"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button id="btnPipe" class="b1" onclick="runPipeline()">👔 تشغيل خط الإنتاج الكامل</button>
-      <button id="btnResume" class="b3" onclick="runPipeline(true)">▶ استكمل من حيث توقف</button>
-      <button id="btnStop" class="b4" onclick="stopRun()" disabled>⏹ إيقاف</button>
-      <label><input type="checkbox" id="autoRate"> تقييم تلقائي بعد كل مرحلة</label>
-    </div>
-    <div id="aiStatus" class="small"></div>
-  </div>
-
-  <div class="card" id="head"></div>
-  <div class="pills" id="pills"></div>
-  <input id="q" class="grow" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في المخرجات..." oninput="render()">
-  <div id="list"></div>
-
-  <div class="card">
-    <h3 style="margin-top:0">➕ إضافة مخرج يدويًا</h3>
-    <div class="row">
-      <select id="nStage" class="grow"></select>
-      <input id="nRate" type="number" min="0" max="10" step="0.5" value="7" style="width:90px" aria-label="التقييم">
-    </div>
-    <textarea id="nText" placeholder="الصق مخرج الوكيل هنا..."></textarea>
-    <div class="row" style="margin-top:8px">
-      <button class="b1" onclick="addItem()">حفظ المخرج</button>
-      <button class="b4" onclick="resetAll()">🗑️ مسح كل البيانات</button>
+  <div id="tab-factory" class="tab-content">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">📋 قائمة التوليد</h3>
+        <span class="small">المتبقي: <strong id="qCount">0</strong></span>
+      </div>
+      <div class="guide">من غرفة الإنتاج اضغط «🏭 للقائمة» على مخرج الصور أو الصوت أو الفيديو. يُقسَّم إلى مشاهد، فتنسخ كل مشهد وتلصقه في الأداة، ثم تضغط «تم».</div>
+      <div class="row"><button class="b4" onclick="qClearDone()">🧹 مسح المنجزة</button></div>
+      <div id="queueList"></div>
     </div>
   </div>
 </div>
 
-<!-- Modals -->
 <div class="modal" id="rev" onclick="bgClose(event,'rev')">
   <div class="mbox">
     <div class="row" style="justify-content:space-between">
@@ -199,7 +209,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
 <div class="modal" id="imp" onclick="bgClose(event,'imp')">
   <div class="mbox">
     <div class="row" style="justify-content:space-between">
-      <h3 style="margin:0;color:var(--pr)">📥 استيراد نسخة احتياطية JSON</h3>
+      <h3 style="margin:0;color:var(--pr)">📥 استيراد نسخة احتياطية (تُضاف للمشاريع الحالية)</h3>
       <button class="b4" onclick="closeM('imp')">✕</button>
     </div>
     <textarea id="impText" placeholder="الصق نص النسخة الاحتياطية JSON هنا..."></textarea>
@@ -207,102 +217,19 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
   </div>
 </div>
 
-<!-- Archive Modal -->
 <div class="modal" id="arch" onclick="bgClose(event,'arch')">
   <div class="mbox">
     <div class="row" style="justify-content:space-between">
-      <h3 style="margin:0;color:var(--mu)">🗄️ أرشيف المشاريع المحذوفة</h3>
+      <h3 style="margin:0">🗄️ أرشيف المشاريع المحذوفة</h3>
       <button class="b4" onclick="closeM('arch')">✕</button>
     </div>
-    <div id="archList" style="margin-top:15px"></div>
+    <div id="archList"></div>
   </div>
 </div>
 
-<div id="toast"></div> 
-
-<script>
+<div id="toast"></div><script>
 const $ = id => document.getElementById(id);
 
-// --- Language Configuration ---
-let isArabic = true;
-const TXT = {
-    ar: {
-        title: "⚖️ غرفة عمليات الإنتاج v6",
-        review: "⚖️ وكيل المراجعة",
-        rules: "⚡ قواعد المستويات",
-        stats: "📊 إحصاءات",
-        archive: "🗄️ الأرشيف",
-        copyProj: "📋 نسخ المشروع",
-        aiConnect: "🔑 ربط الذكاء الاصطناعي",
-        apiKeyPh: "الصق مفتاح API هنا",
-        modelPh: "اسم النموذج",
-        save: "حفظ",
-        toggle: "إظهار/إخفاء",
-        clearKey: "مسح المفتاح",
-        memory: "🧠 ذاكرة الوكالة (ملاحظات تُضاف لكل طلب)",
-        memPh: "مثال: الأسلوب سينمائي مظلم واقعي، اللغة عربية فصحى مبسطة...",
-        saveMem: "حفظ الذاكرة",
-        newProjPh: "اسم مشروع جديد",
-        addProj: "➕ مشروع",
-        backup: "💾 نسخ احتياطي",
-        import: "📥 استيراد",
-        delProj: "🗑️ حذف المشروع",
-        task: "🎯 مهمة المشروع",
-        taskPh: "اكتب المهمة هنا... مثال: فيديو رعب 60 ثانية لـ YouTube Shorts...",
-        runFull: "👔 تشغيل خط الإنتاج الكامل",
-        resume: "▶ استكمل من حيث توقف",
-        stop: "⏹ إيقاف",
-        autoRate: "تقييم تلقائي بعد كل مرحلة",
-        addManual: "➕ إضافة مخرج يدويًا",
-        saveOut: "حفظ المخرج",
-        resetData: "🗑️ مسح كل البيانات",
-        searchPh: "🔍 ابحث في المخرجات...",
-        loginTitle: "🔒 دخول آمن",
-        loginDesc: "أدخل كلمة المرور للوصول إلى غرفة العمليات",
-        loginBtn: "دخول",
-        loginErr: "كلمة المرور غير صحيحة",
-        passPh: "كلمة المرور"
-    },
-    en: {
-        title: "⚖️ Production Ops Room v6",
-        review: "⚖️ Review Agent",
-        rules: "⚡ Level Rules",
-        stats: "📊 Statistics",
-        archive: "🗄️ Archive",
-        copyProj: "📋 Copy Project",
-        aiConnect: "🔑 AI Connection",
-        apiKeyPh: "Paste API Key here",
-        modelPh: "Model Name",
-        save: "Save",
-        toggle: "Show/Hide",
-        clearKey: "Clear Key",
-        memory: "🧠 Agency Memory (Added to every prompt)",
-        memPh: "Ex: Cinematic dark realistic style, simple formal Arabic...",
-        saveMem: "Save Memory",
-        newProjPh: "New Project Name",
-        addProj: "➕ Project",
-        backup: "💾 Backup",
-        import: "📥 Import",
-        delProj: "🗑️ Delete Project",
-        task: "🎯 Project Mission",
-        taskPh: "Write mission here... Ex: 60s Horror video for Shorts...",
-        runFull: "👔 Run Full Pipeline",
-        resume: "▶ Resume",
-        stop: "⏹ Stop",
-        autoRate: "Auto-rate after each stage",
-        addManual: "➕ Add Manual Output",
-        saveOut: "Save Output",
-        resetData: "🗑️ Reset All Data",
-        searchPh: "🔍 Search outputs...",
-        loginTitle: "🔒 Secure Login",
-        loginDesc: "Enter password to access the operations room",
-        loginBtn: "Login",
-        loginErr: "Incorrect Password",
-        passPh: "Password"
-    }
-};
-
-// --- Core Logic ---
 const STAGES = [
   {k:"manager", n:"1️⃣ المدير التنفيذي", g:"حدد هوية المشروع ووزّع المهام واعتمد مستوى كل وكيل."},
   {k:"research", n:"2️⃣ البحث وزاوية التميز", g:"استخرج حقائق عميقة وزاوية تميز تمنع المعلومات السطحية."},
@@ -355,12 +282,7 @@ const R = {
 };
 R.edit = R.video;
 
-const GEN = [
-  "أعد بناء المخرج بوضوح.",
-  "ارفع القوة وأزل العادي.",
-  "اصقل التفاصيل والإيقاع.",
-  "ثبّت المستوى وانتقل للتنفيذ."
-];
+const GEN = ["أعد بناء المخرج بوضوح.","ارفع القوة وأزل العادي.","اصقل التفاصيل والإيقاع.","ثبّت المستوى وانتقل للتنفيذ."];
 
 const TPL = {
   cartoon:"**خطة فيديو كرتوني كوميدي**\n* المدة 50 ثانية: 10 مشاهد × 5 ثوانٍ.\n* القياس عمودي 1080×1920 (9:16).\n* خطاف كوميدي في أول 3 ثوانٍ وقفلة مضحكة في المشهد الأخير.\n* المسار: توليد المشاهد ثم التحريك ثم التعليق الصوتي.",
@@ -374,25 +296,29 @@ const COMMON = "أنت وكيل في وكالة محتوى افتراضية تع
 const STAGE_SYS = {
   manager:"دورك: المدير التنفيذي. حلّل المهمة وحدد الهوية والجمهور والمنصة والمدة والنبرة ومعيار النجاح، ثم وزّع المهام على الوكلاء التالين بنقاط قصيرة لكل وكيل.",
   research:"دورك: البحث وزاوية التميز. قدّم حقائق موثقة وزاوية تميز نادرة، وهوك لأول ثانيتين، وتفاصيل حسية وثقافية تخدم الاسكريبت والصوت والصور. اذكر ما لا تتأكد منه صراحة.",
-  script:"دورك: كاتب الاسكريبت. اكتب سكريبت بمشاهد مرقمة، لكل مشهد: المدة بالثواني، الوصف البصري، التعليق الصوتي/الحوار مع [وقفة] و[تشديد] حيث يلزم. خطاف قوي في أول 3 ثوانٍ والتزم بالمدة الكلية.",
-  visual:"دورك: الصور والبرومبتات. لكل مشهد اكتب Image Prompt بالإنجليزية جاهزًا للنسخ: المشهد والبيئة والزاوية والإضاءة والأسلوب، مع توحيد الشخصيات والألوان، والنسبة 9:16 عمودي 1080x1920.",
-  audio:"دورك: الصوت والموسيقى. حدد النبرة والسرعة والوقفات لكل مشهد، والموسيقى وتصاعدها، وقائمة المؤثرات الصوتية مع توقيت كل مؤثر، وتعليمات الإلقاء لأداة الصوت.",
-  video:"دورك: الفيديو والإخراج. لكل مشهد اكتب Video Prompt بالإنجليزية لأدوات مثل Kling أو Veo: حركة الكاميرا والمدة والانتقال، بقياس عمودي 9:16.",
+  script:"دورك: كاتب الاسكريبت. اكتب سكريبت بمشاهد مرقمة (ابدأ كل مشهد بسطر: المشهد 1، المشهد 2...)، لكل مشهد: المدة بالثواني، الوصف البصري، التعليق الصوتي/الحوار مع [وقفة] و[تشديد] حيث يلزم. خطاف قوي في أول 3 ثوانٍ والتزم بالمدة الكلية.",
+  visual:"دورك: الصور والبرومبتات. لكل مشهد اكتب Image Prompt بالإنجليزية جاهزًا للنسخ، وابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم المشهد والبيئة والزاوية والإضاءة والأسلوب، مع توحيد الشخصيات والألوان، والنسبة 9:16 عمودي 1080x1920.",
+  audio:"دورك: الصوت والموسيقى. ابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم حدد النبرة والسرعة والوقفات، والموسيقى وتصاعدها، وقائمة المؤثرات الصوتية مع توقيت كل مؤثر، وتعليمات الإلقاء لأداة الصوت.",
+  video:"دورك: الفيديو والإخراج. ابدأ كل مشهد بسطر مستقل: المشهد 1، المشهد 2... ثم Video Prompt بالإنجليزية لأدوات مثل Kling أو Veo: حركة الكاميرا والمدة والانتقال، بقياس عمودي 9:16.",
   edit:"دورك: المونتاج والنشر. اكتب ترتيب التجميع من iPhone خطوة بخطوة، الانتقالات، الترجمة على الشاشة، مستويات الصوت، ثم 3 عناوين ووصفًا وهاشتاغات وتوقيت النشر.",
   qa:"دورك: وكيل المراجعة والتقييم. قيّم المخرج بصرامة وموضوعية. السطر الأول فقط بالشكل: التقييم: X/10. ثم المستوى (1 تأسيسي إذا أقل من 5، 2 تعزيز القوة من 5 إلى 6.9، 3 احترافي متقدم من 7 إلى 8.9، 4 النخبة من 9). ثم نقاط القوة والضعف، ثم تعليمات مختصرة لكل وكيل تالٍ."
 };
+
+const TOOL = {visual:"أداة الصور", audio:"ElevenLabs", video:"Kling / Veo"};
+const TOOLURL = {audio:"https://elevenlabs.io", video:"https://klingai.com"};
 
 const PROVIDERS = {
   gemini:{defModel:"gemini-flash-latest", host:"generativelanguage.googleapis.com", ph:"الصق مفتاح Gemini API هنا"},
   anthropic:{defModel:"claude-sonnet-5-5", host:"api.anthropic.com", ph:"sk-ant-..."}
 };
-const KP = "agency_provider", KM = "agency_memory";
+const KP = "agency_provider", KM = "agency_memory", RUNK = "agency_run", OPTK = "agency_opts";
 const keyName = p => p === "gemini" ? "gemini_agency_key" : "agency_key_" + p;
 const modelName = p => p === "gemini" ? "gemini_agency_model" : "agency_model_" + p;
 
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function jget(k,d){try{const s=localStorage.getItem(k);return s?JSON.parse(s):d}catch(e){return d}}
 
 const numRate = s => {const n = parseFloat(s); return isNaN(n) ? 0 : Math.max(0, Math.min(10, n))};
 function lvl(s){s = parseFloat(s); return isNaN(s) ? 2 : s < 5 ? 1 : s < 7 ? 2 : s < 9 ? 3 : 4}
@@ -403,69 +329,28 @@ const clean = t => String(t || "").replace(/<br\s*\/?>/gi,"\n").replace(/\*\*/g,
 const nowT = () => new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
 
 let projects = [{name:"مشروعي الأول", brief:"", items:[]}];
-let archivedProjects = [];
-let cur = 0, filter = "ALL", items, busy = false, stopFlag = false;
+const savedP = jget("prod_v4", null);
+if (Array.isArray(savedP) && savedP.length) projects = (savedP[0] && savedP[0].items) ? savedP : [{name:"مشروعي", brief:"", items:savedP}];
+projects.forEach(p => {p.items = Array.isArray(p.items) ? p.items : []; p.brief = p.brief || ""});
+let archived = jget("prod_archive", []);
+let queue = jget("gen_queue_v8", []);
+let cur = 0, filter = "ALL", items = projects[0].items;
+let busy = false, stopFlag = false, runningStage = null, failedStage = null;
 const confirmSet = new Set();
 
-// --- Initialization & Security ---
-function init() {
-    // Load Projects
-    try {
-        const s = localStorage.getItem("prod_v4");
-        if (s) {
-            const p = JSON.parse(s);
-            projects = Array.isArray(p) && p.length && p[0].items ? p : [{name:"مشروعي", brief:"", items:p}];
-        }
-        // Load Archive
-        const a = localStorage.getItem("prod_archive");
-        if (a) archivedProjects = JSON.parse(a);
-    } catch (e) {}
-    items = projects[0].items;
+function save(){lsSet("prod_v4", JSON.stringify(projects))}
+function saveArch(){lsSet("prod_archive", JSON.stringify(archived))}
+function saveQ(){lsSet("gen_queue_v8", JSON.stringify(queue))}
+function lastOf(p, k){return p.items.filter(i => i.stage === k).slice(-1)[0]}
 
-    // Check Login State
-    if (sessionStorage.getItem("isLoggedIn") === "true") {
-        $("loginOverlay").style.display = "none";
-        setupApp();
-    } else {
-        // Default Pass is 1234 if not set
-        if (!lsGet("app_pass")) lsSet("app_pass", "1234");
-    }
-}
-
-function checkPass() {
-    const input = $("passInput").value;
-    const stored = lsGet("app_pass");
-    if (input === stored) {
-        sessionStorage.setItem("isLoggedIn", "true");
-        $("loginOverlay").style.display = "none";
-        setupApp();
-    } else {
-        $("loginMsg").textContent = TXT[isArabic ? 'ar' : 'en'].loginErr;
-        $("passInput").value = "";
-    }
-}
-
-function setupApp() {
-    $("provider").value = lsGet(KP) || "gemini";
-    loadProv();
-    $("memory").value = lsGet(KM) || "";
-    const opts = STAGES.map(s => `<option value="${s.k}">${s.n}</option>`).join("");
-    $("nStage").innerHTML = opts;
-    $("rStage").innerHTML = opts;
-    $("nStage").value = "script";
-    syncBrief();
-    render();
-}
-
-function save(){try{localStorage.setItem("prod_v4", JSON.stringify(projects))}catch(e){}}
-function saveArchive(){try{localStorage.setItem("prod_archive", JSON.stringify(archivedProjects))}catch(e){}}
+function saveOpts(){lsSet(OPTK, JSON.stringify({a:$("autoRate").checked, r:$("autoRes").checked}))}
 
 function fillP(){
   $("pSel").innerHTML = projects.map((p,i) => `<option value="${i}" ${i===cur?"selected":""}>${esc(p.name)} (${p.items.length})</option>`).join("");
 }
 function syncBrief(){$("brief").value = projects[cur].brief || ""}
 function setBrief(v){projects[cur].brief = v; save()}
-function setP(i){cur = +i; items = projects[cur].items; filter = "ALL"; syncBrief(); render()}
+function setP(i){cur = +i; items = projects[cur].items; filter = "ALL"; failedStage = null; syncBrief(); render()}
 
 function addP(){
   const n = $("pName").value.trim();
@@ -481,65 +366,36 @@ function delP(){
   if (projects.length < 2) {toast("لا يمكن حذف المشروع الوحيد"); return}
   if (!window._dp) {window._dp = 1; toast("اضغط مرة أخرى لحذف المشروع"); setTimeout(()=>{window._dp = 0}, 2500); return}
   window._dp = 0;
-  
-  // Move to Archive
-  const deleted = projects.splice(cur, 1)[0];
-  deleted.deletedAt = new Date().toISOString();
-  archivedProjects.push(deleted);
-  saveArchive();
-  
+  const d = projects.splice(cur, 1)[0];
+  d.deletedAt = new Date().toISOString();
+  archived.push(d); saveArch();
   cur = 0; items = projects[0].items;
-  save(); syncBrief(); render();
-  toast("تم نقل المشروع للأرشيف");
+  save(); syncBrief(); render(); toast("نُقل المشروع إلى الأرشيف");
 }
 
-// --- Archive Functions ---
-function renderArchive() {
-    const list = $("archList");
-    if (!archivedProjects.length) {
-        list.innerHTML = "<p class='small'>الأرشيف فارغ.</p>";
-        return;
-    }
-    list.innerHTML = archivedProjects.map((p, i) => `
-        <div class="archive-item">
-            <div>
-                <strong>${esc(p.name)}</strong>
-                <div class="small">${new Date(p.deletedAt).toLocaleDateString()}</div>
-            </div>
-            <div class="row">
-                <button class="b1" onclick="restoreArch(${i})">استعادة</button>
-                <button class="b4" onclick="permDelArch(${i})">حذف نهائي</button>
-            </div>
-        </div>
-    `).join("");
+function renderArchive(){
+  const l = $("archList");
+  if (!archived.length) {l.innerHTML = "<p class='small'>الأرشيف فارغ.</p>"; return}
+  l.innerHTML = archived.map((p,i) => `<div class="item"><strong>${esc(p.name)}</strong> <span class="small">${esc(new Date(p.deletedAt).toLocaleDateString())}</span>
+    <div class="row" style="margin-top:8px"><button class="b1" onclick="restoreArch(${i})">استعادة</button><button class="b4" onclick="permDelArch(${i})">حذف نهائي</button></div></div>`).join("");
 }
-
-function restoreArch(idx) {
-    const p = archivedProjects.splice(idx, 1)[0];
-    delete p.deletedAt;
-    projects.push(p);
-    saveArchive();
-    save();
-    renderArchive();
-    fillP();
-    toast("تمت استعادة المشروع");
+function restoreArch(i){
+  const p = archived.splice(i, 1)[0]; delete p.deletedAt;
+  projects.push(p); saveArch(); save(); renderArchive(); fillP(); toast("تمت الاستعادة");
 }
-
-function permDelArch(idx) {
-    if(confirm("هل أنت متأكد من الحذف النهائي؟ لا يمكن التراجع.")) {
-        archivedProjects.splice(idx, 1);
-        saveArchive();
-        renderArchive();
-    }
+function permDelArch(i){
+  if (!window.confirm("حذف نهائي؟ لا يمكن التراجع.")) return;
+  archived.splice(i, 1); saveArch(); renderArchive();
 }
 
 function importJ(){
   try {
     const p = JSON.parse($("impText").value);
     if (!Array.isArray(p) || !p[0] || !p[0].items) throw 0;
-    projects = p; cur = 0; items = p[0].items;
+    p.forEach(x => {x.brief = x.brief || ""; projects.push(x)});
+    cur = projects.length - p.length; items = projects[cur].items;
     $("impText").value = ""; closeM("imp");
-    save(); syncBrief(); render(); toast("✅ تم الاستيراد");
+    save(); syncBrief(); render(); toast("✅ تمت إضافة المشاريع المستوردة");
   } catch (e) {toast("تأكد من صحة صيغة JSON أولًا")}
 }
 
@@ -589,6 +445,40 @@ function stats(){
   return {avg, done};
 }
 
+function renderChips(){
+  const p = projects[cur];
+  $("chips").innerHTML = STAGES.filter(s => s.k !== "qa").map(s => {
+    let c = "", t = "○";
+    if (runningStage === s.k) {c = "run"; t = "⏳"}
+    else if (failedStage === s.k) {c = "fail"; t = "❌"}
+    else if (lastOf(p, s.k)) {c = "done"; t = "✓"}
+    return `<button class="chip ${c}" onclick="setF('${s.k}')">${t} ${esc(s.n.replace(/^\S+\s/, ""))}</button>`;
+  }).join("");
+}
+
+function itemHTML(it){
+  const rVal = numRate(it.rating), v = LV[lvl(rVal)];
+  const toQ = (it.stage === "visual" || it.stage === "audio" || it.stage === "video") ? `<button class="b1" onclick="toQueue(${it.i})">🏭 للقائمة</button>` : "";
+  return `<div class="item">
+    <div class="row" style="justify-content:space-between">
+      <span class="row">
+        <span class="lv ${v[1]}">${v[0]}</span>
+        <label>التقييم <input type="number" min="0" max="10" step="0.5" value="${rVal}" style="width:70px" onchange="setRate(${it.i},this.value)"></label>
+        <small style="color:var(--mu)">🕒 ${esc(it.time || "")}</small>
+      </span>
+      <span class="row">
+        ${it.stage === "qa" ? "" : `<button class="b3" onclick="rateIt(${it.i})">⚖️ قيّم</button>`}
+        <button class="b2" onclick="copyBrief(${it.i})">🎯 للوكيل التالي</button>
+        <button class="b1" onclick="copy(clean(items[${it.i}].text))">📋 نسخ</button>
+        ${toQ}
+        <button class="b4" onclick="del(${it.i})">🗑️</button>
+      </span>
+    </div>
+    ${fmt(it.text)}
+    <div class="rule"><strong>قاعدة المستوى:</strong> ${esc(ruleFor(it.stage, rVal))}</div>
+  </div>`;
+}
+
 function render(){
   fillP();
   const nx = STAGES.find(s => !items.some(i => i.stage === s.k));
@@ -602,50 +492,36 @@ function render(){
      <div class="small">المراحل المنجزة ${done}/${STAGES.length} • متوسط التقييم ${avg === null ? "—" : avg.toFixed(1)}/10 (بدون المراجعة)${qa ? ` • آخر تقييم مراجعة ${numRate(qa.rating)}/10` : ""}</div>
      ${nx ? `<div class="guide">➡️ الخطوة التالية: <strong>${esc(nx.n)}</strong></div>` : `<div class="guide">✅ كل المراحل لها مخرجات</div>`}`;
 
+  renderChips();
+
   $("pills").innerHTML = [["ALL","الكل"]].concat(STAGES.map(s => [s.k, s.n]))
     .map(([k,n]) => `<button class="pill ${filter===k?"on":""}" onclick="setF('${k}')">${esc(n)}</button>`).join("");
 
   const q = $("q").value.trim().toLowerCase();
   let h = "";
-
   STAGES.forEach(s => {
     if (filter !== "ALL" && filter !== s.k) return;
     const list = items.map((it,i) => ({...it, i}))
       .filter(it => it.stage === s.k && (!q || String(it.text || "").toLowerCase().includes(q)));
     if (q && !list.length) return;
 
-    h += `<div class="card"><div class="row" style="justify-content:space-between"><span><strong>${esc(s.n)}</strong> <span class="lv l3">${list.length}</span></span><button class="b2" onclick="runStage('${s.k}')">${s.k==="qa" ? "⚖️ قيّم آخر مخرج" : "🤖 نفّذ بالذكاء الاصطناعي"}</button></div><div class="guide">${esc(s.g)}</div>`;
+    h += `<div class="card"><div class="row" style="justify-content:space-between"><span><strong>${esc(s.n)}</strong> <span class="lv l3">${list.length}</span></span><button class="b2" onclick="runStage('${s.k}')">${s.k==="qa" ? "⚖️ قيّم آخر مخرج" : "🤖 نفّذ هذه المرحلة"}</button></div><div class="guide">${esc(s.g)}</div>`;
     if (!list.length) h += `<p class="small">لا توجد عناصر بعد.</p>`;
-
-    list.forEach(it => {
-      const rVal = numRate(it.rating);
-      const v = LV[lvl(rVal)];
-      h += `<div class="item">
-        <div class="row" style="justify-content:space-between">
-          <span class="row">
-            <span class="lv ${v[1]}">${v[0]}</span>
-            <label>التقييم <input type="number" min="0" max="10" step="0.5" value="${rVal}" style="width:70px" onchange="setRate(${it.i},this.value)"></label>
-            <small style="color:var(--mu)">🕒 ${esc(it.time || "")}</small>
-          </span>
-          <span class="row">
-            ${it.stage === "qa" ? "" : `<button class="b3" onclick="rateIt(${it.i})">⚖️ قيّم</button>`}
-            <button class="b2" onclick="copyBrief(${it.i})">🎯 للوكيل التالي</button>
-            <button class="b1" onclick="copy(clean(items[${it.i}].text))">📋 نسخ</button>
-            <button class="b4" onclick="del(${it.i})">🗑️</button>
-          </span>
-        </div>
-        ${fmt(it.text)}
-        <div class="rule"><strong>قاعدة المستوى:</strong> ${esc(ruleFor(it.stage, rVal))}</div>
-      </div>`;
-    });
+    else {
+      h += itemHTML(list[list.length - 1]);
+      const older = list.slice(0, -1).reverse();
+      if (older.length) h += `<details class="old"><summary>نسخ أقدم (${older.length})</summary>${older.map(itemHTML).join("")}</details>`;
+    }
     h += "</div>";
   });
-
   $("list").innerHTML = h || `<div class="card">لا نتائج مطابقة.</div>`;
+  refreshRetry();
 }
 
 function setF(k){filter = k; render()}
-function setRate(i, v){items[i].rating = numRate(v); save(); render()} function del(i){
+function setRate(i, v){items[i].rating = numRate(v); save(); render()}
+
+function del(i){
   const it = items[i];
   if (!it) return;
   if (confirmSet.has(it)) {confirmSet.delete(it); items.splice(i, 1); save(); render(); return}
@@ -664,7 +540,7 @@ function addItem(){
 
 function resetAll(){
   if (!window._rc) {window._rc = 1; toast("اضغط مرة أخرى لمسح كل شيء"); setTimeout(()=>{window._rc = 0}, 2500); return}
-  try {localStorage.removeItem("prod_v4")} catch (e) {}
+  lsDel("prod_v4"); lsDel(RUNK);
   location.reload();
 }
 
@@ -672,7 +548,7 @@ function renderStats(){
   const stg = {};
   let h = "";
   projects.forEach(p => {
-    const pi = Array.isArray(p.items) ? p.items : [];
+    const pi = p.items;
     const r = pi.filter(i => i.stage !== "qa");
     const a = r.length ? r.reduce((s,i) => s + numRate(i.rating), 0) / r.length : null;
     h += `<div class="card"><strong>${esc(p.name)}</strong><div class="bar"><i style="width:${(a || 0) * 10}%"></i></div><small>${a === null ? "—" : a.toFixed(1)}/10 • ${pi.length} مخرجات</small></div>`;
@@ -738,58 +614,13 @@ function toggleTheme(){
   r.dataset.theme = dark ? "light" : "dark";
 }
 
-// --- Language Toggle ---
-function toggleLang() {
-    isArabic = !isArabic;
-    const lang = isArabic ? 'ar' : 'en';
-    const dir = isArabic ? 'rtl' : 'ltr';
-    
-    document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
-    
-    // Update static texts
-    const t = TXT[lang];
-    document.querySelector('.top h1').textContent = t.title;
-    document.querySelector('button[onclick="openM(\'rev\')"]').textContent = t.review;
-    document.querySelector('button[onclick="openM(\'rules\')"]').textContent = t.rules;
-    document.querySelector('button[onclick="openM(\'st\')"]').textContent = t.stats;
-    document.querySelector('button[onclick="openM(\'arch\')"]').textContent = t.archive;
-    document.querySelector('button[onclick="copyAll()"]').textContent = t.copyProj;
-    
-    document.querySelector('.card strong').textContent = t.aiConnect;
-    $("apiKey").placeholder = t.apiKeyPh;
-    $("model").placeholder = t.modelPh;
-    document.querySelectorAll('button')[3].textContent = t.save; // Save Key
-    document.querySelectorAll('button')[4].textContent = t.toggle; // Toggle Key
-    document.querySelectorAll('button')[5].textContent = t.clearKey; // Clear Key
-    
-    document.querySelectorAll('.small')[3].textContent = t.memory; // Memory label
-    $("memory").placeholder = t.memPh;
-    $("btnMem").textContent = t.saveMem;
-    
-    $("pName").placeholder = t.newProjPh;
-    document.querySelectorAll('button')[7].textContent = t.addProj;
-    document.querySelectorAll('button')[8].textContent = t.backup;
-    document.querySelectorAll('button')[9].textContent = t.import;
-    document.querySelectorAll('button')[10].textContent = t.delProj;
-    
-    document.querySelectorAll('.card strong')[1].textContent = t.task;
-    $("brief").placeholder = t.taskPh;
-    $("btnPipe").textContent = t.runFull;
-    $("btnResume").textContent = t.resume;
-    $("btnStop").textContent = t.stop;
-    document.querySelector('label').childNodes[1].textContent = t.autoRate;
-    
-    document.querySelector('h3').textContent = t.addManual;
-    document.querySelectorAll('button')[13].textContent = t.saveOut;
-    document.querySelectorAll('button')[14].textContent = t.resetData;
-    $("q").placeholder = t.searchPh;
-    
-    // Re-render dynamic parts
-    render();
-}
-
-/* ---------- المزوّد والمفتاح ---------- */
+function switchTab(t){
+  ["production","factory"].forEach(x => {
+    $("tab-" + x).classList.toggle("active", x === t);
+    $("tb-" + x).classList.toggle("active", x === t);
+  });
+  if (t === "factory") renderQueue();
+}/* ---------- المزوّد والمفتاح ---------- */
 const prov = () => $("provider").value || "gemini";
 function keyStatus(m, err){const s = $("keyStatus"); s.textContent = m || ""; s.className = "small" + (err ? " err" : "")}
 function setAI(m, err){const s = $("aiStatus"); s.textContent = m || ""; s.className = "small" + (err ? " err" : "")}
@@ -885,7 +716,6 @@ function parseRating(t, def){
   const m = s.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
   return m ? numRate(m[1].replace(",", ".")) : def;
 }
-function lastOf(p, k){return p.items.filter(i => i.stage === k).slice(-1)[0]}
 
 function ctxFor(p, k){
   let c = "مهمة المشروع:\n" + (p.brief || p.name);
@@ -930,17 +760,81 @@ function rateObj(p, it){
   });
 }
 
-function ui(){$("btnPipe").disabled = busy; $("btnResume").disabled = busy; $("btnStop").disabled = !busy}
+function setRun(on){on ? lsSet(RUNK, "1") : lsDel(RUNK)}
+
+function refreshRetry(){
+  const b = $("btnRetry");
+  if (!b) return;
+  const unfinished = lsGet(RUNK) === "1" && !busy;
+  b.style.display = unfinished ? "inline-block" : "none";
+  if (unfinished) {
+    const nx = STAGES.find(s => s.k !== "qa" && !lastOf(projects[cur], s.k));
+    b.textContent = "🔁 أعد الاستكمال" + (nx ? " من: " + nx.n.replace(/^\S+\s/, "") : "");
+  }
+}
+
+function ui(){
+  $("btnPipe").disabled = busy; $("btnRedo").disabled = busy; $("btnStop").disabled = !busy;
+  refreshRetry();
+}
 
 function guard(fn){
   if (busy) {toast("انتظر انتهاء العملية الحالية"); return}
   busy = true; stopFlag = false; ui();
   Promise.resolve().then(fn)
     .catch(e => setAI("❌ " + e.message, true))
-    .then(() => {busy = false; ui()});
+    .then(() => {busy = false; runningStage = null; ui(); render()});
 }
 
 function stopRun(){stopFlag = true; setAI("جارٍ الإيقاف بعد الخطوة الحالية...")}
+
+async function countdown(sec, msg){
+  for (let s = sec; s > 0; s--) {
+    if (stopFlag) return;
+    setAI(msg + " — إعادة تلقائية بعد " + s + " ثانية (اضغط إيقاف للإلغاء)", true);
+    await new Promise(r => setTimeout(r, 1000));
+  }
+}
+
+async function pipelineRun(all){
+  const p = projects[cur];
+  if (!(p.brief || "").trim()) {toast("اكتب مهمة المشروع أولًا"); return}
+  setRun(true); failedStage = null;
+  const auto = $("autoRate").checked, autoRes = $("autoRes").checked;
+  let ran = 0;
+  for (const s of STAGES) {
+    if (s.k === "qa") continue;
+    if (stopFlag) {setAI("⏹ تم الإيقاف. اضغط «أعد الاستكمال» للمتابعة."); return}
+    if (!all && lastOf(p, s.k)) continue;
+    let it = null, tries = 0;
+    while (!it) {
+      if (stopFlag) {setAI("⏹ تم الإيقاف. اضغط «أعد الاستكمال» للمتابعة."); return}
+      try {
+        runningStage = s.k; render();
+        it = await execStage(p, s.k);
+      } catch (e) {
+        runningStage = null; failedStage = s.k; render();
+        tries++;
+        if (!autoRes || tries > 3 || stopFlag) throw e;
+        await countdown(60, "❌ " + s.n + " فشلت (" + String(e.message).slice(0, 60) + ")");
+      }
+    }
+    runningStage = null; failedStage = null; ran++;
+    if (auto && !stopFlag) {
+      try {await rateObj(p, it)} catch (e) {setAI("⚠️ تعذّر التقييم: " + e.message, true)}
+    }
+  }
+  setRun(false);
+  setAI(ran ? "✓ اكتمل خط الإنتاج." : "✓ كل المراحل منجزة، لا شيء للاستكمال.");
+}
+
+function runPipeline(){guard(() => pipelineRun(false))}
+
+function redoAll(){
+  if (!window._rd) {window._rd = 1; toast("اضغط مرة أخرى لإعادة كل المراحل من الصفر"); setTimeout(()=>{window._rd = 0}, 2500); return}
+  window._rd = 0;
+  guard(() => pipelineRun(true));
+}
 
 function runStage(k){
   guard(() => {
@@ -951,6 +845,7 @@ function runStage(k){
       return rateObj(p, last);
     }
     if (!(p.brief || "").trim()) {toast("اكتب مهمة المشروع أولًا"); return}
+    runningStage = k; render();
     return execStage(p, k);
   });
 }
@@ -963,26 +858,74 @@ function rateIt(i){
   });
 }
 
-function runPipeline(resume){
-  guard(async () => {
-    const p = projects[cur];
-    if (!(p.brief || "").trim()) {toast("اكتب مهمة المشروع أولًا"); return}
-    const auto = $("autoRate").checked;
-    let ran = 0;
-    for (const s of STAGES) {
-      if (s.k === "qa") continue;
-      if (stopFlag) {setAI("⏹ تم الإيقاف. اضغط «استكمل» للمتابعة."); return}
-      if (resume === true && lastOf(p, s.k)) continue;
-      const it = await execStage(p, s.k);
-      ran++;
-      if (auto && !stopFlag) await rateObj(p, it);
-    }
-    setAI(ran ? "✓ اكتمل خط الإنتاج." : "✓ كل المراحل منجزة، لا شيء للاستكمال.");
+/* ---------- قائمة التوليد ---------- */
+function splitScenes(t){
+  const lines = clean(t).split("\n");
+  const isHead = l => /^\s*(المشهد|مشهد|scene|shot)/i.test(l);
+  const parts = [];
+  let buf = [];
+  lines.forEach(l => {
+    if (isHead(l) && buf.join("").trim()) {parts.push(buf.join("\n").trim()); buf = []}
+    buf.push(l);
   });
+  if (buf.join("").trim()) parts.push(buf.join("\n").trim());
+  const sc = parts.filter(x => isHead(x.split("\n")[0]));
+  return sc.length > 1 ? sc : [clean(t).trim()];
 }
 
-// Start App
-init();
+function toQueue(i){
+  const it = items[i];
+  if (!it) return;
+  const parts = splitScenes(it.text);
+  parts.forEach((t, n) => queue.push({
+    id: Date.now().toString(36) + n + Math.random().toString(36).slice(2, 6),
+    stage: it.stage, project: projects[cur].name,
+    label: parts.length > 1 ? ("مشهد " + (n + 1)) : "",
+    prompt: t, done: false, link: ""
+  }));
+  saveQ(); renderQueue();
+  toast("✅ أُضيف " + parts.length + " عنصر لقائمة التوليد");
+}
+
+function renderQueue(){
+  const left = queue.filter(q => !q.done).length;
+  $("qCount").textContent = left + " / " + queue.length;
+  $("queueList").innerHTML = queue.length ? queue.map((q, i) => `<div class="q-item ${q.done ? "done" : ""}">
+    <div class="row" style="justify-content:space-between">
+      <span><strong>${esc(sName(q.stage))}</strong> ${q.label ? `<span class="lv l3">${esc(q.label)}</span>` : ""} <small class="small">${esc(q.project || "")}</small></span>
+      <span class="small">${esc(TOOL[q.stage] || "")}</span>
+    </div>
+    <pre style="max-height:150px;overflow:auto">${esc(q.prompt)}</pre>
+    <div class="row">
+      <button class="b1" onclick="qCopy(${i})">📋 انسخ</button>
+      ${TOOLURL[q.stage] ? `<a class="btnlink" href="${TOOLURL[q.stage]}" target="_blank" rel="noopener">🔗 افتح الأداة</a>` : ""}
+      <button class="b3" onclick="qDone(${i})">${q.done ? "↩️ إلغاء الإنجاز" : "✅ تم"}</button>
+      <button class="b4" onclick="qDel(${i})">✕</button>
+    </div>
+    <input style="width:100%;margin-top:8px" placeholder="ملاحظة أو رابط الناتج (اختياري)" value="${esc(q.link || "")}" onchange="qLink(${i},this.value)">
+  </div>`).join("") : `<p class="small">القائمة فارغة.</p>`;
+}
+function qCopy(i){copy(queue[i].prompt)}
+function qDone(i){queue[i].done = !queue[i].done; saveQ(); renderQueue()}
+function qDel(i){queue.splice(i, 1); saveQ(); renderQueue()}
+function qLink(i, v){queue[i].link = v; saveQ()}
+function qClearDone(){queue = queue.filter(q => !q.done); saveQ(); renderQueue(); toast("تم مسح المنجزة")}
+
+/* ---------- تهيئة ---------- */
+$("provider").value = lsGet(KP) || "gemini";
+loadProv();
+$("memory").value = lsGet(KM) || "";
+const savedOpts = jget(OPTK, null);
+if (savedOpts) {$("autoRate").checked = !!savedOpts.a; $("autoRes").checked = savedOpts.r !== false}
+const stageOpts = STAGES.map(s => `<option value="${s.k}">${s.n}</option>`).join("");
+$("nStage").innerHTML = stageOpts;
+$("rStage").innerHTML = stageOpts;
+$("nStage").value = "script";
+if (!lsGet(keyName(prov()))) $("aiBox").open = true;
+syncBrief();
+render();
+renderQueue();
+if (lsGet(RUNK) === "1") setAI("⚠️ التشغيل السابق توقف قبل الاكتمال. اضغط «أعد الاستكمال» لإكمال الناقص فقط.", true);
 </script>
 </body>
 </html>
