@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>غرفة عمليات الإنتاج v4</title>
+<title>غرفة عمليات الإنتاج v4.1</title>
 <style>
 :root{--bg:#f1f5f9;--sf:#fff;--sf2:#e2e8f0;--bd:#cbd5e1;--pr:#0369a1;--gold:#b45309;--ok:#047857;--pu:#7e22ce;--dn:#b91c1c;--tx:#0f172a;--mu:#475569;--l1:#b91c1c;--l2:#b45309;--l3:#0369a1;--l4:#047857;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -40,7 +40,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
 </head>
 <body>
 <div class="top">
-  <h1>⚖️ غرفة عمليات الإنتاج v4</h1>
+  <h1>⚖️ غرفة عمليات الإنتاج v4.1</h1>
   <div class="row">
     <button class="b2" onclick="openM('rev')">⚖️ وكيل المراجعة</button>
     <button class="b3" onclick="openM('rules')">⚡ قواعد المستويات</button>
@@ -50,7 +50,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
   </div>
 </div>
 <div class="wrap">
-  <div class="card row"><select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select><input id="pName" class="grow" placeholder="اسم مشروع جديد"><select id="pTpl" aria-label="قالب"><option value="">بدون قالب</option><option value="cartoon">قالب: كرتوني كوميدي</option><option value="docu">قالب: تراثي وثائقي</option><option value="edu">قالب: تعليمي</option><option value="ad">قالب: إعلان</option></select><button class="b1" onclick="addP()">➕ مشروع</button><button onclick="copy(JSON.stringify(projects))">💾 نسخ احتياطي</button><button onclick="importJ()">📥 استيراد</button><button class="b4" onclick="delP()">🗑️ حذف المشروع</button></div>
+  <div class="card row"><select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select><input id="pName" class="grow" placeholder="اسم مشروع جديد"><select id="pTpl" aria-label="قالب"><option value="">بدون قالب</option><option value="cartoon">قالب: كرتوني كوميدي</option><option value="docu">قالب: تراثي وثائقي</option><option value="edu">قالب: تعليمي</option><option value="ad">قالب: إعلان</option></select><button class="b1" onclick="addP()">➕ مشروع</button><button onclick="copy(JSON.stringify(projects))">💾 نسخ احتياطي</button><button onclick="openM('imp')">📥 استيراد</button><button class="b4" onclick="delP()">🗑️ حذف المشروع</button></div>
   <div class="card" id="head"></div>
   <div class="pills" id="pills"></div>
   <input id="q" class="grow" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في المخرجات..." oninput="render()">
@@ -65,7 +65,7 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
     <div class="row" style="margin-top:8px"><button class="b1" onclick="addItem()">حفظ المخرج</button><button class="b4" onclick="resetAll()">🗑️ مسح كل البيانات</button></div>
   </div>
 </div>
-<div class="modal" id="rev"><div class="mbox">
+<div class="modal" id="rev" onclick="bgClose(event,'rev')"><div class="mbox">
   <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--pu)">⚖️ برومبت وكيل المراجعة والتقييم</h3><button class="b4" onclick="closeM('rev')">✕</button></div>
   <pre id="revText">أنت وكيل المراجعة والتقييم (QA & Leveling Agent). افحص أي مخرج من وكيل سابق وقيّمه بصرامة وموضوعية من 10.
 أخرج دائمًا:
@@ -74,12 +74,17 @@ pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding
 3. تعليمات مباشرة ومختصرة لكل وكيل تالٍ (الاسكريبت، الصوت، الصور، الفيديو، المونتاج) حسب المستوى.</pre>
   <button class="b1" onclick="copyEl('revText')">📋 نسخ البرومبت</button>
 </div></div>
-<div class="modal" id="rules"><div class="mbox">
+<div class="modal" id="rules" onclick="bgClose(event,'rules')"><div class="mbox">
   <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--gold)">⚡ قواعد المستويات</h3><button class="b4" onclick="closeM('rules')">✕</button></div>
   <select id="rStage" onchange="renderRules()" style="margin:10px 0"></select>
   <div id="rList"></div>
 </div></div>
-<div class="modal" id="st"><div class="mbox"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 إحصاءات المشاريع</h3><button class="b4" onclick="closeM('st')">✕</button></div><div id="stBody"></div></div></div>
+<div class="modal" id="st" onclick="bgClose(event,'st')"><div class="mbox"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 إحصاءات المشاريع</h3><button class="b4" onclick="closeM('st')">✕</button></div><div id="stBody"></div></div></div>
+<div class="modal" id="imp" onclick="bgClose(event,'imp')"><div class="mbox">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--pr)">📥 استيراد نسخة احتياطية JSON</h3><button class="b4" onclick="closeM('imp')">✕</button></div>
+  <textarea id="impText" placeholder="الصق نص النسخة الاحتياطية JSON هنا..." style="margin-top:10px"></textarea>
+  <div class="row" style="margin-top:8px"><button class="b1" onclick="importJ()">تأكيد الاستيراد</button></div>
+</div></div>
 <div id="toast"></div>
 <script>
 const STAGES=[
@@ -102,11 +107,12 @@ video:["رتّب تسلسل المشاهد والمدة لكل لقطة بشكل
 R.edit=R.video;
 const TPL={cartoon:"**خطة فيديو كرتوني كوميدي**\n* المدة 50 ثانية: 10 مشاهد × 5 ثوانٍ.\n* القياس عمودي 1080×1920 (9:16).\n* خطاف كوميدي في أول 3 ثوانٍ وقفلة مضحكة في المشهد الأخير.\n* المسار: توليد المشاهد ثم التحريك ثم التعليق الصوتي.",docu:"**خطة فيديو تراثي وثائقي قصير**\n* المدة 45–60 ثانية بقياس عمودي 1080×1920 (9:16).\n* خطاف قوي ثم 4–6 مشاهد ثم خاتمة مؤثرة.\n* تعليق صوتي واثق ولقطات سينمائية موحدة الهوية.",edu:"**خطة فيديو تعليمي سريع**\n* سؤال أو معلومة صادمة في أول 3 ثوانٍ.\n* ثلاث نقاط واضحة فقط، كل نقطة في مشهد.\n* خاتمة بدعوة للمتابعة، بقياس 1080×1920 (9:16).",ad:"**خطة إعلان قصير**\n* المدة 20–30 ثانية بقياس 1080×1920 (9:16).\n* مشكلة ثم حل ثم دعوة لاتخاذ إجراء.\n* لقطة المنتج واضحة في أول 3 ثوانٍ."};
 const GEN=["أعد بناء المخرج بوضوح.","ارفع القوة وأزل العادي.","اصقل التفاصيل والإيقاع.","ثبّت المستوى وانتقل للتنفيذ."];
+const numRate=s=>{const n=parseFloat(s);return isNaN(n)?0:Math.max(0,Math.min(10,n))};
 const ruleFor=(k,s)=>(R[k]||GEN)[lvl(s)-1];
 function lvl(s){s=parseFloat(s);return isNaN(s)?2:s<5?1:s<7?2:s<9?3:4}
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const sName=k=>(STAGES.find(s=>s.k===k)||{}).n||k;
-const clean=t=>t.replace(/<br\s*\/?>/gi,"\n").replace(/\*\*/g,"");
+const clean=t=>String(t||"").replace(/<br\s*\/?>/gi,"\n").replace(/\*\*/g,"");
 
 let projects=[{name:"مشروع #1 — الدحة السعودية",items:[
 {stage:"research",time:"06:47",rating:7.5,text:"**زاوية التميز: لماذا الدحة السعودية ليست عرضًا عاديًا؟**\n* فن عريق يجمع الهيبة ووحدة الصف والتصفيق الإيقاعي المتصاعد والارتجال الشعري.\n* يبرز قوة الحضور العربي وأصالته."},
@@ -122,7 +128,7 @@ function fillP(){document.getElementById("pSel").innerHTML=projects.map((p,i)=>`
 function setP(i){cur=+i;items=projects[cur].items;filter="ALL";render()}
 function addP(){const n=document.getElementById("pName").value.trim();if(!n){toast("اكتب اسم المشروع");return}const tp=TPL[document.getElementById("pTpl").value];projects.push({name:n,items:tp?[{stage:"manager",time:"",rating:7,text:tp}]:[]});document.getElementById("pName").value="";cur=projects.length-1;items=projects[cur].items;save();render()}
 function delP(){if(projects.length<2){toast("لا يمكن حذف المشروع الوحيد");return}if(!window._dp){window._dp=1;toast("اضغط مرة أخرى لحذف المشروع");setTimeout(()=>window._dp=0,2500);return}window._dp=0;projects.splice(cur,1);cur=0;items=projects[0].items;save();render()}
-function importJ(){try{const p=JSON.parse(document.getElementById("nText").value);if(!Array.isArray(p)||!p[0]||!p[0].items)throw 0;projects=p;cur=0;items=p[0].items;document.getElementById("nText").value="";save();render();toast("✅ تم الاستيراد")}catch(e){toast("الصق النسخة الاحتياطية في مربع الإضافة أولًا")}}
+function importJ(){try{const p=JSON.parse(document.getElementById("impText").value);if(!Array.isArray(p)||!p[0]||!p[0].items)throw 0;projects=p;cur=0;items=p[0].items;document.getElementById("impText").value="";closeM("imp");save();render();toast("✅ تم الاستيراد")}catch(e){toast("تأكد من صحة صيغة JSON أولًا")}}
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",1800)}
 function copy(txt){
   const done=()=>toast("✅ تم النسخ");
@@ -133,7 +139,7 @@ function copyEl(id){copy(document.getElementById(id).innerText)}
 function fmt(raw){
   let h="",ul=false;const fl=()=>{if(ul){h+="</ul>";ul=false}};
   const b=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
-  for(const l of raw.replace(/<br\s*\/?>/gi,"\n").split("\n")){
+  for(const l of String(raw||"").replace(/<br\s*\/?>/gi,"\n").split("\n")){
     const t=l.trim();if(!t){fl();continue}
     if(/^\*\*[^*]+\*\*$/.test(t)){fl();h+="<h4>"+esc(t.replace(/\*\*/g,""))+"</h4>"}
     else if(/^[*\-•]\s+/.test(t)){if(!ul){h+="<ul>";ul=true}h+="<li>"+b(t.replace(/^[*\-•]\s+/,""))+"</li>"}
@@ -143,7 +149,7 @@ function fmt(raw){
 }
 function stats(){
   const r=items.filter(i=>i.stage!=="qa");
-  const avg=r.length?r.reduce((a,i)=>a+i.rating,0)/r.length:null;
+  const avg=r.length?r.reduce((a,i)=>a+numRate(i.rating),0)/r.length:null;
   const done=new Set(items.map(i=>i.stage)).size;
   return{avg,done};
 }
@@ -154,53 +160,55 @@ function render(){
   document.getElementById("head").innerHTML=
    `<div class="row" style="justify-content:space-between"><strong>📁 ${esc(projects[cur].name)}</strong>${L?`<span class="lv ${L[1]}">${L[0]}</span>`:""}</div>
     <div class="bar"><i style="width:${done/STAGES.length*100}%"></i></div>
-    <div style="color:var(--mu);font-size:.88rem">المراحل المنجزة ${done}/${STAGES.length} • متوسط التقييم ${avg===null?"—":avg.toFixed(1)}/10 (بدون المراجعة)${qa?` • آخر تقييم مراجعة ${qa.rating}/10`:""}</div>${nx?`<div class="guide">➡️ الخطوة التالية: <strong>${nx.n}</strong></div>`:`<div class="guide">✅ كل المراحل لها مخرجات</div>`}`;
+    <div style="color:var(--mu);font-size:.88rem">المراحل المنجزة ${done}/${STAGES.length} • متوسط التقييم ${avg===null?"—":avg.toFixed(1)}/10 (بدون المراجعة)${qa?` • آخر تقييم مراجعة ${numRate(qa.rating)}/10`:""}</div>${nx?`<div class="guide">➡️ الخطوة التالية: <strong>${esc(nx.n)}</strong></div>`:`<div class="guide">✅ كل المراحل لها مخرجات</div>`}`;
   document.getElementById("pills").innerHTML=[["ALL","الكل"]].concat(STAGES.map(s=>[s.k,s.n.split(" ")[0]+" "+s.n.split(" ").slice(1).join(" ")])).map(([k,n])=>`<button class="pill ${filter===k?"on":""}" onclick="setF('${k}')">${esc(n)}</button>`).join("");
   const q=document.getElementById("q").value.trim().toLowerCase();
   let h="";
   STAGES.forEach(s=>{
     if(filter!=="ALL"&&filter!==s.k)return;
-    const list=items.map((it,i)=>({...it,i})).filter(it=>it.stage===s.k&&(!q||it.text.toLowerCase().includes(q)));
+    const list=items.map((it,i)=>({...it,i})).filter(it=>it.stage===s.k&&(!q||String(it.text||"").toLowerCase().includes(q)));
     if(q&&!list.length)return;
-    h+=`<div class="card"><strong>${s.n}</strong> <span class="lv l3">${list.length}</span><div class="guide">${esc(s.g)}</div>`;
+    h+=`<div class="card"><strong>${esc(s.n)}</strong> <span class="lv l3">${list.length}</span><div class="guide">${esc(s.g)}</div>`;
     if(!list.length)h+=`<p style="color:var(--mu);font-size:.9rem">لا توجد عناصر بعد.</p>`;
-    list.forEach(it=>{const v=LV[lvl(it.rating)];
+    list.forEach(it=>{const rVal=numRate(it.rating);const v=LV[lvl(rVal)];
       h+=`<div class="item"><div class="row" style="justify-content:space-between">
-        <span class="row"><span class="lv ${v[1]}">${v[0]}</span><label>التقييم <input type="number" min="0" max="10" step="0.5" value="${it.rating}" style="width:70px" onchange="setRate(${it.i},this.value)"></label><small style="color:var(--mu)">🕒 ${esc(it.time||"")}</small></span>
+        <span class="row"><span class="lv ${v[1]}">${v[0]}</span><label>التقييم <input type="number" min="0" max="10" step="0.5" value="${rVal}" style="width:70px" onchange="setRate(${it.i},this.value)"></label><small style="color:var(--mu)">🕒 ${esc(it.time||"")}</small></span>
         <span class="row"><button class="b2" onclick="copyBrief(${it.i})">🎯 للوكيل التالي</button><button class="b1" onclick="copy(clean(items[${it.i}].text))">📋 نسخ</button><button class="b4" onclick="del(${it.i})">🗑️</button></span></div>
-        ${fmt(it.text)}<div class="rule"><strong>قاعدة المستوى:</strong> ${esc(ruleFor(it.stage,it.rating))}</div></div>`});
+        ${fmt(it.text)}<div class="rule"><strong>قاعدة المستوى:</strong> ${esc(ruleFor(it.stage,rVal))}</div></div>`});
     h+="</div>";
   });
   document.getElementById("list").innerHTML=h||`<div class="card">لا نتائج مطابقة.</div>`;
 }
 function setF(k){filter=k;render()}
-function setRate(i,v){items[i].rating=Math.max(0,Math.min(10,parseFloat(v)||0));save();render()}
+function setRate(i,v){items[i].rating=numRate(v);save();render()}
 function del(i){if(items[i]&&items[i]._c){items.splice(i,1);save();render();return}items[i]._c=1;toast("اضغط 🗑️ مرة أخرى للحذف");setTimeout(()=>{if(items[i])delete items[i]._c},2500)}
 function addItem(){
   const t=document.getElementById("nText").value.trim();if(!t){toast("اكتب المخرج أولًا");return}
   const d=new Date();
-  items.push({stage:document.getElementById("nStage").value,time:d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"}),rating:Math.max(0,Math.min(10,parseFloat(document.getElementById("nRate").value)||0)),text:t});
+  items.push({stage:document.getElementById("nStage").value,time:d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"}),rating:numRate(document.getElementById("nRate").value),text:t});
   document.getElementById("nText").value="";save();render();toast("✅ تمت الإضافة")
 }
 function resetAll(){if(!window._rc){window._rc=1;toast("اضغط مرة أخرى لمسح كل شيء");setTimeout(()=>window._rc=0,2500);return}
   try{localStorage.removeItem("prod_v4")}catch(e){}location.reload()}
 function renderStats(){
   const stg={};let h="";
-  projects.forEach(p=>{const r=p.items.filter(i=>i.stage!=="qa");const a=r.length?r.reduce((s,i)=>s+i.rating,0)/r.length:null;
-    h+=`<div class="card"><strong>${esc(p.name)}</strong><div class="bar"><i style="width:${(a||0)*10}%"></i></div><small>${a===null?"—":a.toFixed(1)}/10 • ${p.items.length} مخرجات</small></div>`;
-    p.items.forEach(i=>{(stg[i.stage]=stg[i.stage]||[]).push(i.rating)})});
+  projects.forEach(p=>{const pItems=Array.isArray(p.items)?p.items:[];const r=pItems.filter(i=>i.stage!=="qa");const a=r.length?r.reduce((s,i)=>s+numRate(i.rating),0)/r.length:null;
+    h+=`<div class="card"><strong>${esc(p.name)}</strong><div class="bar"><i style="width:${(a||0)*10}%"></i></div><small>${a===null?"—":a.toFixed(1)}/10 • ${pItems.length} مخرجات</small></div>`;
+    pItems.forEach(i=>{(stg[i.stage]=stg[i.stage]||[]).push(numRate(i.rating))})});
   const avgOf=k=>stg[k].reduce((x,y)=>x+y,0)/stg[k].length;
-  h+=`<h4>متوسط كل مرحلة عبر المشاريع</h4>`+STAGES.filter(s=>stg[s.k]).map(s=>`<div>${s.n} — ${avgOf(s.k).toFixed(1)}/10<div class="bar"><i style="width:${avgOf(s.k)*10}%"></i></div></div>`).join("");
+  h+=`<h4>متوسط كل مرحلة عبر المشاريع</h4>`+STAGES.filter(s=>stg[s.k]).map(s=>`<div>${esc(s.n)} — ${avgOf(s.k).toFixed(1)}/10<div class="bar"><i style="width:${avgOf(s.k)*10}%"></i></div></div>`).join("");
   const w=STAGES.filter(s=>stg[s.k]&&s.k!=="qa").sort((a,b)=>avgOf(a.k)-avgOf(b.k))[0];
-  if(w)h+=`<div class="guide">⚠️ أضعف مرحلة: <strong>${w.n}</strong> (${avgOf(w.k).toFixed(1)}) — ركّز عليها أولًا.</div>`;
+  if(w)h+=`<div class="guide">⚠️ أضعف مرحلة: <strong>${esc(w.n)}</strong> (${avgOf(w.k).toFixed(1)}) — ركّز عليها أولًا.</div>`;
   document.getElementById("stBody").innerHTML=h}
-function copyBrief(i){const it=items[i],ix=STAGES.findIndex(s=>s.k===it.stage),nx=STAGES[ix+1]||STAGES[0];
-  copy(`أنت وكيل (${nx.n.replace(/^\S+\s/,"")}).\nمهمتك: ${nx.g}\nمستوى العمل: ${LV[lvl(it.rating)][0]}\nقاعدتك: ${ruleFor(nx.k,it.rating)}\n\nمخرج المرحلة السابقة (${sName(it.stage)}) وتقييمه ${it.rating}/10:\n${clean(it.text)}\n\nالمطلوب: نفّذ مهمتك بناءً على هذا المخرج بصيغة جاهزة للنسخ.`)}
+function copyBrief(i){const it=items[i],ix=STAGES.findIndex(s=>s.k===it.stage),nx=STAGES[ix+1]||STAGES[0];const rVal=numRate(it.rating);
+  copy(`أنت وكيل (${nx.n.replace(/^\S+\s/,"")}).\nمهمتك: ${nx.g}\nمستوى العمل: ${LV[lvl(rVal)][0]}\nقاعدتك: ${ruleFor(nx.k,rVal)}\n\nمخرج المرحلة السابقة (${sName(it.stage)}) وتقييمه ${rVal}/10:\n${clean(it.text)}\n\nالمطلوب: نفّذ مهمتك بناءً على هذا المخرج بصيغة جاهزة للنسخ.`)}
 function copyAll(){
   const{avg}=stats();
-  copy("=== "+projects[cur].name+" ===\nمتوسط التقييم: "+(avg===null?"—":avg.toFixed(1))+"/10\n\n"+items.map(it=>`--- [${sName(it.stage)} | ${it.rating}/10 | ${LV[lvl(it.rating)][0]}] ---\nالقاعدة: ${ruleFor(it.stage,it.rating)}\n${clean(it.text)}`).join("\n\n"))}
+  copy("=== "+projects[cur].name+" ===\nمتوسط التقييم: "+(avg===null?"—":avg.toFixed(1))+"/10\n\n"+items.map(it=>{const rVal=numRate(it.rating);return`--- [${sName(it.stage)} | ${rVal}/10 | ${LV[lvl(rVal)][0]}] ---\nالقاعدة: ${ruleFor(it.stage,rVal)}\n${clean(it.text)}`}).join("\n\n"))}
 function openM(id){document.getElementById(id).style.display="block";if(id==="rules")renderRules();if(id==="st")renderStats()}
 function closeM(id){document.getElementById(id).style.display="none"}
+function bgClose(e,id){if(e.target&&e.target.id===id)closeM(id)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["rev","rules","st","imp"].forEach(closeM)});
 function renderRules(){
   const k=document.getElementById("rStage").value,rs=R[k]||GEN;
   document.getElementById("rList").innerHTML=rs.map((r,n)=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="lv ${LV[n+1][1]}">${LV[n+1][0]}</span><button class="b1" onclick="copy(R[document.getElementById('rStage').value||'x']?R[document.getElementById('rStage').value][${n}]:GEN[${n}])">📋 نسخ</button></div><pre>${esc(r)}</pre></div>`).join("");
