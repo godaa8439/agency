@@ -1,222 +1,396 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>غرفة عمليات الإنتاج v4.1</title>
-<style>
-:root{--bg:#f1f5f9;--sf:#fff;--sf2:#e2e8f0;--bd:#cbd5e1;--pr:#0369a1;--gold:#b45309;--ok:#047857;--pu:#7e22ce;--dn:#b91c1c;--tx:#0f172a;--mu:#475569;--l1:#b91c1c;--l2:#b45309;--l3:#0369a1;--l4:#047857;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--sf:#111827;--sf2:#1e293b;--bd:#334155;--pr:#38bdf8;--gold:#f59e0b;--ok:#6ee7b7;--pu:#d8b4fe;--dn:#fca5a5;--tx:#f8fafc;--mu:#94a3b8;--l1:#fca5a5;--l2:#fcd34d;--l3:#7dd3fc;--l4:#6ee7b7}}
-:root[data-theme="dark"]{--bg:#0b1120;--sf:#111827;--sf2:#1e293b;--bd:#334155;--pr:#38bdf8;--gold:#f59e0b;--ok:#6ee7b7;--pu:#d8b4fe;--dn:#fca5a5;--tx:#f8fafc;--mu:#94a3b8;--l1:#fca5a5;--l2:#fcd34d;--l3:#7dd3fc;--l4:#6ee7b7}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:var(--bg);color:var(--tx);line-height:1.65}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.top h1{margin:0;font-size:1.05rem;color:var(--pr)}
-.wrap{max-width:1000px;margin:0 auto;padding:14px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grow{flex:1;min-width:150px}
-input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:9px 12px;border-radius:10px;font-size:16px;max-width:100%}
-textarea{width:100%;min-height:90px}
-button{border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer;background:var(--sf2);color:var(--tx)}
-.b1{background:var(--pr);color:var(--bg);border-color:var(--pr)}.b2{color:var(--pu)}.b3{color:var(--gold)}.b4{color:var(--dn)}
-.lv{display:inline-block;padding:2px 9px;border-radius:6px;font-size:.8rem;font-weight:700;border:1px solid currentColor}
-.l1{color:var(--l1)}.l2{color:var(--l2)}.l3{color:var(--l3)}.l4{color:var(--l4)}
-.bar{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--ok)}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.pill{white-space:nowrap}.pill.on{border-color:var(--pr);color:var(--pr)}
-.guide{border-right:4px solid var(--pr);padding:8px 12px;margin:8px 0;font-size:.9rem;color:var(--mu)}
-.item{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg)}
-.item h4{color:var(--gold);margin:8px 0 4px}.item p{margin:4px 0}.item ul{margin:4px 0;padding-right:20px}
-.rule{background:var(--sf2);border-radius:8px;padding:8px 10px;font-size:.86rem;margin-top:8px}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);padding:10px;border-radius:10px;font-size:.85rem}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;overflow-y:auto;padding:14px}
-.mbox{max-width:760px;margin:10px auto;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px}
-#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:700;display:none;z-index:30}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>غرفة عمليات الإنتاج v4</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --sf: #ffffff;
+      --sf2: #e2e8f0;
+      --bd: #cbd5e1;
+      --pr: #0369a1;
+      --gold: #b45309;
+      --ok: #047857;
+      --pu: #7e22ce;
+      --dn: #b91c1c;
+      --tx: #0f172a;
+      --mu: #475569;
+      --l1: #b91c1c;
+      --l2: #b45309;
+      --l3: #0369a1;
+      --l4: #047857;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --sf: #111827;
+        --sf2: #1e293b;
+        --bd: #334155;
+        --pr: #38bdf8;
+        --gold: #f59e0b;
+        --ok: #6ee7b7;
+        --pu: #d8b4fe;
+        --dn: #fca5a5;
+        --tx: #f8fafc;
+        --mu: #94a3b8;
+        --l1: #fca5a5;
+        --l2: #fcd34d;
+        --l3: #7dd3fc;
+        --l4: #6ee7b7;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --sf: #111827;
+      --sf2: #1e293b;
+      --bd: #334155;
+      --pr: #38bdf8;
+      --gold: #f59e0b;
+      --ok: #6ee7b7;
+      --pu: #d8b4fe;
+      --dn: #fca5a5;
+      --tx: #f8fafc;
+      --mu: #94a3b8;
+      --l1: #fca5a5;
+      --l2: #fcd34d;
+      --l3: #7dd3fc;
+      --l4: #6ee7b7;
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      line-height: 1.65;
+    }
+
+    .top {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: var(--sf);
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--pr);
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    input, select, textarea {
+      background: var(--bg);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      max-width: 100%;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+    }
+
+    button {
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--sf2);
+      color: var(--tx);
+    }
+
+    .b1 {
+      background: var(--pr);
+      color: var(--bg);
+      border-color: var(--pr);
+    }
+
+    .b2 {
+      color: var(--pu);
+    }
+
+    .b3 {
+      color: var(--gold);
+    }
+
+    .b4 {
+      color: var(--dn);
+    }
+
+    .lv {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+    }
+
+    .l1 { color: var(--l1); }
+    .l2 { color: var(--l2); }
+    .l3 { color: var(--l3); }
+    .l4 { color: var(--l4); }
+
+    .bar {
+      height: 8px;
+      background: var(--sf2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--ok);
+    }
+
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      white-space: nowrap;
+    }
+
+    .pill.on {
+      border-color: var(--pr);
+      color: var(--pr);
+    }
+
+    .guide {
+      border-right: 4px solid var(--pr);
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: .9rem;
+      color: var(--mu);
+    }
+
+    .item {
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: var(--bg);
+    }
+
+    .item h4 {
+      color: var(--gold);
+      margin: 8px 0 4px;
+    }
+
+    .item p {
+      margin: 4px 0;
+    }
+
+    .item ul {
+      margin: 4px 0;
+      padding-right: 20px;
+    }
+
+    .rule {
+      background: var(--sf2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: .86rem;
+      margin-top: 8px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: .85rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .7);
+      z-index: 20;
+      overflow-y: auto;
+      padding: 14px;
+    }
+
+    .mbox {
+      max-width: 760px;
+      margin: 10px auto;
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      display: none;
+      z-index: 30;
+    }
+  </style>
 </head>
 <body>
-<div class="top">
-  <h1>⚖️ غرفة عمليات الإنتاج v4.1</h1>
-  <div class="row">
-    <button class="b2" onclick="openM('rev')">⚖️ وكيل المراجعة</button>
-    <button class="b3" onclick="openM('rules')">⚡ قواعد المستويات</button>
-    <button onclick="openM('st')">📊 إحصاءات</button>
-    <button class="b1" onclick="copyAll()">📋 نسخ المشروع</button>
-    <button onclick="toggleTheme()">🌗</button>
-  </div>
-</div>
-<div class="wrap">
-  <div class="card row"><select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select><input id="pName" class="grow" placeholder="اسم مشروع جديد"><select id="pTpl" aria-label="قالب"><option value="">بدون قالب</option><option value="cartoon">قالب: كرتوني كوميدي</option><option value="docu">قالب: تراثي وثائقي</option><option value="edu">قالب: تعليمي</option><option value="ad">قالب: إعلان</option></select><button class="b1" onclick="addP()">➕ مشروع</button><button onclick="copy(JSON.stringify(projects))">💾 نسخ احتياطي</button><button onclick="openM('imp')">📥 استيراد</button><button class="b4" onclick="delP()">🗑️ حذف المشروع</button></div>
-  <div class="card" id="head"></div>
-  <div class="pills" id="pills"></div>
-  <input id="q" class="grow" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في المخرجات..." oninput="render()">
-  <div id="list"></div>
-  <div class="card">
-    <h3 style="margin-top:0">➕ إضافة مخرج جديد</h3>
-    <div class="row" style="margin-bottom:8px">
-      <select id="nStage" class="grow"></select>
-      <input id="nRate" type="number" min="0" max="10" step="0.5" value="7" style="width:90px" aria-label="التقييم">
+  <div class="top">
+    <h1>⚖️ غرفة عمليات الإنتاج v4</h1>
+    <div class="row">
+      <button class="b2" onclick="openM('rev')">⚖️ وكيل المراجعة</button>
+      <button class="b3" onclick="openM('rules')">⚡ قواعد المستويات</button>
+      <button onclick="openM('st')">📊 إحصاءات</button>
+      <button class="b1" onclick="copyAll()">📋 نسخ المشروع</button>
+      <button onclick="toggleTheme()">🌗</button>
     </div>
-    <textarea id="nText" placeholder="الصق مخرج الوكيل هنا..."></textarea>
-    <div class="row" style="margin-top:8px"><button class="b1" onclick="addItem()">حفظ المخرج</button><button class="b4" onclick="resetAll()">🗑️ مسح كل البيانات</button></div>
   </div>
-</div>
-<div class="modal" id="rev" onclick="bgClose(event,'rev')"><div class="mbox">
-  <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--pu)">⚖️ برومبت وكيل المراجعة والتقييم</h3><button class="b4" onclick="closeM('rev')">✕</button></div>
-  <pre id="revText">أنت وكيل المراجعة والتقييم (QA & Leveling Agent). افحص أي مخرج من وكيل سابق وقيّمه بصرامة وموضوعية من 10.
+
+  <div class="wrap">
+    <div class="card row">
+      <select id="pSel" class="grow" onchange="setP(this.value)" aria-label="المشروع"></select>
+      <input id="pName" class="grow" placeholder="اسم مشروع جديد">
+      <select id="pTpl" aria-label="قالب">
+        <option value="">بدون قالب</option>
+        <option value="cartoon">قالب: كرتوني كوميدي</option>
+        <option value="docu">قالب: تراثي وثائقي</option>
+        <option value="edu">قالب: تعليمي</option>
+        <option value="ad">قالب: إعلان</option>
+      </select>
+      <button class="b1" onclick="addP()">➕ مشروع</button>
+      <button onclick="copy(JSON.stringify(projects, null, 2))">💾 نسخ احتياطي</button>
+      <button onclick="openM('imp')">📥 استيراد</button>
+      <button class="b4" onclick="delP()">🗑️ حذف المشروع</button>
+    </div>
+
+    <div class="card" id="head"></div>
+    <div class="pills" id="pills"></div>
+    <input id="q" class="grow" style="width:100%;margin-bottom:12px" placeholder="🔍 ابحث في المخرجات..." oninput="render()">
+    <div id="list"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0">➕ إضافة مخرج جديد</h3>
+      <div class="row" style="margin-bottom:8px">
+        <select id="nStage" class="grow"></select>
+        <input id="nRate" type="number" min="0" max="10" step="0.5" value="7" style="width:90px" aria-label="التقييم">
+      </div>
+      <textarea id="nText" placeholder="الصق مخرج الوكيل هنا..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="b1" onclick="addItem()">حفظ المخرج</button>
+        <button class="b4" onclick="resetAll()">🗑️ مسح كل البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="rev" onclick="bgClose(event, 'rev')">
+    <div class="mbox">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0;color:var(--pu)">⚖️ برومبت وكيل المراجعة والتقييم</h3>
+        <button class="b4" onclick="closeM('rev')">✕</button>
+      </div>
+      <pre id="revText">أنت وكيل المراجعة والتقييم (QA & Leveling Agent). افحص أي مخرج من وكيل سابق وقيّمه بصرامة وموضوعية من 10.
 أخرج دائمًا:
 1. التقييم الرقمي (X/10) مع نقاط القوة والضعف: هل المحتوى عادي ومسطّح أم يبرز القوة والتميز الحقيقي؟
 2. المستوى: أقل من 5 ← مستوى 1 تأسيسي | 5 إلى 6.9 ← مستوى 2 تعزيز القوة | 7 إلى 8.9 ← مستوى 3 احترافي متقدم | 9 إلى 10 ← مستوى 4 النخبة.
 3. تعليمات مباشرة ومختصرة لكل وكيل تالٍ (الاسكريبت، الصوت، الصور، الفيديو، المونتاج) حسب المستوى.</pre>
-  <button class="b1" onclick="copyEl('revText')">📋 نسخ البرومبت</button>
-</div></div>
-<div class="modal" id="rules" onclick="bgClose(event,'rules')"><div class="mbox">
-  <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--gold)">⚡ قواعد المستويات</h3><button class="b4" onclick="closeM('rules')">✕</button></div>
-  <select id="rStage" onchange="renderRules()" style="margin:10px 0"></select>
-  <div id="rList"></div>
-</div></div>
-<div class="modal" id="st" onclick="bgClose(event,'st')"><div class="mbox"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 إحصاءات المشاريع</h3><button class="b4" onclick="closeM('st')">✕</button></div><div id="stBody"></div></div></div>
-<div class="modal" id="imp" onclick="bgClose(event,'imp')"><div class="mbox">
-  <div class="row" style="justify-content:space-between"><h3 style="margin:0;color:var(--pr)">📥 استيراد نسخة احتياطية JSON</h3><button class="b4" onclick="closeM('imp')">✕</button></div>
-  <textarea id="impText" placeholder="الصق نص النسخة الاحتياطية JSON هنا..." style="margin-top:10px"></textarea>
-  <div class="row" style="margin-top:8px"><button class="b1" onclick="importJ()">تأكيد الاستيراد</button></div>
-</div></div>
-<div id="toast"></div>
-<script>
-const STAGES=[
-{k:"manager",n:"1️⃣ المدير التنفيذي",g:"حدد هوية المشروع ووزّع المهام واعتمد مستوى كل وكيل."},
-{k:"research",n:"2️⃣ البحث وزاوية التميز",g:"استخرج حقائق عميقة وزاوية تميز تمنع المعلومات السطحية."},
-{k:"script",n:"3️⃣ الاسكريبت",g:"خطاف قوي في أول 3 ثوانٍ وأسلوب حماسي ثم أرسله للمراجعة."},
-{k:"visual",n:"4️⃣ الصور والبرومبتات",g:"وحّد الإضاءة والهوية والزوايا لتعكس عظمة المشهد."},
-{k:"audio",n:"5️⃣ الصوت والموسيقى",g:"اضبط النبرة والوقفات والمؤثرات دون إلقاء مسطّح."},
-{k:"video",n:"6️⃣ الفيديو والإخراج",g:"حدد حركة الكاميرا والزمن والانتقالات لكل لقطة."},
-{k:"edit",n:"7️⃣ المونتاج والنشر",g:"اجمع الطبقات وراجع مستويات الصوت وجهّز العنوان والوصف."},
-{k:"qa",n:"8️⃣ المراجعة والتقييم",g:"قيّم المخرج من 10 وحدد المستوى 1 إلى 4 للوكلاء التالين."}];
-const LV={1:["المستوى 1: تأسيسي (أقل من 5)","l1"],2:["المستوى 2: تعزيز القوة (5 – 6.9)","l2"],3:["المستوى 3: احترافي متقدم (7 – 8.9)","l3"],4:["المستوى 4: النخبة (9 – 10)","l4"]};
-const R={
-research:["اجمع معلومات موثقة وواضحة وأزل أي مغلوط أو مبهم.","ركّز على ما يجعل الموضوع استثنائيًا بدل المعلومات العامة المكررة.","استخرج تفاصيل تاريخية وثقافية وحسية دقيقة تخدم الاسكريبت والصوت والصور.","قدّم ملفًا بحثيًا مكثفًا بزاوية تميز نادرة ومقنعة."],
-script:["أعد الكتابة من الصفر بهيكل واضح وخطاف مباشر في أول 3 ثوانٍ.","استبدل العبارات الباردة بكلمات قوية ذات هيبة وحماس.","اضبط الإيقاع بين الجمل القصيرة والصور الذهنية وأضف [وقفة] و[تشديد].","احفظ الذروة وصقل الخاتمة لتترك أثرًا راسخًا."],
-visual:["أعد صياغة البرومبتات بوضوح: المشهد والبيئة والزاوية لكل لقطة.","استخدم زوايا منخفضة ولقطات واسعة تبرز الهيبة بدل اللقطات الساكنة.","وحّد الإضاءة والألوان والملابس عبر كل المشاهد.","برومبتات فائقة التفاصيل بإضاءة سينمائية جاهزة للتوليد."],
-audio:["أعد ضبط المسار: نبرة واضحة وسرعة مناسبة وفصل التعليق عن المؤثرات.","تخلّص من الإلقاء الإخباري؛ نبرة جهورية واثقة وإيقاع يعكس القوة.","صمّم تصاعدًا صوتيًا دقيقًا بوقفات محسوبة واضبط المستويات بالثانية.","إخراج صوتي سينمائي يوازن بين هيبة الكلمة وحرارة الإيقاع."],
-video:["رتّب تسلسل المشاهد والمدة لكل لقطة بشكل منطقي.","اربط الكاميرا والانتقالات بنقاط الحماس حتى لا يحدث فتور.","اضبط تزامن الصوت مع اللقطات وسرعة القطع الإيقاعي.","مونتاج نهائي متقن وعنوان ووصف جاهزان للنشر."]
-};
-R.edit=R.video;
-const TPL={cartoon:"**خطة فيديو كرتوني كوميدي**\n* المدة 50 ثانية: 10 مشاهد × 5 ثوانٍ.\n* القياس عمودي 1080×1920 (9:16).\n* خطاف كوميدي في أول 3 ثوانٍ وقفلة مضحكة في المشهد الأخير.\n* المسار: توليد المشاهد ثم التحريك ثم التعليق الصوتي.",docu:"**خطة فيديو تراثي وثائقي قصير**\n* المدة 45–60 ثانية بقياس عمودي 1080×1920 (9:16).\n* خطاف قوي ثم 4–6 مشاهد ثم خاتمة مؤثرة.\n* تعليق صوتي واثق ولقطات سينمائية موحدة الهوية.",edu:"**خطة فيديو تعليمي سريع**\n* سؤال أو معلومة صادمة في أول 3 ثوانٍ.\n* ثلاث نقاط واضحة فقط، كل نقطة في مشهد.\n* خاتمة بدعوة للمتابعة، بقياس 1080×1920 (9:16).",ad:"**خطة إعلان قصير**\n* المدة 20–30 ثانية بقياس 1080×1920 (9:16).\n* مشكلة ثم حل ثم دعوة لاتخاذ إجراء.\n* لقطة المنتج واضحة في أول 3 ثوانٍ."};
-const GEN=["أعد بناء المخرج بوضوح.","ارفع القوة وأزل العادي.","اصقل التفاصيل والإيقاع.","ثبّت المستوى وانتقل للتنفيذ."];
-const numRate=s=>{const n=parseFloat(s);return isNaN(n)?0:Math.max(0,Math.min(10,n))};
-const ruleFor=(k,s)=>(R[k]||GEN)[lvl(s)-1];
-function lvl(s){s=parseFloat(s);return isNaN(s)?2:s<5?1:s<7?2:s<9?3:4}
-const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const sName=k=>(STAGES.find(s=>s.k===k)||{}).n||k;
-const clean=t=>String(t||"").replace(/<br\s*\/?>/gi,"\n").replace(/\*\*/g,"");
+      <button class="b1" onclick="copyEl('revText')">📋 نسخ البرومبت</button>
+    </div>
+  </div>
 
-let projects=[{name:"مشروع #1 — الدحة السعودية",items:[
-{stage:"research",time:"06:47",rating:7.5,text:"**زاوية التميز: لماذا الدحة السعودية ليست عرضًا عاديًا؟**\n* فن عريق يجمع الهيبة ووحدة الصف والتصفيق الإيقاعي المتصاعد والارتجال الشعري.\n* يبرز قوة الحضور العربي وأصالته."},
-{stage:"script",time:"06:48",rating:6.5,text:"**المشهد 1 - الهيبة والصف**\n* **التعليق:** الدحة السعودية مو عرض عادي؛ صفّ يثبت وقفة رجل واحد، وإيقاع يضرب الأرض ويشعل الحماس قبل أي كلمة.\n**المشهد 2 - سرعة البديهة والشعر**\n* **التعليق:** هنا الكلمة توزن بميزان الهيبة، والرد يجي حاضر بقوة وثقة."},
-{stage:"audio",time:"06:49",rating:8,text:"**توجيه الأداء الصوتي**\n* **النبرة:** صوت عميق وواثق وحماسي مع وقفة قصيرة قبل الجمل المفصلية.\n* **الإيقاع:** تصفيق جماعي متدرج ودف ثقيل."},
-{stage:"qa",time:"07:30",rating:8.5,text:"**تقرير المراجعة**\n* **تقييم الاسكريبت:** 6.5 / 10 — يحتاج خطافًا أقوى وتباينًا إيقاعيًا.\n* **المطلوب:** مستوى 2 للاسكريبت، ومستوى 3 للصوت والإخراج."}
-]}];
-let cur=0,filter="ALL",items;
-try{const s=localStorage.getItem("prod_v4");if(s){const p=JSON.parse(s);projects=Array.isArray(p)&&p.length&&p[0].items?p:[{name:"مشروعي",items:p}]}}catch(e){}
-items=projects[0].items;
-function save(){try{localStorage.setItem("prod_v4",JSON.stringify(projects))}catch(e){}}
-function fillP(){document.getElementById("pSel").innerHTML=projects.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(p.name)} (${p.items.length})</option>`).join("")}
-function setP(i){cur=+i;items=projects[cur].items;filter="ALL";render()}
-function addP(){const n=document.getElementById("pName").value.trim();if(!n){toast("اكتب اسم المشروع");return}const tp=TPL[document.getElementById("pTpl").value];projects.push({name:n,items:tp?[{stage:"manager",time:"",rating:7,text:tp}]:[]});document.getElementById("pName").value="";cur=projects.length-1;items=projects[cur].items;save();render()}
-function delP(){if(projects.length<2){toast("لا يمكن حذف المشروع الوحيد");return}if(!window._dp){window._dp=1;toast("اضغط مرة أخرى لحذف المشروع");setTimeout(()=>window._dp=0,2500);return}window._dp=0;projects.splice(cur,1);cur=0;items=projects[0].items;save();render()}
-function importJ(){try{const p=JSON.parse(document.getElementById("impText").value);if(!Array.isArray(p)||!p[0]||!p[0].items)throw 0;projects=p;cur=0;items=p[0].items;document.getElementById("impText").value="";closeM("imp");save();render();toast("✅ تم الاستيراد")}catch(e){toast("تأكد من صحة صيغة JSON أولًا")}}
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",1800)}
-function copy(txt){
-  const done=()=>toast("✅ تم النسخ");
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fb(txt,done))}else fb(txt,done)
-}
-function fb(txt,done){try{const a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done()}catch(e){toast("تعذّر النسخ، انسخ يدويًا")}}
-function copyEl(id){copy(document.getElementById(id).innerText)}
-function fmt(raw){
-  let h="",ul=false;const fl=()=>{if(ul){h+="</ul>";ul=false}};
-  const b=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
-  for(const l of String(raw||"").replace(/<br\s*\/?>/gi,"\n").split("\n")){
-    const t=l.trim();if(!t){fl();continue}
-    if(/^\*\*[^*]+\*\*$/.test(t)){fl();h+="<h4>"+esc(t.replace(/\*\*/g,""))+"</h4>"}
-    else if(/^[*\-•]\s+/.test(t)){if(!ul){h+="<ul>";ul=true}h+="<li>"+b(t.replace(/^[*\-•]\s+/,""))+"</li>"}
-    else{fl();h+="<p>"+b(t)+"</p>"}
-  }
-  fl();return h;
-}
-function stats(){
-  const r=items.filter(i=>i.stage!=="qa");
-  const avg=r.length?r.reduce((a,i)=>a+numRate(i.rating),0)/r.length:null;
-  const done=new Set(items.map(i=>i.stage)).size;
-  return{avg,done};
-}
-function render(){
-  fillP();const nx=STAGES.find(s=>!items.some(i=>i.stage===s.k));
-  const{avg,done}=stats(),L=avg===null?null:LV[lvl(avg)];
-  const qa=items.filter(i=>i.stage==="qa").slice(-1)[0];
-  document.getElementById("head").innerHTML=
-   `<div class="row" style="justify-content:space-between"><strong>📁 ${esc(projects[cur].name)}</strong>${L?`<span class="lv ${L[1]}">${L[0]}</span>`:""}</div>
-    <div class="bar"><i style="width:${done/STAGES.length*100}%"></i></div>
-    <div style="color:var(--mu);font-size:.88rem">المراحل المنجزة ${done}/${STAGES.length} • متوسط التقييم ${avg===null?"—":avg.toFixed(1)}/10 (بدون المراجعة)${qa?` • آخر تقييم مراجعة ${numRate(qa.rating)}/10`:""}</div>${nx?`<div class="guide">➡️ الخطوة التالية: <strong>${esc(nx.n)}</strong></div>`:`<div class="guide">✅ كل المراحل لها مخرجات</div>`}`;
-  document.getElementById("pills").innerHTML=[["ALL","الكل"]].concat(STAGES.map(s=>[s.k,s.n.split(" ")[0]+" "+s.n.split(" ").slice(1).join(" ")])).map(([k,n])=>`<button class="pill ${filter===k?"on":""}" onclick="setF('${k}')">${esc(n)}</button>`).join("");
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  let h="";
-  STAGES.forEach(s=>{
-    if(filter!=="ALL"&&filter!==s.k)return;
-    const list=items.map((it,i)=>({...it,i})).filter(it=>it.stage===s.k&&(!q||String(it.text||"").toLowerCase().includes(q)));
-    if(q&&!list.length)return;
-    h+=`<div class="card"><strong>${esc(s.n)}</strong> <span class="lv l3">${list.length}</span><div class="guide">${esc(s.g)}</div>`;
-    if(!list.length)h+=`<p style="color:var(--mu);font-size:.9rem">لا توجد عناصر بعد.</p>`;
-    list.forEach(it=>{const rVal=numRate(it.rating);const v=LV[lvl(rVal)];
-      h+=`<div class="item"><div class="row" style="justify-content:space-between">
-        <span class="row"><span class="lv ${v[1]}">${v[0]}</span><label>التقييم <input type="number" min="0" max="10" step="0.5" value="${rVal}" style="width:70px" onchange="setRate(${it.i},this.value)"></label><small style="color:var(--mu)">🕒 ${esc(it.time||"")}</small></span>
-        <span class="row"><button class="b2" onclick="copyBrief(${it.i})">🎯 للوكيل التالي</button><button class="b1" onclick="copy(clean(items[${it.i}].text))">📋 نسخ</button><button class="b4" onclick="del(${it.i})">🗑️</button></span></div>
-        ${fmt(it.text)}<div class="rule"><strong>قاعدة المستوى:</strong> ${esc(ruleFor(it.stage,rVal))}</div></div>`});
-    h+="</div>";
-  });
-  document.getElementById("list").innerHTML=h||`<div class="card">لا نتائج مطابقة.</div>`;
-}
-function setF(k){filter=k;render()}
-function setRate(i,v){items[i].rating=numRate(v);save();render()}
-function del(i){if(items[i]&&items[i]._c){items.splice(i,1);save();render();return}items[i]._c=1;toast("اضغط 🗑️ مرة أخرى للحذف");setTimeout(()=>{if(items[i])delete items[i]._c},2500)}
-function addItem(){
-  const t=document.getElementById("nText").value.trim();if(!t){toast("اكتب المخرج أولًا");return}
-  const d=new Date();
-  items.push({stage:document.getElementById("nStage").value,time:d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"}),rating:numRate(document.getElementById("nRate").value),text:t});
-  document.getElementById("nText").value="";save();render();toast("✅ تمت الإضافة")
-}
-function resetAll(){if(!window._rc){window._rc=1;toast("اضغط مرة أخرى لمسح كل شيء");setTimeout(()=>window._rc=0,2500);return}
-  try{localStorage.removeItem("prod_v4")}catch(e){}location.reload()}
-function renderStats(){
-  const stg={};let h="";
-  projects.forEach(p=>{const pItems=Array.isArray(p.items)?p.items:[];const r=pItems.filter(i=>i.stage!=="qa");const a=r.length?r.reduce((s,i)=>s+numRate(i.rating),0)/r.length:null;
-    h+=`<div class="card"><strong>${esc(p.name)}</strong><div class="bar"><i style="width:${(a||0)*10}%"></i></div><small>${a===null?"—":a.toFixed(1)}/10 • ${pItems.length} مخرجات</small></div>`;
-    pItems.forEach(i=>{(stg[i.stage]=stg[i.stage]||[]).push(numRate(i.rating))})});
-  const avgOf=k=>stg[k].reduce((x,y)=>x+y,0)/stg[k].length;
-  h+=`<h4>متوسط كل مرحلة عبر المشاريع</h4>`+STAGES.filter(s=>stg[s.k]).map(s=>`<div>${esc(s.n)} — ${avgOf(s.k).toFixed(1)}/10<div class="bar"><i style="width:${avgOf(s.k)*10}%"></i></div></div>`).join("");
-  const w=STAGES.filter(s=>stg[s.k]&&s.k!=="qa").sort((a,b)=>avgOf(a.k)-avgOf(b.k))[0];
-  if(w)h+=`<div class="guide">⚠️ أضعف مرحلة: <strong>${esc(w.n)}</strong> (${avgOf(w.k).toFixed(1)}) — ركّز عليها أولًا.</div>`;
-  document.getElementById("stBody").innerHTML=h}
-function copyBrief(i){const it=items[i],ix=STAGES.findIndex(s=>s.k===it.stage),nx=STAGES[ix+1]||STAGES[0];const rVal=numRate(it.rating);
-  copy(`أنت وكيل (${nx.n.replace(/^\S+\s/,"")}).\nمهمتك: ${nx.g}\nمستوى العمل: ${LV[lvl(rVal)][0]}\nقاعدتك: ${ruleFor(nx.k,rVal)}\n\nمخرج المرحلة السابقة (${sName(it.stage)}) وتقييمه ${rVal}/10:\n${clean(it.text)}\n\nالمطلوب: نفّذ مهمتك بناءً على هذا المخرج بصيغة جاهزة للنسخ.`)}
-function copyAll(){
-  const{avg}=stats();
-  copy("=== "+projects[cur].name+" ===\nمتوسط التقييم: "+(avg===null?"—":avg.toFixed(1))+"/10\n\n"+items.map(it=>{const rVal=numRate(it.rating);return`--- [${sName(it.stage)} | ${rVal}/10 | ${LV[lvl(rVal)][0]}] ---\nالقاعدة: ${ruleFor(it.stage,rVal)}\n${clean(it.text)}`}).join("\n\n"))}
-function openM(id){document.getElementById(id).style.display="block";if(id==="rules")renderRules();if(id==="st")renderStats()}
-function closeM(id){document.getElementById(id).style.display="none"}
-function bgClose(e,id){if(e.target&&e.target.id===id)closeM(id)}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")["rev","rules","st","imp"].forEach(closeM)});
-function renderRules(){
-  const k=document.getElementById("rStage").value,rs=R[k]||GEN;
-  document.getElementById("rList").innerHTML=rs.map((r,n)=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="lv ${LV[n+1][1]}">${LV[n+1][0]}</span><button class="b1" onclick="copy(R[document.getElementById('rStage').value||'x']?R[document.getElementById('rStage').value][${n}]:GEN[${n}])">📋 نسخ</button></div><pre>${esc(r)}</pre></div>`).join("");
-}
-function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}
-const opts=STAGES.map(s=>`<option value="${s.k}">${s.n}</option>`).join("");
-document.getElementById("nStage").innerHTML=opts;document.getElementById("rStage").innerHTML=opts;document.getElementById("nStage").value="script";
-render();
-</script>
-</body>
-</html>
+  <div class="modal" id="rules" onclick="bgClose(event, 'rules')">
+    <div class="mbox">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0;color:var(--gold)">⚡ قواعد المستويات</h3>
+        <button class="b4" onclick="closeM('rules')">✕</button>
+      </div>
+      <select id="rStage" onchange="renderRules()" style="margin:10px 0"></select>
+      <div id="rList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="st" onclick="bgClose(event, 'st')">
+    <div class="mbox">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">📊 إحصاءات المشاريع</h3>
+        <button class="b4" onclick="closeM('st')">✕</button>
+      </div>
+      <div id="stBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="imp" onclick="bgClose(event, 'imp')">
+    <div class="mbox">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0;color:var(--pr)">📥 استيراد نسخة احتياطية JSON</h3>
+        <button class="b4" onclick="closeM('imp')">✕</button>
+      </div>
+      <textarea id="impText" placeholder="الصق نص النسخة الاحتياطية JSON هنا..." style="margin-top:10px"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="b1" onclick="importJ()">تأكيد الاستيراد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
